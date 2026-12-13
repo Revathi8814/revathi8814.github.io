@@ -594,3 +594,8 @@
         flex-direction: column;
     }
 }
+/* TEMPORARY TEST - make all sections visible */
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
