@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certifications | Revathi</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .certifications-section {
+            padding: 60px 8%;
+        }
+
+        .certifications-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .certifications-header h1 {
+            color: var(--navy);
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .certifications-header p {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .certificate-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(23, 36, 58, 0.08);
+        }
+
+        .certificate-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-purple);
+            border-radius: 10px;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .certificate-card h2 {
+            color: var(--navy);
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .certificate-organization {
+            color: var(--purple);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .certificate-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .certificate-year {
+            display: inline-block;
+            background: var(--light-purple);
+            color: var(--navy);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .certifications-note {
+            margin-top: 45px;
+            padding: 28px;
+            background: #f8f8fc;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .certifications-note h2 {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .certifications-note p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .certifications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certifications-header h1 {
+                font-size: 29px;
+            }
+
+            .certifications-section {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Revathi.</a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="certification.html" aria-current="page">Certifications</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Certifications -->
+    <main class="certifications-section">
+
+        <div class="certifications-header">
+            <h1>Certifications & Learning</h1>
+            <p>
+                A collection of certifications, internships and workshops
+                that reflect my continuous learning and technical development.
+            </p>
+        </div>
+
+        <div class="certifications-grid">
+
+            <!-- Certificate 1 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">🤖</div>
+                <h2>Object Detection – Internship</h2>
+                <p class="certificate-organization">
+                    SuprMentor | NASSCOM FutureSkills Prime
+                </p>
+                <p class="certificate-description">
+                    Four-month internship focused on object detection
+                    and practical exposure to artificial intelligence
+                    and machine learning concepts.
+                </p>
+                <span class="certificate-year">2024–2025</span>
+            </article>
+
+            <!-- Certificate 2 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">🌐</div>
+                <h2>Computer Network & Internet Security</h2>
+                <p class="certificate-organization">
+                    Infosys Springboard
+                </p>
+                <p class="certificate-description">
+                    Completed learning in computer networking and
+                    internet security fundamentals.
+                </p>
+                <span class="certificate-year">2024</span>
+            </article>
+
+            <!-- Certificate 3 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">💻</div>
+                <h2>HTML & CSS</h2>
+                <p class="certificate-organization">
+                    Cisco thingQbator | NASSCOM Foundation
+                </p>
+                <p class="certificate-description">
+                    Completed training in the fundamentals of HTML
+                    and CSS for web page structure and styling.
+                </p>
+                <span class="certificate-year">Certificate Earned</span>
+            </article>
+
+            <!-- Certificate 4 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">⚙️</div>
+                <h2>Java Full Stack Internship</h2>
+                <p class="certificate-organization">
+                    Destination
+                </p>
+                <p class="certificate-description">
+                    Participated in a Java Full Stack internship
+                    to gain practical exposure to software development.
+                </p>
+                <span class="certificate-year">2023</span>
+            </article>
+
+            <!-- Certificate 5 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">🐍</div>
+                <h2>Python Workshop – CODENOVICE 1.0</h2>
+                <p class="certificate-organization">
+                    BIET Davanagere
+                </p>
+                <p class="certificate-description">
+                    Participated in a Python programming workshop
+                    focused on developing programming knowledge.
+                </p>
+                <span class="certificate-year">2023</span>
+            </article>
+
+            <!-- Certificate 6 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">🔐</div>
+                <h2>Cyber Security & Ethical Hacking Workshop</h2>
+                <p class="certificate-organization">
+                    CyberSapiens
+                </p>
+                <p class="certificate-description">
+                    Participated in a workshop introducing cybersecurity
+                    and ethical hacking concepts.
+                </p>
+                <span class="certificate-year">2023</span>
+            </article>
+
+            <!-- Certificate 7 -->
+            <article class="certificate-card">
+                <div class="certificate-icon">📱</div>
+                <h2>Soft Skills, Java & Android App Development Internship</h2>
+                <p class="certificate-organization">
+                    Genesis Training
+                </p>
+                <p class="certificate-description">
+                    Internship covering soft skills, Java programming
+                    and Android application development.
+                </p>
+                <span class="certificate-year">2022</span>
+            </article>
+
+        </div>
+
+        <section class="certifications-note">
+            <h2>Continuous Learning</h2>
+            <p>
+                I believe in continuous learning and improving my
+                technical and analytical abilities through practical
+                projects, certifications and professional development.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Revathi. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
