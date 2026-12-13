@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,121 +10,375 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        .certifications-section {
-            padding: 60px 8%;
+        /* =====================================
+           CERTIFICATIONS PAGE
+           Clean White Dashboard Design
+        ===================================== */
+
+        .cert-page {
+            padding: 65px 0 80px;
+            background: #fafaf8;
+            min-height: 100vh;
         }
 
-        .certifications-header {
-            text-align: center;
-            margin-bottom: 45px;
+        .cert-page .container {
+            width: 88%;
+            max-width: 1180px;
+            margin: 0 auto;
         }
 
-        .certifications-header h1 {
-            color: var(--navy);
-            font-size: 36px;
-            margin-bottom: 12px;
+        /* HERO */
+
+        .cert-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 38px;
+            animation: certFadeUp 0.7s ease both;
         }
 
-        .certifications-header p {
-            color: var(--muted);
+        .cert-eyebrow {
+            color: #88754e;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .cert-hero h1 {
+            color: #20231f;
+            font-size: clamp(32px, 4vw, 46px);
+            line-height: 1.15;
+            margin-bottom: 14px;
+            letter-spacing: -1.5px;
+        }
+
+        .cert-hero p {
+            max-width: 620px;
+            color: #777970;
             font-size: 15px;
-            max-width: 650px;
-            margin: auto;
+            line-height: 1.8;
         }
 
-        .certifications-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .certificate-card {
+        .cert-hero-side {
+            min-width: 145px;
+            padding: 20px 24px;
             background: #ffffff;
-            border: 1px solid var(--border);
+            border: 1px solid #eae8e1;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .cert-hero-side strong {
+            display: block;
+            color: #20231f;
+            font-size: 34px;
+            line-height: 1.2;
+        }
+
+        .cert-hero-side span {
+            display: block;
+            margin-top: 6px;
+            color: #85877e;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* SUMMARY CARDS */
+
+        .cert-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 48px;
+            animation: certFadeUp 0.8s ease both;
+        }
+
+        .cert-summary-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 21px;
+            background: #ffffff;
+            border: 1px solid #eae8e1;
+            border-radius: 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cert-summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(32, 35, 31, 0.06);
+        }
+
+        .cert-summary-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #f3f0e8;
             border-radius: 12px;
-            padding: 28px;
-            transition: 0.3s ease;
+            font-size: 21px;
         }
 
-        .certificate-card:hover {
+        .cert-summary-card strong {
+            display: block;
+            color: #20231f;
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        .cert-summary-card span {
+            color: #85877e;
+            font-size: 12px;
+        }
+
+        /* SECTION HEADING */
+
+        .cert-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .cert-section-heading h2 {
+            color: #20231f;
+            font-size: 23px;
+            letter-spacing: -0.5px;
+        }
+
+        .cert-section-heading span {
+            color: #85877e;
+            font-size: 12px;
+        }
+
+        /* CERTIFICATE GRID */
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            background: #ffffff;
+            border: 1px solid #eae8e1;
+            border-radius: 16px;
+            min-height: 260px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+            animation: certFadeUp 0.7s ease both;
+        }
+
+        .cert-card:nth-child(2) { animation-delay: 0.08s; }
+        .cert-card:nth-child(3) { animation-delay: 0.16s; }
+        .cert-card:nth-child(4) { animation-delay: 0.24s; }
+        .cert-card:nth-child(5) { animation-delay: 0.32s; }
+        .cert-card:nth-child(6) { animation-delay: 0.40s; }
+        .cert-card:nth-child(7) { animation-delay: 0.48s; }
+
+        .cert-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 24px rgba(23, 36, 58, 0.08);
+            border-color: #d8cfbb;
+            box-shadow: 0 14px 32px rgba(32, 35, 31, 0.07);
         }
 
-        .certificate-icon {
+        .cert-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 21px;
+        }
+
+        .cert-icon {
             width: 48px;
             height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--light-purple);
-            border-radius: 10px;
-            font-size: 23px;
-            margin-bottom: 20px;
+            background: #f3f0e8;
+            border-radius: 13px;
+            font-size: 22px;
+            flex-shrink: 0;
         }
 
-        .certificate-card h2 {
-            color: var(--navy);
-            font-size: 19px;
+        .cert-type {
+            padding: 6px 11px;
+            background: #f6f5f1;
+            color: #777970;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .cert-card h3 {
+            color: #252820;
+            font-size: 17px;
             line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .cert-organization {
+            color: #88754e;
+            font-size: 13px;
+            font-weight: 700;
             margin-bottom: 12px;
         }
 
-        .certificate-organization {
-            color: var(--purple);
+        .cert-description {
+            color: #777970;
             font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 10px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            flex-grow: 1;
         }
 
-        .certificate-description {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-            margin-bottom: 18px;
+        .cert-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 15px;
+            border-top: 1px solid #f0eee8;
         }
 
-        .certificate-year {
-            display: inline-block;
-            background: var(--light-purple);
-            color: var(--navy);
-            padding: 6px 12px;
-            border-radius: 20px;
+        .cert-year {
+            color: #85877e;
             font-size: 12px;
             font-weight: 600;
         }
 
-        .certifications-note {
+        .cert-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #64765c;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .cert-status::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #829873;
+            border-radius: 50%;
+        }
+
+        /* LEARNING NOTE */
+
+        .cert-learning {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
             margin-top: 45px;
-            padding: 28px;
-            background: #f8f8fc;
-            border-radius: 12px;
-            text-align: center;
+            padding: 30px;
+            background: #f0eee7;
+            border: 1px solid #e7e3d8;
+            border-radius: 16px;
         }
 
-        .certifications-note h2 {
-            color: var(--navy);
+        .cert-learning-content {
+            max-width: 650px;
+        }
+
+        .cert-learning h2 {
+            color: #252820;
             font-size: 21px;
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
 
-        .certifications-note p {
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
+        .cert-learning p {
+            color: #777970;
+            font-size: 13px;
+            line-height: 1.8;
         }
+
+        .cert-learning-icon {
+            font-size: 43px;
+            flex-shrink: 0;
+        }
+
+        /* ANIMATION */
+
+        @keyframes certFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
 
         @media (max-width: 768px) {
-            .certifications-grid {
+            .cert-page {
+                padding: 45px 0 60px;
+            }
+
+            .cert-page .container {
+                width: 90%;
+            }
+
+            .cert-hero {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cert-hero-side {
+                width: 100%;
+                text-align: left;
+            }
+
+            .cert-summary {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-bottom: 38px;
+            }
+
+            .cert-grid {
                 grid-template-columns: 1fr;
             }
 
-            .certifications-header h1 {
-                font-size: 29px;
+            .cert-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
-            .certifications-section {
-                padding: 40px 6%;
+            .cert-learning {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cert-card,
+            .cert-summary,
+            .cert-hero {
+                animation: none;
+            }
+
+            .cert-card,
+            .cert-summary-card {
+                transition: none;
             }
         }
     </style>
@@ -132,8 +386,8 @@
 
 <body>
 
-    <!-- Navigation -->
-    <header class="navbar">
+    <!-- NAVIGATION -->
+    <header class="site-header">
         <div class="container nav-container">
             <a href="index.html" class="logo">Revathi.</a>
 
@@ -143,144 +397,276 @@
                     <li><a href="about.html">About</a></li>
                     <li><a href="skills.html">Skills</a></li>
                     <li><a href="projects.html">Projects</a></li>
-                    <li><a href="certification.html" aria-current="page">Certifications</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="certification.html" class="active" aria-current="page">Certifications</a></li>
+                    <li><a href="index.html#contact">Let's Connect</a></li>
                 </ul>
             </nav>
+
+            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
         </div>
     </header>
 
-    <!-- Certifications -->
-    <main class="certifications-section">
+    <main class="cert-page">
+        <div class="container">
 
-        <div class="certifications-header">
-            <h1>Certifications & Learning</h1>
-            <p>
-                A collection of certifications, internships and workshops
-                that reflect my continuous learning and technical development.
-            </p>
+            <!-- PAGE INTRO -->
+            <section class="cert-hero">
+                <div>
+                    <div class="cert-eyebrow">Learning & Development</div>
+                    <h1>Certifications &<br>Learning Journey.</h1>
+                    <p>
+                        A collection of internships, certifications and workshops
+                        that represent my continuous learning, technical growth
+                        and interest in exploring new technologies.
+                    </p>
+                </div>
+
+                <div class="cert-hero-side">
+                    <strong>07</strong>
+                    <span>Learning Credentials</span>
+                </div>
+            </section>
+
+            <!-- SUMMARY -->
+            <section class="cert-summary">
+
+                <div class="cert-summary-card">
+                    <div class="cert-summary-icon">🏅</div>
+                    <div>
+                        <strong>07</strong>
+                        <span>Total Credentials</span>
+                    </div>
+                </div>
+
+                <div class="cert-summary-card">
+                    <div class="cert-summary-icon">💼</div>
+                    <div>
+                        <strong>03</strong>
+                        <span>Internship Experiences</span>
+                    </div>
+                </div>
+
+                <div class="cert-summary-card">
+                    <div class="cert-summary-icon">📚</div>
+                    <div>
+                        <strong>04</strong>
+                        <span>Courses & Workshops</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- CERTIFICATE LIST -->
+            <section>
+                <div class="cert-section-heading">
+                    <h2>My Learning Credentials</h2>
+                    <span>Internships · Courses · Workshops</span>
+                </div>
+
+                <div class="cert-grid">
+
+                    <!-- CERTIFICATE 1 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">🤖</div>
+                            <span class="cert-type">Internship</span>
+                        </div>
+
+                        <h3>Object Detection – Internship</h3>
+
+                        <p class="cert-organization">
+                            SuprMentor | NASSCOM FutureSkills Prime
+                        </p>
+
+                        <p class="cert-description">
+                            Four-month internship focused on object detection
+                            and practical exposure to artificial intelligence
+                            and machine learning concepts.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2024–2025</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 2 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">🌐</div>
+                            <span class="cert-type">Course</span>
+                        </div>
+
+                        <h3>Computer Network & Internet Security</h3>
+
+                        <p class="cert-organization">
+                            Infosys Springboard
+                        </p>
+
+                        <p class="cert-description">
+                            Completed learning in computer networking
+                            and internet security fundamentals.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2024</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 3 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">💻</div>
+                            <span class="cert-type">Course</span>
+                        </div>
+
+                        <h3>HTML & CSS</h3>
+
+                        <p class="cert-organization">
+                            Cisco thingQbator | NASSCOM Foundation
+                        </p>
+
+                        <p class="cert-description">
+                            Completed training in the fundamentals of HTML
+                            and CSS for web page structure and styling.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">Certificate Earned</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 4 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">⚙️</div>
+                            <span class="cert-type">Internship</span>
+                        </div>
+
+                        <h3>Java Full Stack Internship</h3>
+
+                        <p class="cert-organization">
+                            Destination
+                        </p>
+
+                        <p class="cert-description">
+                            Participated in a Java Full Stack internship
+                            to gain practical exposure to software development.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2023</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 5 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">🐍</div>
+                            <span class="cert-type">Workshop</span>
+                        </div>
+
+                        <h3>Python Workshop – CODENOVICE 1.0</h3>
+
+                        <p class="cert-organization">
+                            BIET Davanagere
+                        </p>
+
+                        <p class="cert-description">
+                            Participated in a Python programming workshop
+                            focused on developing programming knowledge.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2023</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 6 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">🔐</div>
+                            <span class="cert-type">Workshop</span>
+                        </div>
+
+                        <h3>Cyber Security & Ethical Hacking Workshop</h3>
+
+                        <p class="cert-organization">
+                            CyberSapiens
+                        </p>
+
+                        <p class="cert-description">
+                            Participated in a workshop introducing
+                            cybersecurity and ethical hacking concepts.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2023</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                    <!-- CERTIFICATE 7 -->
+                    <article class="cert-card">
+                        <div class="cert-card-top">
+                            <div class="cert-icon">📱</div>
+                            <span class="cert-type">Internship</span>
+                        </div>
+
+                        <h3>Soft Skills, Java & Android App Development Internship</h3>
+
+                        <p class="cert-organization">
+                            Genesis Training
+                        </p>
+
+                        <p class="cert-description">
+                            Internship covering soft skills, Java programming
+                            and Android application development.
+                        </p>
+
+                        <div class="cert-card-bottom">
+                            <span class="cert-year">2022</span>
+                            <span class="cert-status">Completed</span>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- LEARNING NOTE -->
+            <section class="cert-learning">
+                <div class="cert-learning-content">
+                    <h2>Learning never stops.</h2>
+                    <p>
+                        I believe professional growth comes from continuous
+                        learning and practical experience. I aim to keep
+                        strengthening my technical, analytical and
+                        problem-solving abilities through projects,
+                        certifications and hands-on practice.
+                    </p>
+                </div>
+
+                <div class="cert-learning-icon">📈</div>
+            </section>
+
         </div>
-
-        <div class="certifications-grid">
-
-            <!-- Certificate 1 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">🤖</div>
-                <h2>Object Detection – Internship</h2>
-                <p class="certificate-organization">
-                    SuprMentor | NASSCOM FutureSkills Prime
-                </p>
-                <p class="certificate-description">
-                    Four-month internship focused on object detection
-                    and practical exposure to artificial intelligence
-                    and machine learning concepts.
-                </p>
-                <span class="certificate-year">2024–2025</span>
-            </article>
-
-            <!-- Certificate 2 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">🌐</div>
-                <h2>Computer Network & Internet Security</h2>
-                <p class="certificate-organization">
-                    Infosys Springboard
-                </p>
-                <p class="certificate-description">
-                    Completed learning in computer networking and
-                    internet security fundamentals.
-                </p>
-                <span class="certificate-year">2024</span>
-            </article>
-
-            <!-- Certificate 3 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">💻</div>
-                <h2>HTML & CSS</h2>
-                <p class="certificate-organization">
-                    Cisco thingQbator | NASSCOM Foundation
-                </p>
-                <p class="certificate-description">
-                    Completed training in the fundamentals of HTML
-                    and CSS for web page structure and styling.
-                </p>
-                <span class="certificate-year">Certificate Earned</span>
-            </article>
-
-            <!-- Certificate 4 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">⚙️</div>
-                <h2>Java Full Stack Internship</h2>
-                <p class="certificate-organization">
-                    Destination
-                </p>
-                <p class="certificate-description">
-                    Participated in a Java Full Stack internship
-                    to gain practical exposure to software development.
-                </p>
-                <span class="certificate-year">2023</span>
-            </article>
-
-            <!-- Certificate 5 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">🐍</div>
-                <h2>Python Workshop – CODENOVICE 1.0</h2>
-                <p class="certificate-organization">
-                    BIET Davanagere
-                </p>
-                <p class="certificate-description">
-                    Participated in a Python programming workshop
-                    focused on developing programming knowledge.
-                </p>
-                <span class="certificate-year">2023</span>
-            </article>
-
-            <!-- Certificate 6 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">🔐</div>
-                <h2>Cyber Security & Ethical Hacking Workshop</h2>
-                <p class="certificate-organization">
-                    CyberSapiens
-                </p>
-                <p class="certificate-description">
-                    Participated in a workshop introducing cybersecurity
-                    and ethical hacking concepts.
-                </p>
-                <span class="certificate-year">2023</span>
-            </article>
-
-            <!-- Certificate 7 -->
-            <article class="certificate-card">
-                <div class="certificate-icon">📱</div>
-                <h2>Soft Skills, Java & Android App Development Internship</h2>
-                <p class="certificate-organization">
-                    Genesis Training
-                </p>
-                <p class="certificate-description">
-                    Internship covering soft skills, Java programming
-                    and Android application development.
-                </p>
-                <span class="certificate-year">2022</span>
-            </article>
-
-        </div>
-
-        <section class="certifications-note">
-            <h2>Continuous Learning</h2>
-            <p>
-                I believe in continuous learning and improving my
-                technical and analytical abilities through practical
-                projects, certifications and professional development.
-            </p>
-        </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; <span id="year"></span> Revathi. All rights reserved.</p>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Revathi. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="js/script.js"></script>
 
 </body>
 </html>
+```
