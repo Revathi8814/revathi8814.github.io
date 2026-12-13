@@ -334,3 +334,110 @@ footer {
         padding: 55px 22px;
     }
 }
+
+/* ==============================
+   SKILLS PAGE
+============================== */
+
+.skills-section {
+    margin-top: 45px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.skill-card {
+    background: #ffffff;
+    border: 1px solid #e8e7f0;
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover,
+.competency-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(23, 36, 58, 0.08);
+}
+
+.skill-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3,
+.competency-card h3 {
+    color: #17243a;
+    margin-bottom: 10px;
+}
+
+.skill-card p,
+.competency-card p {
+    color: #626b7a;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.skill-level {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f1f0fa;
+    color: #7774b9;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ANALYTICAL COMPETENCIES */
+
+.competencies-section {
+    margin-top: 60px;
+}
+
+.section-title {
+    color: #17243a;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.competencies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.competency-card {
+    background: #ffffff;
+    border: 1px solid #e8e7f0;
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-note {
+    margin-top: 45px;
+    padding: 22px;
+    background: #f1f0fa;
+    border-radius: 12px;
+    color: #555d70;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .skills-grid,
+    .competencies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}
