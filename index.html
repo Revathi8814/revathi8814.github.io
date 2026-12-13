@@ -5,182 +5,534 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Revathi | Aspiring Data Analyst</title>
+    <title>Revathi N | Data Analyst Portfolio</title>
+
+    <meta name="description" content="Portfolio of Revathi N, MBA Analytics student and aspiring Data Analyst and Business Analyst. Explore my skills, projects and experience.">
 
     <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">Revathi.</a>
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
 
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="skills.html">Skills</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="certification.html">Certifications</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+            <a href="index.html" class="logo">
+                <span class="logo-mark">R</span>
+                <span>revathi<span class="logo-dot">.</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="certification.html">Certifications</a></li>
+                <li><a href="#contact" class="nav-contact">Let's Connect <span>↗</span></a></li>
+            </ul>
+
+        </nav>
     </header>
+
 
     <main>
 
-        <!-- HERO SECTION -->
+        <!-- Hero Section -->
         <section class="hero-section">
-            <div class="hero-content">
+            <div class="container hero-grid">
 
-                <p class="hero-subtitle">
-                    MBA Student | Computer Science Engineer
-                </p>
+                <div class="hero-content reveal">
 
-                <h1>
-                    Hello, I'm <span>Revathi.</span>
-                </h1>
+                    <div class="availability">
+                        <span class="availability-dot"></span>
+                        Open to Internship Opportunities
+                    </div>
 
-                <h2>
-                    Aspiring Data Analyst & Business Analyst
-                </h2>
+                    <p class="eyebrow">HELLO, I'M REVATHI N</p>
 
-                <p class="hero-description">
-                    I am passionate about transforming data into meaningful
-                    insights and solving real-world business problems through
-                    analytics, technology and continuous learning.
-                </p>
+                    <h1>
+                        Turning data into
+                        <span class="highlight-text">meaningful</span>
+                        decisions.
+                    </h1>
 
-                <div class="hero-buttons">
+                    <p class="hero-description">
+                        MBA Analytics student and Computer Science Engineer
+                        passionate about data analytics, business intelligence
+                        and solving real-world business problems through data.
+                    </p>
 
-                    <a href="projects.html" class="btn btn-primary">
-                        Explore My Projects
+                    <div class="hero-buttons">
+                        <a href="projects.html" class="btn btn-primary">
+                            Explore My Projects <span>↗</span>
+                        </a>
+
+                        <a href="resume.pdf" class="btn btn-secondary" download>
+                            Download Resume <span>↓</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239"
+                           target="_blank" rel="noopener noreferrer">
+                            LinkedIn ↗
+                        </a>
+
+                        <a href="https://github.com/Revathi8814"
+                           target="_blank" rel="noopener noreferrer">
+                            GitHub ↗
+                        </a>
+
+                        <a href="mailto:revathinagaraj8703@gmail.com">
+                            Email ↗
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <!-- Analytics Dashboard Visual -->
+                <div class="hero-visual reveal">
+
+                    <div class="dashboard-window">
+
+                        <div class="dashboard-topbar">
+                            <div class="window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <span class="dashboard-label">MY ANALYTICS SPACE</span>
+
+                            <span class="dashboard-menu">•••</span>
+                        </div>
+
+
+                        <div class="dashboard-body">
+
+                            <div class="dashboard-heading">
+                                <div>
+                                    <p class="dashboard-overline">PERSONAL DASHBOARD</p>
+                                    <h3>Analytics Overview</h3>
+                                </div>
+
+                                <div class="dashboard-icon">✳</div>
+                            </div>
+
+
+                            <div class="metric-grid">
+
+                                <div class="metric-card">
+                                    <span class="metric-label">Focus Area</span>
+                                    <strong>Analytics</strong>
+                                    <span class="metric-caption">Business + Technology</span>
+                                </div>
+
+                                <div class="metric-card">
+                                    <span class="metric-label">Education</span>
+                                    <strong>MBA</strong>
+                                    <span class="metric-caption">Analytics</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-card">
+
+                                <div class="chart-heading">
+                                    <div>
+                                        <span class="metric-label">MY LEARNING JOURNEY</span>
+                                        <h4>Growing with Data</h4>
+                                    </div>
+
+                                    <span class="chart-period">2026–27</span>
+                                </div>
+
+                                <div class="bar-chart" aria-label="Decorative analytics illustration">
+                                    <div class="chart-bar bar-1"><span></span></div>
+                                    <div class="chart-bar bar-2"><span></span></div>
+                                    <div class="chart-bar bar-3"><span></span></div>
+                                    <div class="chart-bar bar-4"><span></span></div>
+                                    <div class="chart-bar bar-5"><span></span></div>
+                                    <div class="chart-bar bar-6"><span></span></div>
+                                    <div class="chart-bar bar-7"><span></span></div>
+                                </div>
+
+                                <div class="chart-labels">
+                                    <span>Learn</span>
+                                    <span>Practice</span>
+                                    <span>Build</span>
+                                    <span>Grow</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="dashboard-bottom">
+
+                                <div class="mini-profile">
+                                    <div class="mini-avatar">R</div>
+                                    <div>
+                                        <strong>Revathi N</strong>
+                                        <span>Future Data Analyst</span>
+                                    </div>
+                                </div>
+
+                                <span class="dashboard-status">
+                                    <span></span> Learning & Building
+                                </span>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="floating-tag tag-top">
+                        <span>✦</span> Data Enthusiast
+                    </div>
+
+                    <div class="floating-tag tag-bottom">
+                        <span>↗</span> Business Insights
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration decoration-one"></div>
+            <div class="hero-decoration decoration-two"></div>
+
+        </section>
+
+
+        <!-- Quick Information -->
+        <section class="quick-stats">
+            <div class="container stats-grid">
+
+                <div class="stat-item reveal">
+                    <span class="stat-number">MBA</span>
+                    <span class="stat-label">Analytics Student</span>
+                </div>
+
+                <div class="stat-item reveal">
+                    <span class="stat-number">CSE</span>
+                    <span class="stat-label">Engineering Background</span>
+                </div>
+
+                <div class="stat-item reveal">
+                    <span class="stat-number">3+</span>
+                    <span class="stat-label">Featured Projects</span>
+                </div>
+
+                <div class="stat-item reveal">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Learning Mindset</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- About Preview -->
+        <section class="section about-preview">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="eyebrow">A LITTLE ABOUT ME</p>
+                        <h2>Where business meets <span>technology.</span></h2>
+                    </div>
+
+                    <a href="about.html" class="text-link">
+                        More About Me ↗
                     </a>
+                </div>
 
-                    <a href="#contact" class="btn btn-secondary">
-                        Contact Me
-                    </a>
 
-                    <a href="resume.pdf" class="btn btn-secondary" download>
-                        Download Resume ↓
-                    </a>
+                <div class="about-preview-grid">
+
+                    <div class="about-main-card reveal">
+                        <span class="card-number">01 / PROFILE</span>
+
+                        <div class="about-symbol">⌘</div>
+
+                        <h3>Curious mind.<br>Analytical approach.</h3>
+
+                        <p>
+                            With a background in Computer Science and a
+                            growing interest in business analytics, I enjoy
+                            exploring how data can help organisations
+                            understand problems and make better decisions.
+                        </p>
+
+                        <a href="about.html" class="text-link">
+                            Discover My Journey ↗
+                        </a>
+                    </div>
+
+
+                    <div class="about-side-card reveal">
+
+                        <div class="education-block">
+                            <span class="card-number">02 / EDUCATION</span>
+
+                            <div class="education-icon">◈</div>
+
+                            <h3>MBA – Analytics</h3>
+                            <p>Bapuji Institute of Engineering and Technology</p>
+                            <span class="education-year">2025 – 2027</span>
+                        </div>
+
+                        <div class="education-divider"></div>
+
+                        <div class="education-block">
+                            <div class="education-icon">⌘</div>
+
+                            <h3>B.E. – Computer Science</h3>
+                            <p>Bapuji Institute of Engineering and Technology</p>
+                            <span class="education-year">2021 – 2025</span>
+                        </div>
+
+                    </div>
 
                 </div>
 
             </div>
         </section>
 
-        <!-- ABOUT PREVIEW -->
-        <section class="about-preview">
-            <div class="section-heading">
-                <h2>About Me</h2>
 
-                <p>
-                    I am an MBA student with a background in Computer Science
-                    Engineering, interested in Data Analytics and Business
-                    Intelligence. I enjoy combining business understanding
-                    with technology to discover useful insights from data.
-                </p>
+        <!-- Skills Preview -->
+        <section class="section skills-preview">
+            <div class="container">
 
-                <a href="about.html" class="text-link">
-                    Know More About Me →
-                </a>
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="eyebrow">MY TOOLKIT</p>
+                        <h2>Tools I use to <span>explore data.</span></h2>
+                    </div>
+
+                    <a href="skills.html" class="text-link">
+                        View All Skills ↗
+                    </a>
+                </div>
+
+
+                <div class="toolkit-grid">
+
+                    <div class="tool-card reveal">
+                        <div class="tool-icon excel-icon">X</div>
+                        <h3>Excel</h3>
+                        <p>Data Analysis & Reporting</p>
+                        <span class="tool-level">Basic – Developing</span>
+                    </div>
+
+                    <div class="tool-card reveal">
+                        <div class="tool-icon sql-icon">SQL</div>
+                        <h3>SQL</h3>
+                        <p>Database Querying</p>
+                        <span class="tool-level">Beginner – Learning</span>
+                    </div>
+
+                    <div class="tool-card reveal">
+                        <div class="tool-icon powerbi-icon">▥</div>
+                        <h3>Power BI</h3>
+                        <p>Business Intelligence</p>
+                        <span class="tool-level">Basic – Developing</span>
+                    </div>
+
+                    <div class="tool-card reveal">
+                        <div class="tool-icon python-icon">Py</div>
+                        <h3>Python</h3>
+                        <p>Programming & Analysis</p>
+                        <span class="tool-level">Basic – Developing</span>
+                    </div>
+
+                </div>
+
             </div>
         </section>
 
-        <!-- SKILLS PREVIEW -->
-        <section class="skills-preview">
-            <div class="section-heading">
-                <h2>My Skills</h2>
 
-                <p>
-                    Developing technical and analytical skills in Excel,
-                    SQL, Power BI, Python, data visualization and
-                    business analysis.
-                </p>
+        <!-- Projects Preview -->
+        <section class="section projects-preview">
+            <div class="container">
 
-                <a href="skills.html" class="text-link">
-                    Explore My Skills →
-                </a>
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="eyebrow">SELECTED WORK</p>
+                        <h2>Ideas transformed into <span>projects.</span></h2>
+                    </div>
+
+                    <a href="projects.html" class="text-link">
+                        Explore All Projects ↗
+                    </a>
+                </div>
+
+
+                <div class="featured-projects-grid">
+
+                    <article class="featured-project project-dayflow reveal">
+
+                        <div class="project-visual project-visual-dayflow">
+                            <div class="project-mockup">
+                                <div class="mockup-sidebar">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="mockup-content">
+                                    <div class="mockup-heading"></div>
+
+                                    <div class="mockup-cards">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+
+                                    <div class="mockup-panel">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <span class="project-visual-label">PRODUCTIVITY APP</span>
+                        </div>
+
+                        <div class="featured-project-content">
+                            <div class="project-meta">
+                                <span>01 / WEB APPLICATION</span>
+                                <span class="status-complete">Developed</span>
+                            </div>
+
+                            <h3>DAYFLOW</h3>
+
+                            <p>
+                                A daily task scheduler built to organise
+                                tasks, manage study routines and improve
+                                productivity through a simple web interface.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>SQLite</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                            <a href="projects.html" class="text-link">
+                                View Project Details ↗
+                            </a>
+                        </div>
+
+                    </article>
+
+
+                    <article class="featured-project project-decision reveal">
+
+                        <div class="project-visual project-visual-decision">
+
+                            <div class="decision-visual">
+                                <div class="decision-circle">360°</div>
+                                <div class="decision-node node-one">DATA</div>
+                                <div class="decision-node node-two">AI</div>
+                                <div class="decision-node node-three">INSIGHTS</div>
+                                <div class="decision-lines"></div>
+                            </div>
+
+                            <span class="project-visual-label">BUSINESS INTELLIGENCE</span>
+
+                        </div>
+
+                        <div class="featured-project-content">
+                            <div class="project-meta">
+                                <span>02 / ANALYTICS PROJECT</span>
+                                <span class="status-progress">In Progress</span>
+                            </div>
+
+                            <h3>DECISION360 AI</h3>
+
+                            <p>
+                                An AI-powered business decision intelligence
+                                system designed to turn business data into
+                                useful insights and support decision-making.
+                            </p>
+
+                            <div class="project-tags">
+                                <span>Python</span>
+                                <span>SQL</span>
+                                <span>Power BI</span>
+                                <span>Business Analytics</span>
+                            </div>
+
+                            <a href="projects.html" class="text-link">
+                                View Project Details ↗
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
             </div>
         </section>
 
-        <!-- PROJECTS PREVIEW -->
-        <section class="projects-preview">
-            <div class="section-heading">
-                <h2>My Projects</h2>
 
-                <p>
-                    Explore my practical projects involving Python,
-                    web development, computer vision and business
-                    decision intelligence.
-                </p>
-
-                <a href="projects.html" class="text-link">
-                    View All Projects →
-                </a>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
+        <!-- Contact -->
         <section class="contact-section" id="contact">
+            <div class="container">
 
-            <div class="section-heading">
-                <h2>Let's Connect</h2>
+                <div class="contact-card reveal">
 
-                <p>
-                    I'm open to Data Analyst and Business Analyst
-                    internship opportunities. Feel free to connect
-                    with me for professional opportunities.
-                </p>
-            </div>
+                    <div class="contact-decoration">✳</div>
 
-            <div class="contact-grid">
+                    <p class="eyebrow">LET'S CONNECT</p>
 
-                <div class="contact-card">
-                    <h3>LinkedIn</h3>
+                    <h2>
+                        Let's turn data into
+                        <span>opportunities.</span>
+                    </h2>
 
                     <p>
-                        Connect with me professionally and explore
-                        my career journey.
+                        I'm interested in Data Analyst and Business Analyst
+                        internship opportunities, collaborations and
+                        meaningful projects.
                     </p>
 
-                    <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Visit LinkedIn →
+                    <a href="mailto:revathinagaraj8703@gmail.com"
+                       class="btn btn-primary contact-button">
+                        Get In Touch <span>↗</span>
                     </a>
-                </div>
 
-                <div class="contact-card">
-                    <h3>GitHub</h3>
+                    <div class="contact-links">
+                        <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
 
-                    <p>
-                        Explore my projects, programming work
-                        and development journey.
-                    </p>
+                        <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239"
+                           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
 
-                    <a href="https://github.com/Revathi8814"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Visit GitHub →
-                    </a>
-                </div>
+                        <a href="https://github.com/Revathi8814"
+                           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
 
-                <div class="contact-card">
-                    <h3>Email</h3>
-
-                    <p>
-                        Feel free to reach out for internships
-                        and professional opportunities.
-                    </p>
-
-                    <a href="mailto:revathinagaraj8703@gmail.com">
-                        Send Email →
-                    </a>
                 </div>
 
             </div>
@@ -188,15 +540,22 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>
-            &copy; <span id="year"></span> Revathi.
-            All rights reserved.
-        </p>
-    </footer>
 
-    <script src="js/script.js"></script>
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-mark">R</span>
+                <span>revathi<span class="logo-dot">.</span></span>
+            </a>
+
+            <p>Designed & built with curiosity by Revathi N.</p>
+
+            <span>© <span id="year"></span> All Rights Reserved.</span>
+
+        </div>
+    </footer>
 
 </body>
 </html>
