@@ -1,115 +1,499 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Revathi</title>
-    <meta name="description" content="Learn about Revathi's education, background and journey into data analytics.">
+
+    <title>About Me | Revathi N</title>
+
+    <meta name="description" content="Learn about Revathi N, MBA Analytics student, Computer Science Engineer and aspiring Data Analyst.">
+
     <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
 
-<header>
-    <nav class="navbar">
-        <a href="index.html" class="logo">REVATHI<span>.</span></a>
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar container">
 
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="skills.html">Skills</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="certification.html">Certifications</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-</header>
+            <a href="index.html" class="logo">
+                <span class="logo-mark">R</span>
+                <span>revathi<span class="logo-dot">.</span></span>
+            </a>
 
-<main class="page-container">
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-    <section class="page-heading">
-        <p class="eyebrow">GET TO KNOW ME</p>
-        <h1>About <span>Me</span></h1>
-        <p>My background, interests and professional journey.</p>
-    </section>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="certification.html">Certifications</a></li>
+                <li><a href="index.html#contact" class="nav-contact">Let's Connect ↗</a></li>
+            </ul>
 
-    <section class="about-content">
+        </nav>
+    </header>
 
-        <div class="about-card">
-            <h2>Who I Am</h2>
 
-            <p>
-                I am an MBA student with an academic background
-                in Computer Science Engineering. I am interested
-                in the intersection of business and technology,
-                particularly how data can support better business
-                decisions.
-            </p>
+    <main>
 
-            <p>
-                I am currently developing my skills in data
-                analytics, business intelligence and data
-                visualisation. My learning journey focuses on
-                practical applications and solving real-world
-                business problems.
-            </p>
+        <!-- Page Hero -->
+        <section class="inner-hero">
+            <div class="container">
 
-            <p>
-                My goal is to build a career as a Data Analyst
-                and contribute to organisations by transforming
-                data into meaningful insights.
-            </p>
-        </div>
+                <div class="inner-hero-content reveal">
 
-        <div class="about-card">
-            <h2>Education</h2>
+                    <p class="eyebrow">GET TO KNOW ME</p>
 
-            <div class="education-item">
-                <p class="education-label">CURRENTLY PURSUING</p>
-                <h3>Master of Business Administration (MBA)</h3>
-                <p>Bapuji Institute of Engineering and Technology</p>
-                <p class="muted-text">Davanagere, Karnataka</p>
+                    <h1>
+                        Beyond the
+                        <span>numbers.</span>
+                    </h1>
+
+                    <p>
+                        A little about my background, my learning journey
+                        and my interest in turning data into meaningful
+                        business insights.
+                    </p>
+
+                    <div class="breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span>/</span>
+                        <span>About Me</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Introduction -->
+        <section class="section about-page-intro">
+
+            <div class="container about-page-grid">
+
+                <div class="about-intro-main reveal">
+
+                    <p class="eyebrow">01 / MY INTRODUCTION</p>
+
+                    <h2>
+                        Hello, I'm Revathi
+                        <span> N.</span>
+                    </h2>
+
+                    <p class="about-lead">
+                        An MBA Analytics student with a foundation in
+                        Computer Science Engineering and a growing passion
+                        for Data Analytics and Business Intelligence.
+                    </p>
+
+                    <p>
+                        My academic journey has helped me develop an
+                        understanding of both technology and business.
+                        I am interested in exploring how data can be
+                        collected, analysed and presented to solve
+                        practical business problems.
+                    </p>
+
+                    <p>
+                        I am continuously developing my skills in Excel,
+                        SQL, Power BI and Python through structured
+                        learning and hands-on projects.
+                    </p>
+
+                    <p>
+                        My goal is to build a career where I can combine
+                        analytical thinking, technical knowledge and
+                        business understanding to support better
+                        decision-making.
+                    </p>
+
+                    <a href="resume.pdf" class="btn btn-primary" download>
+                        Download My Resume <span>↓</span>
+                    </a>
+
+                </div>
+
+
+                <div class="about-profile-panel reveal">
+
+                    <div class="profile-initial">R</div>
+
+                    <p class="profile-name">Revathi N</p>
+
+                    <p class="profile-role">
+                        MBA Analytics Student
+                    </p>
+
+                    <div class="profile-divider"></div>
+
+                    <div class="profile-detail">
+                        <span>EDUCATION</span>
+                        <strong>MBA – Analytics</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>BACKGROUND</span>
+                        <strong>Computer Science Engineering</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>CAREER INTEREST</span>
+                        <strong>Data & Business Analytics</strong>
+                    </div>
+
+                    <div class="profile-detail">
+                        <span>LOCATION</span>
+                        <strong>Davanagere, Karnataka</strong>
+                    </div>
+
+                    <div class="profile-availability">
+                        <span></span>
+                        Open to Internship Opportunities
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="education-item">
-                <p class="education-label">UNDERGRADUATE</p>
-                <h3>Bachelor of Engineering (B.E.)</h3>
-                <p>Computer Science and Engineering</p>
+        </section>
+
+
+        <!-- Education -->
+        <section class="section education-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div>
+                        <p class="eyebrow">02 / EDUCATION</p>
+
+                        <h2>
+                            My academic
+                            <span>journey.</span>
+                        </h2>
+                    </div>
+
+                    <p class="section-side-note">
+                        Building a foundation in technology
+                        and business.
+                    </p>
+
+                </div>
+
+
+                <div class="education-timeline">
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-card">
+
+                            <div class="timeline-top">
+                                <span class="timeline-year">2025 – 2027</span>
+                                <span class="timeline-number">01</span>
+                            </div>
+
+                            <p class="timeline-category">
+                                POSTGRADUATION
+                            </p>
+
+                            <h3>
+                                Master of Business Administration
+                            </h3>
+
+                            <h4>Analytics</h4>
+
+                            <p class="timeline-institute">
+                                Bapuji Institute of Engineering and Technology,
+                                Davanagere
+                            </p>
+
+                            <p class="timeline-description">
+                                Developing business and analytical
+                                understanding through management studies,
+                                business analytics and finance.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Business Analytics</span>
+                                <span>Finance</span>
+                                <span>Management</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item reveal">
+
+                        <div class="timeline-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="timeline-card">
+
+                            <div class="timeline-top">
+                                <span class="timeline-year">2021 – 2025</span>
+                                <span class="timeline-number">02</span>
+                            </div>
+
+                            <p class="timeline-category">
+                                UNDERGRADUATION
+                            </p>
+
+                            <h3>
+                                Bachelor of Engineering
+                            </h3>
+
+                            <h4>Computer Science and Engineering</h4>
+
+                            <p class="timeline-institute">
+                                Bapuji Institute of Engineering and Technology,
+                                Davanagere
+                            </p>
+
+                            <p class="timeline-description">
+                                Built a technical foundation in computing,
+                                programming and software development.
+                                This experience sparked my interest in
+                                connecting technology with business problems.
+                            </p>
+
+                            <div class="timeline-tags">
+                                <span>Computer Science</span>
+                                <span>Programming</span>
+                                <span>Software Development</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-        </div>
 
-        <div class="about-card">
-            <h2>Career Interests</h2>
+        </section>
 
-            <div class="interest-list">
-                <span>Data Analytics</span>
-                <span>Business Analytics</span>
-                <span>Business Intelligence</span>
-                <span>Data Visualisation</span>
-                <span>Business Decision Making</span>
+
+        <!-- Career Direction -->
+        <section class="section career-section">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <div>
+                        <p class="eyebrow">03 / MY DIRECTION</p>
+
+                        <h2>
+                            What drives
+                            <span>me forward.</span>
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="career-grid">
+
+                    <div class="career-card reveal">
+
+                        <div class="career-icon">⌕</div>
+
+                        <span class="card-number">01 / ANALYSE</span>
+
+                        <h3>Understanding Data</h3>
+
+                        <p>
+                            Exploring datasets, identifying patterns,
+                            cleaning information and finding meaningful
+                            insights.
+                        </p>
+
+                    </div>
+
+
+                    <div class="career-card reveal">
+
+                        <div class="career-icon">▥</div>
+
+                        <span class="card-number">02 / VISUALISE</span>
+
+                        <h3>Communicating Insights</h3>
+
+                        <p>
+                            Presenting information through meaningful
+                            visualisations, reports and dashboards
+                            that support understanding.
+                        </p>
+
+                    </div>
+
+
+                    <div class="career-card reveal">
+
+                        <div class="career-icon">◈</div>
+
+                        <span class="card-number">03 / DECIDE</span>
+
+                        <h3>Solving Problems</h3>
+
+                        <p>
+                            Applying analytical thinking and business
+                            understanding to explore practical
+                            problems and support decisions.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
+
+        </section>
+
+
+        <!-- Personal Interests -->
+        <section class="section interests-section">
+
+            <div class="container interests-grid">
+
+                <div class="interests-heading reveal">
+
+                    <p class="eyebrow">04 / BEYOND ACADEMICS</p>
+
+                    <h2>
+                        Always curious.
+                        <span>Always learning.</span>
+                    </h2>
+
+                    <p>
+                        I believe continuous learning and practical
+                        experimentation are important parts of
+                        professional growth.
+                    </p>
+
+                </div>
+
+
+                <div class="interests-list reveal">
+
+                    <div class="interest-item">
+                        <span class="interest-icon">01</span>
+                        <div>
+                            <h3>Learning New Technologies</h3>
+                            <p>Exploring tools and technologies that strengthen my analytical skills.</p>
+                        </div>
+                        <span class="interest-arrow">↗</span>
+                    </div>
+
+                    <div class="interest-item">
+                        <span class="interest-icon">02</span>
+                        <div>
+                            <h3>Building Projects</h3>
+                            <p>Applying concepts through practical projects and experimentation.</p>
+                        </div>
+                        <span class="interest-arrow">↗</span>
+                    </div>
+
+                    <div class="interest-item">
+                        <span class="interest-icon">03</span>
+                        <div>
+                            <h3>Business Problem Solving</h3>
+                            <p>Understanding how data can create value for organisations.</p>
+                        </div>
+                        <span class="interest-arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Closing CTA -->
+        <section class="about-cta">
+
+            <div class="container">
+
+                <div class="about-cta-content reveal">
+
+                    <p class="eyebrow">THE JOURNEY CONTINUES</p>
+
+                    <h2>
+                        Curious about what
+                        <span>I'm building?</span>
+                    </h2>
+
+                    <p>
+                        Explore my projects, technical skills and
+                        certifications.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="projects.html" class="btn btn-primary">
+                            Explore Projects ↗
+                        </a>
+
+                        <a href="skills.html" class="btn btn-secondary">
+                            View My Skills
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-mark">R</span>
+                <span>revathi<span class="logo-dot">.</span></span>
+            </a>
+
+            <p>Designed & built with curiosity by Revathi N.</p>
+
+            <span>
+                © <span id="year"></span> All Rights Reserved.
+            </span>
+
         </div>
 
-        <div class="about-card">
-            <h2>My Approach to Learning</h2>
-
-            <p>
-                I believe in learning through practical
-                experience. I focus on building projects,
-                analysing datasets and continuously improving
-                my technical and problem-solving skills.
-            </p>
-        </div>
-
-    </section>
-
-</main>
-
-<footer>
-    <p>© 2026 Revathi. All rights reserved.</p>
-</footer>
-
-<script src="js/script.js"></script>
+    </footer>
 
 </body>
 </html>
