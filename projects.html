@@ -21,6 +21,72 @@
            PROJECTS PAGE - CLEAN DESIGN
         ================================== */
 
+        /* HEADER FIX */
+
+        .site-header .nav-container {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .site-header .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .site-header .logo-mark {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: #20231f;
+            color: #ffffff;
+            border-radius: 11px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .site-header .logo-dot {
+            color: var(--accent-dark);
+        }
+
+        .site-header nav {
+            margin-left: auto;
+        }
+
+        .site-header nav.nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 25px;
+        }
+
+        .site-header nav.nav-links a {
+            white-space: nowrap;
+        }
+
+        .site-header .nav-contact {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #20231f;
+            color: #ffffff;
+            border-radius: 9px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .site-header .nav-contact:hover {
+            background: #88754e;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* PROJECTS PAGE */
+
         .projects-clean {
             background: #ffffff;
         }
@@ -350,8 +416,17 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 700px) {
+        @media (max-width: 760px) {
+            .site-header .nav-container {
+                min-height: 72px;
+            }
 
+            .site-header nav {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 700px) {
             .projects-clean .projects-hero {
                 padding: 60px 0 45px;
             }
@@ -389,9 +464,7 @@
             .projects-clean .projects-contact h2 {
                 font-size: 25px;
             }
-
         }
-
     </style>
 </head>
 
@@ -402,9 +475,14 @@
 <header class="site-header">
     <div class="container nav-container">
 
-        <a href="index.html" class="logo">Revathi<span>.</span></a>
+        <a href="index.html" class="logo">
+            <span class="logo-mark">R</span>
+            <span>revathi<span class="logo-dot">.</span></span>
+        </a>
 
-        <button class="menu-toggle" aria-label="Toggle navigation">
+        <button class="menu-toggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
             <span></span>
             <span></span>
             <span></span>
@@ -416,16 +494,13 @@
             <a href="skills.html">Skills</a>
             <a href="projects.html" class="active">Projects</a>
             <a href="certification.html">Certifications</a>
-            <a href="index.html#contact" class="nav-contact">Let's Connect</a>
+            <a href="index.html#contact" class="nav-contact">Let's Connect ↗</a>
         </nav>
 
     </div>
 </header>
 
-
 <main class="projects-clean">
-
-    <!-- INTRODUCTION -->
 
     <section class="projects-hero">
         <div class="container">
@@ -442,7 +517,6 @@
             </p>
 
             <div class="projects-summary">
-
                 <div class="summary-item">
                     <strong>03</strong>
                     <span>Featured Projects</span>
@@ -457,14 +531,10 @@
                     <strong>01</strong>
                     <span>In Progress</span>
                 </div>
-
             </div>
 
         </div>
     </section>
-
-
-    <!-- PROJECT LIST -->
 
     <section class="projects-list-section">
         <div class="container">
@@ -474,7 +544,6 @@
                 <h2>My Projects</h2>
                 <p>Explore the purpose, features and technologies behind each project.</p>
             </div>
-
 
             <!-- PROJECT 1 -->
 
@@ -498,7 +567,6 @@
 
                     <div>
                         <h4 class="information-heading">Key Features</h4>
-
                         <ul class="feature-list">
                             <li>Daily task creation, organisation and management.</li>
                             <li>Calendar and weekly schedule views.</li>
@@ -510,7 +578,6 @@
 
                     <div>
                         <h4 class="information-heading">What It Demonstrates</h4>
-
                         <ul class="feature-list">
                             <li>Building a web application using Flask.</li>
                             <li>Storing and managing information with SQLite.</li>
@@ -523,7 +590,6 @@
 
                 <div class="technology-section">
                     <h4 class="information-heading">Technologies Used</h4>
-
                     <div class="technology-tags">
                         <span>Python</span>
                         <span>Flask</span>
@@ -540,7 +606,6 @@
                 </div>
 
             </article>
-
 
             <!-- PROJECT 2 -->
 
@@ -565,7 +630,6 @@
 
                     <div>
                         <h4 class="information-heading">Planned Features</h4>
-
                         <ul class="feature-list">
                             <li>Analysis of Indian business datasets.</li>
                             <li>Business performance monitoring.</li>
@@ -578,7 +642,6 @@
 
                     <div>
                         <h4 class="information-heading">Project Objectives</h4>
-
                         <ul class="feature-list">
                             <li>Convert business data into meaningful information.</li>
                             <li>Support data-driven management decisions.</li>
@@ -591,7 +654,6 @@
 
                 <div class="technology-section">
                     <h4 class="information-heading">Planned Technologies</h4>
-
                     <div class="technology-tags">
                         <span>Python</span>
                         <span>SQL</span>
@@ -607,7 +669,6 @@
                 </div>
 
             </article>
-
 
             <!-- PROJECT 3 -->
 
@@ -632,7 +693,6 @@
 
                     <div>
                         <h4 class="information-heading">Project Highlights</h4>
-
                         <ul class="feature-list">
                             <li>Video frame processing using OpenCV.</li>
                             <li>Cartoon-style visual transformation.</li>
@@ -643,7 +703,6 @@
 
                     <div>
                         <h4 class="information-heading">What It Demonstrates</h4>
-
                         <ul class="feature-list">
                             <li>Using Python for image and video processing.</li>
                             <li>Applying computer vision techniques.</li>
@@ -656,7 +715,6 @@
 
                 <div class="technology-section">
                     <h4 class="information-heading">Technologies Used</h4>
-
                     <div class="technology-tags">
                         <span>Python</span>
                         <span>OpenCV</span>
@@ -675,16 +733,12 @@
         </div>
     </section>
 
-
-    <!-- APPROACH -->
-
     <section class="approach-section">
         <div class="container">
 
             <div class="approach-panel">
 
                 <p class="eyebrow">MY APPROACH</p>
-
                 <h2>Learning through practical work.</h2>
 
                 <p class="approach-intro">
@@ -720,14 +774,10 @@
         </div>
     </section>
 
-
-    <!-- CONTACT -->
-
     <section class="projects-contact">
         <div class="container">
 
             <p class="eyebrow">LET'S CONNECT</p>
-
             <h2>Let's create something meaningful.</h2>
 
             <p>
@@ -745,9 +795,6 @@
 
 </main>
 
-
-<!-- FOOTER -->
-
 <footer class="site-footer">
     <div class="container footer-content">
 
@@ -755,18 +802,14 @@
 
         <div class="footer-links">
             <a href="https://github.com/Revathi8814" target="_blank" rel="noopener noreferrer">GitHub</a>
-
             <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-
             <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
         </div>
 
     </div>
 </footer>
 
-
 <script src="js/script.js"></script>
 
 </body>
 </html>
-
