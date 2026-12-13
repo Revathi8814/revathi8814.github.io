@@ -207,3 +207,17 @@ footer {
         font-size: 15px;
     }
 }
+
+/* ACTIVE NAVIGATION LINK */
+
+.nav-links a[aria-current="page"] {
+    color: #7774b9;
+    font-weight: bold;
+}
+
+/* TEXT SELECTION */
+
+::selection {
+    background: #7774b9;
+    color: #ffffff;
+}
