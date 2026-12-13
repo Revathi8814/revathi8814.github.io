@@ -7,7 +7,7 @@
 
     <title>Projects | Revathi</title>
 
-    <meta name="description" content="Explore Revathi's projects in data analytics, business intelligence, web development and computer vision.">
+    <meta name="description" content="Explore Revathi's projects in data analytics, business intelligence, Python development and computer vision.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,384 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ==================================
+           PROJECTS PAGE - CLEAN DESIGN
+        ================================== */
+
+        .projects-clean {
+            background: #ffffff;
+        }
+
+        .projects-clean .projects-hero {
+            padding: 85px 0 65px;
+            background: #fafaf8;
+            border-bottom: 1px solid #e9e8e2;
+        }
+
+        .projects-clean .projects-hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 54px);
+            line-height: 1.2;
+            letter-spacing: -1.8px;
+            color: #20231f;
+            max-width: 720px;
+        }
+
+        .projects-clean .projects-hero h1 span {
+            color: #88754e;
+        }
+
+        .projects-clean .hero-description {
+            max-width: 650px;
+            margin-top: 18px;
+            color: #62655d;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .projects-clean .projects-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 32px;
+        }
+
+        .projects-clean .summary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .projects-clean .summary-item strong {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 23px;
+            color: #20231f;
+        }
+
+        .projects-clean .summary-item span {
+            font-size: 11px;
+            color: #777970;
+        }
+
+        /* PROJECT LIST */
+
+        .projects-clean .projects-list-section {
+            padding: 75px 0 85px;
+        }
+
+        .projects-clean .projects-section-heading {
+            margin-bottom: 35px;
+        }
+
+        .projects-clean .projects-section-heading h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            color: #20231f;
+        }
+
+        .projects-clean .projects-section-heading p {
+            margin-top: 8px;
+            color: #70736a;
+            font-size: 13px;
+        }
+
+        /* INDIVIDUAL PROJECT */
+
+        .projects-clean .clean-project-card {
+            background: #ffffff;
+            border: 1px solid #e9e8e2;
+            border-radius: 15px;
+            padding: 32px;
+            margin-bottom: 25px;
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        transform 0.3s ease;
+        }
+
+        .projects-clean .clean-project-card:hover {
+            border-color: #d5c9ad;
+            box-shadow: 0 15px 40px rgba(30, 32, 27, 0.07);
+            transform: translateY(-3px);
+        }
+
+        .projects-clean .project-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .projects-clean .project-category {
+            color: #88754e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+
+        .projects-clean .project-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .projects-clean .project-status::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .projects-clean .status-completed {
+            color: #4d7959;
+            background: #edf5ed;
+        }
+
+        .projects-clean .status-completed::before {
+            background: #5b9868;
+        }
+
+        .projects-clean .status-progress {
+            color: #95713b;
+            background: #f8f1e3;
+        }
+
+        .projects-clean .status-progress::before {
+            background: #c49a4e;
+        }
+
+        .projects-clean .project-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            line-height: 1.35;
+            color: #20231f;
+            margin-bottom: 12px;
+        }
+
+        .projects-clean .project-description {
+            max-width: 850px;
+            color: #62655d;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* INFORMATION GRID */
+
+        .projects-clean .project-information {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin-top: 27px;
+            padding-top: 24px;
+            border-top: 1px solid #efeee9;
+        }
+
+        .projects-clean .information-heading {
+            font-size: 12px;
+            font-weight: 700;
+            color: #30332d;
+            margin-bottom: 14px;
+        }
+
+        .projects-clean .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .projects-clean .feature-list li {
+            position: relative;
+            padding-left: 18px;
+            color: #62655d;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .projects-clean .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #88754e;
+            font-weight: 700;
+        }
+
+        /* TECHNOLOGIES */
+
+        .projects-clean .technology-section {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid #efeee9;
+        }
+
+        .projects-clean .technology-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .projects-clean .technology-tags span {
+            padding: 7px 12px;
+            background: #f6f5f1;
+            border: 1px solid #eae8e0;
+            border-radius: 5px;
+            color: #555950;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .projects-clean .project-bottomline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 23px;
+            padding-top: 17px;
+            border-top: 1px solid #efeee9;
+        }
+
+        .projects-clean .project-bottomline span {
+            color: #92948b;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .projects-clean .project-bottomline .project-index {
+            color: #88754e;
+        }
+
+        /* PROJECT APPROACH */
+
+        .projects-clean .approach-section {
+            padding: 0 0 85px;
+        }
+
+        .projects-clean .approach-panel {
+            padding: 35px;
+            background: #f4f3ef;
+            border: 1px solid #e9e8e2;
+            border-radius: 15px;
+        }
+
+        .projects-clean .approach-panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            color: #20231f;
+            margin-bottom: 10px;
+        }
+
+        .projects-clean .approach-intro {
+            max-width: 650px;
+            color: #62655d;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .projects-clean .approach-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .projects-clean .approach-step {
+            padding-top: 18px;
+            border-top: 1px solid #dedbd1;
+        }
+
+        .projects-clean .approach-step > span {
+            color: #88754e;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .projects-clean .approach-step h3 {
+            margin: 8px 0 5px;
+            font-size: 14px;
+            color: #20231f;
+        }
+
+        .projects-clean .approach-step p {
+            color: #62655d;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* CONTACT */
+
+        .projects-clean .projects-contact {
+            text-align: center;
+            padding: 0 0 85px;
+        }
+
+        .projects-clean .projects-contact h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 30px;
+            color: #20231f;
+            margin-bottom: 12px;
+        }
+
+        .projects-clean .projects-contact p {
+            max-width: 570px;
+            margin: 0 auto 23px;
+            color: #62655d;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+
+            .projects-clean .projects-hero {
+                padding: 60px 0 45px;
+            }
+
+            .projects-clean .projects-list-section {
+                padding: 50px 0 60px;
+            }
+
+            .projects-clean .clean-project-card {
+                padding: 22px;
+            }
+
+            .projects-clean .project-information {
+                grid-template-columns: 1fr;
+                gap: 23px;
+            }
+
+            .projects-clean .approach-steps {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .projects-clean .approach-panel {
+                padding: 25px 21px;
+            }
+
+            .projects-clean .projects-summary {
+                gap: 23px;
+            }
+
+            .projects-clean .project-title {
+                font-size: 21px;
+            }
+
+            .projects-clean .projects-contact h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
@@ -45,38 +423,39 @@
 </header>
 
 
-<main>
+<main class="projects-clean">
 
-    <!-- PAGE INTRODUCTION -->
+    <!-- INTRODUCTION -->
 
-    <section class="inner-hero">
+    <section class="projects-hero">
         <div class="container">
 
             <p class="eyebrow">MY WORK / PROJECT PORTFOLIO</p>
 
-            <h1>Ideas transformed into <span>real solutions.</span></h1>
+            <h1>Projects built through <span>learning and practice.</span></h1>
 
-            <p class="inner-hero-description">
-                A collection of projects where I combine technology,
-                analytical thinking and problem-solving to build
-                practical solutions.
+            <p class="hero-description">
+                I enjoy applying technology and analytical thinking
+                to practical problems. Here are some of the projects
+                I've developed and the business intelligence solution
+                I'm currently working towards.
             </p>
 
-            <div class="projects-overview-stats">
+            <div class="projects-summary">
 
-                <div class="project-stat">
-                    <span class="project-stat-number">03</span>
-                    <span class="project-stat-label">Featured Projects</span>
+                <div class="summary-item">
+                    <strong>03</strong>
+                    <span>Featured Projects</span>
                 </div>
 
-                <div class="project-stat">
-                    <span class="project-stat-number">02</span>
-                    <span class="project-stat-label">Technology Areas</span>
+                <div class="summary-item">
+                    <strong>02</strong>
+                    <span>Developed Projects</span>
                 </div>
 
-                <div class="project-stat">
-                    <span class="project-stat-number">01</span>
-                    <span class="project-stat-label">Project In Progress</span>
+                <div class="summary-item">
+                    <strong>01</strong>
+                    <span>In Progress</span>
                 </div>
 
             </div>
@@ -85,372 +464,253 @@
     </section>
 
 
-    <!-- PROJECTS SECTION -->
+    <!-- PROJECT LIST -->
 
-    <section class="projects-page-section">
+    <section class="projects-list-section">
         <div class="container">
 
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">SELECTED WORK</p>
-                    <h2>Projects I've <span>worked on.</span></h2>
+            <div class="projects-section-heading">
+                <p class="eyebrow">SELECTED WORK</p>
+                <h2>My Projects</h2>
+                <p>Explore the purpose, features and technologies behind each project.</p>
+            </div>
+
+
+            <!-- PROJECT 1 -->
+
+            <article class="clean-project-card">
+
+                <div class="project-topline">
+                    <span class="project-category">01 / WEB DEVELOPMENT</span>
+                    <span class="project-status status-completed">Developed</span>
                 </div>
 
-                <p class="section-description">
-                    Exploring practical applications of programming,
-                    business analytics and computer vision.
+                <h3 class="project-title">DAYFLOW – Daily Task Scheduler</h3>
+
+                <p class="project-description">
+                    DAYFLOW is a productivity and task management web
+                    application developed to help users organise their
+                    daily activities, manage study schedules and track
+                    their progress through a single workspace.
                 </p>
-            </div>
 
+                <div class="project-information">
 
-            <div class="projects-dashboard-grid">
+                    <div>
+                        <h4 class="information-heading">Key Features</h4>
 
-
-                <!-- PROJECT 1: DAYFLOW -->
-
-                <article class="project-dashboard-card">
-
-                    <div class="project-visual dayflow-visual">
-
-                        <div class="project-visual-top">
-                            <span class="visual-label">PROJECT 01</span>
-                            <span class="visual-icon">01</span>
-                        </div>
-
-                        <div class="dayflow-preview">
-
-                            <div class="preview-sidebar">
-                                <div class="preview-logo">D.</div>
-                                <div class="preview-menu active"></div>
-                                <div class="preview-menu"></div>
-                                <div class="preview-menu"></div>
-                                <div class="preview-menu"></div>
-                            </div>
-
-                            <div class="preview-content">
-
-                                <div class="preview-heading">
-                                    <div>
-                                        <span class="preview-small-text">YOUR WORKSPACE</span>
-                                        <div class="preview-title">My Dashboard</div>
-                                    </div>
-                                    <div class="preview-avatar">R</div>
-                                </div>
-
-                                <div class="preview-stats">
-                                    <div class="preview-stat-card">
-                                        <span>Tasks</span>
-                                        <strong>12</strong>
-                                    </div>
-                                    <div class="preview-stat-card">
-                                        <span>Done</span>
-                                        <strong>08</strong>
-                                    </div>
-                                    <div class="preview-stat-card">
-                                        <span>Pending</span>
-                                        <strong>04</strong>
-                                    </div>
-                                </div>
-
-                                <div class="preview-task-area">
-                                    <span>Today's Schedule</span>
-                                    <div class="preview-task-line"></div>
-                                    <div class="preview-task-line short"></div>
-                                    <div class="preview-task-line"></div>
-                                </div>
-
-                            </div>
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Daily task creation, organisation and management.</li>
+                            <li>Calendar and weekly schedule views.</li>
+                            <li>Customisable focus and break sessions.</li>
+                            <li>Study roadmap for organising learning activities.</li>
+                            <li>Daily notes and task reminders.</li>
+                        </ul>
                     </div>
 
+                    <div>
+                        <h4 class="information-heading">What It Demonstrates</h4>
 
-                    <div class="project-card-content">
-
-                        <div class="project-card-meta">
-                            <span class="project-category-label">WEB DEVELOPMENT</span>
-                            <span class="project-status-label completed-label">
-                                <span></span> Developed
-                            </span>
-                        </div>
-
-                        <h3>DAYFLOW – Daily Task Scheduler</h3>
-
-                        <p>
-                            A productivity and task management web application
-                            designed to help users organise daily activities,
-                            manage study schedules and monitor their progress.
-                        </p>
-
-                        <div class="project-details">
-                            <h4>Key Features</h4>
-
-                            <ul>
-                                <li>Daily task creation and management</li>
-                                <li>Calendar and weekly schedule views</li>
-                                <li>Customisable focus and break sessions</li>
-                                <li>Study roadmap and progress tracking</li>
-                                <li>Daily notes and task reminders</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Flask</span>
-                            <span>SQLite</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span>PRODUCTIVITY APPLICATION</span>
-                            <span class="project-number">01 / 03</span>
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Building a web application using Flask.</li>
+                            <li>Storing and managing information with SQLite.</li>
+                            <li>Creating interactive user interfaces.</li>
+                            <li>Connecting application features with backend logic.</li>
+                        </ul>
                     </div>
 
-                </article>
+                </div>
+
+                <div class="technology-section">
+                    <h4 class="information-heading">Technologies Used</h4>
+
+                    <div class="technology-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>SQLite</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="project-bottomline">
+                    <span>PRODUCTIVITY APPLICATION</span>
+                    <span class="project-index">PROJECT 01</span>
+                </div>
+
+            </article>
 
 
+            <!-- PROJECT 2 -->
 
-                <!-- PROJECT 2: DECISION360 AI -->
+            <article class="clean-project-card">
 
-                <article class="project-dashboard-card">
+                <div class="project-topline">
+                    <span class="project-category">02 / BUSINESS & DATA ANALYTICS</span>
+                    <span class="project-status status-progress">In Progress</span>
+                </div>
 
-                    <div class="project-visual decision-visual">
+                <h3 class="project-title">DECISION360 AI – Business Decision Intelligence System</h3>
 
-                        <div class="project-visual-top">
-                            <span class="visual-label">PROJECT 02</span>
-                            <span class="visual-icon">02</span>
-                        </div>
+                <p class="project-description">
+                    DECISION360 AI is a planned AI-powered Business
+                    Decision Intelligence System designed to help
+                    organisations understand business performance,
+                    identify trends and generate insights that support
+                    better management decisions.
+                </p>
 
-                        <div class="decision-preview">
+                <div class="project-information">
 
-                            <div class="decision-preview-header">
-                                <div>
-                                    <span class="preview-small-text">BUSINESS INTELLIGENCE</span>
-                                    <div class="decision-preview-title">DECISION360 AI</div>
-                                </div>
-                                <div class="decision-ai-label">AI INSIGHTS</div>
-                            </div>
+                    <div>
+                        <h4 class="information-heading">Planned Features</h4>
 
-                            <div class="decision-metric-grid">
-                                <div class="decision-metric">
-                                    <span>Revenue</span>
-                                    <strong>Analysis</strong>
-                                </div>
-                                <div class="decision-metric">
-                                    <span>Growth</span>
-                                    <strong>Trends</strong>
-                                </div>
-                            </div>
-
-                            <div class="decision-chart">
-                                <div class="chart-heading">Business Performance</div>
-                                <div class="chart-bars">
-                                    <span style="height: 35%"></span>
-                                    <span style="height: 55%"></span>
-                                    <span style="height: 45%"></span>
-                                    <span style="height: 75%"></span>
-                                    <span style="height: 62%"></span>
-                                    <span style="height: 90%"></span>
-                                    <span style="height: 78%"></span>
-                                </div>
-                            </div>
-
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Analysis of Indian business datasets.</li>
+                            <li>Business performance monitoring.</li>
+                            <li>Interactive analytical dashboards.</li>
+                            <li>Identification of business trends and patterns.</li>
+                            <li>AI-assisted business insights.</li>
+                            <li>Web application for decision support.</li>
+                        </ul>
                     </div>
 
+                    <div>
+                        <h4 class="information-heading">Project Objectives</h4>
 
-                    <div class="project-card-content">
-
-                        <div class="project-card-meta">
-                            <span class="project-category-label">BUSINESS & DATA ANALYTICS</span>
-                            <span class="project-status-label progress-label">
-                                <span></span> In Progress
-                            </span>
-                        </div>
-
-                        <h3>DECISION360 AI</h3>
-
-                        <p>
-                            An AI-powered Business Decision Intelligence
-                            System planned to help businesses analyse
-                            performance, identify trends and generate
-                            meaningful insights for better decisions.
-                        </p>
-
-                        <div class="project-details">
-                            <h4>Planned Features</h4>
-
-                            <ul>
-                                <li>Analysis of Indian business datasets</li>
-                                <li>Business performance monitoring</li>
-                                <li>Interactive analytical dashboards</li>
-                                <li>Business trend and pattern identification</li>
-                                <li>AI-assisted business insights</li>
-                                <li>Web-based decision support application</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>SQL</span>
-                            <span>Power BI</span>
-                            <span>Machine Learning</span>
-                            <span>Business Analytics</span>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span>BUSINESS INTELLIGENCE</span>
-                            <span class="project-number">02 / 03</span>
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Convert business data into meaningful information.</li>
+                            <li>Support data-driven management decisions.</li>
+                            <li>Explore business intelligence techniques.</li>
+                            <li>Combine analytics with technology.</li>
+                        </ul>
                     </div>
 
-                </article>
+                </div>
+
+                <div class="technology-section">
+                    <h4 class="information-heading">Planned Technologies</h4>
+
+                    <div class="technology-tags">
+                        <span>Python</span>
+                        <span>SQL</span>
+                        <span>Power BI</span>
+                        <span>Machine Learning</span>
+                        <span>Business Analytics</span>
+                    </div>
+                </div>
+
+                <div class="project-bottomline">
+                    <span>BUSINESS INTELLIGENCE</span>
+                    <span class="project-index">PROJECT 02</span>
+                </div>
+
+            </article>
 
 
+            <!-- PROJECT 3 -->
 
-                <!-- PROJECT 3: VIDEO CARTOONIFICATION -->
+            <article class="clean-project-card">
 
-                <article class="project-dashboard-card">
+                <div class="project-topline">
+                    <span class="project-category">03 / COMPUTER VISION</span>
+                    <span class="project-status status-completed">Developed</span>
+                </div>
 
-                    <div class="project-visual cartoon-visual">
+                <h3 class="project-title">Video Cartoonification</h3>
 
-                        <div class="project-visual-top">
-                            <span class="visual-label">PROJECT 03</span>
-                            <span class="visual-icon">03</span>
-                        </div>
+                <p class="project-description">
+                    A Python-based computer vision project that converts
+                    ordinary video footage into cartoon-style visuals
+                    using OpenCV and image processing techniques.
+                    The project focuses on processing video frames
+                    and applying visual transformation techniques.
+                </p>
 
-                        <div class="cartoon-preview">
+                <div class="project-information">
 
-                            <div class="cartoon-frame original-frame">
-                                <div class="frame-overlay">VIDEO INPUT</div>
-                                <div class="frame-scene">
-                                    <div class="scene-sun"></div>
-                                    <div class="scene-mountain mountain-one"></div>
-                                    <div class="scene-mountain mountain-two"></div>
-                                    <div class="scene-ground"></div>
-                                </div>
-                            </div>
+                    <div>
+                        <h4 class="information-heading">Project Highlights</h4>
 
-                            <div class="cartoon-transform-arrow">→</div>
-
-                            <div class="cartoon-frame output-frame">
-                                <div class="frame-overlay">CARTOON OUTPUT</div>
-                                <div class="frame-scene">
-                                    <div class="scene-sun"></div>
-                                    <div class="scene-mountain mountain-one"></div>
-                                    <div class="scene-mountain mountain-two"></div>
-                                    <div class="scene-ground"></div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="cartoon-caption">
-                            VIDEO PROCESSING <span>•</span> OPENCV
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Video frame processing using OpenCV.</li>
+                            <li>Cartoon-style visual transformation.</li>
+                            <li>Image filtering and edge enhancement.</li>
+                            <li>Processing video frames into cartoonified output.</li>
+                        </ul>
                     </div>
 
+                    <div>
+                        <h4 class="information-heading">What It Demonstrates</h4>
 
-                    <div class="project-card-content">
-
-                        <div class="project-card-meta">
-                            <span class="project-category-label">COMPUTER VISION</span>
-                            <span class="project-status-label completed-label">
-                                <span></span> Developed
-                            </span>
-                        </div>
-
-                        <h3>Video Cartoonification</h3>
-
-                        <p>
-                            A Python-based computer vision project that
-                            transforms ordinary video footage into
-                            cartoon-style visuals using OpenCV and
-                            image processing techniques.
-                        </p>
-
-                        <div class="project-details">
-                            <h4>Project Highlights</h4>
-
-                            <ul>
-                                <li>Video frame processing using OpenCV</li>
-                                <li>Cartoon-style visual transformation</li>
-                                <li>Image filtering and edge enhancement</li>
-                                <li>Processing frames into cartoonified output</li>
-                            </ul>
-                        </div>
-
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>OpenCV</span>
-                            <span>Image Processing</span>
-                            <span>Video Processing</span>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span>COMPUTER VISION</span>
-                            <span class="project-number">03 / 03</span>
-                        </div>
-
+                        <ul class="feature-list">
+                            <li>Using Python for image and video processing.</li>
+                            <li>Applying computer vision techniques.</li>
+                            <li>Working with OpenCV libraries.</li>
+                            <li>Transforming visual data through image processing.</li>
+                        </ul>
                     </div>
 
-                </article>
+                </div>
 
+                <div class="technology-section">
+                    <h4 class="information-heading">Technologies Used</h4>
 
-            </div>
+                    <div class="technology-tags">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>Image Processing</span>
+                        <span>Video Processing</span>
+                    </div>
+                </div>
+
+                <div class="project-bottomline">
+                    <span>COMPUTER VISION</span>
+                    <span class="project-index">PROJECT 03</span>
+                </div>
+
+            </article>
 
         </div>
     </section>
 
 
-    <!-- PROJECT APPROACH -->
+    <!-- APPROACH -->
 
-    <section class="project-approach-section">
+    <section class="approach-section">
         <div class="container">
 
-            <div class="project-approach-panel">
+            <div class="approach-panel">
 
-                <div class="project-approach-heading">
-                    <p class="eyebrow">MY APPROACH</p>
-                    <h2>Learning by <span>building.</span></h2>
-                    <p>
-                        Every project is an opportunity to explore
-                        new technologies, strengthen my skills and
-                        solve practical problems.
-                    </p>
-                </div>
+                <p class="eyebrow">MY APPROACH</p>
 
-                <div class="project-approach-steps">
+                <h2>Learning through practical work.</h2>
 
-                    <div class="project-approach-step">
+                <p class="approach-intro">
+                    I believe projects help connect theoretical knowledge
+                    with practical applications. My approach is to understand
+                    a problem, build a solution and improve it through learning.
+                </p>
+
+                <div class="approach-steps">
+
+                    <div class="approach-step">
                         <span>01</span>
-                        <div>
-                            <h3>Understand</h3>
-                            <p>Identify the problem and define the objective.</p>
-                        </div>
+                        <h3>Understand</h3>
+                        <p>Identify the problem and define the objective.</p>
                     </div>
 
-                    <div class="project-approach-step">
+                    <div class="approach-step">
                         <span>02</span>
-                        <div>
-                            <h3>Build</h3>
-                            <p>Apply technical knowledge to develop a solution.</p>
-                        </div>
+                        <h3>Develop</h3>
+                        <p>Apply technical and analytical knowledge to build a solution.</p>
                     </div>
 
-                    <div class="project-approach-step">
+                    <div class="approach-step">
                         <span>03</span>
-                        <div>
-                            <h3>Improve</h3>
-                            <p>Test, learn and continuously improve the outcome.</p>
-                        </div>
+                        <h3>Improve</h3>
+                        <p>Test, learn and refine the work through practice.</p>
                     </div>
 
                 </div>
@@ -461,26 +721,24 @@
     </section>
 
 
-    <!-- CONTACT CTA -->
+    <!-- CONTACT -->
 
-    <section class="projects-contact-section">
+    <section class="projects-contact">
         <div class="container">
 
-            <div class="projects-contact-content">
-                <p class="eyebrow">LET'S CONNECT</p>
+            <p class="eyebrow">LET'S CONNECT</p>
 
-                <h2>Have an interesting opportunity?</h2>
+            <h2>Let's create something meaningful.</h2>
 
-                <p>
-                    I'm interested in Data Analyst and Business Analyst
-                    internship opportunities where I can learn, contribute
-                    and grow.
-                </p>
+            <p>
+                I'm interested in Data Analyst and Business Analyst
+                internship opportunities where I can apply my skills,
+                learn from real-world challenges and contribute to a team.
+            </p>
 
-                <a href="index.html#contact" class="btn btn-primary">
-                    Get in Touch <span>↗</span>
-                </a>
-            </div>
+            <a href="index.html#contact" class="btn btn-primary">
+                Get in Touch <span>↗</span>
+            </a>
 
         </div>
     </section>
@@ -497,7 +755,9 @@
 
         <div class="footer-links">
             <a href="https://github.com/Revathi8814" target="_blank" rel="noopener noreferrer">GitHub</a>
+
             <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
             <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
         </div>
 
