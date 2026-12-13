@@ -2129,3 +2129,426 @@ section {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   SKILLS PAGE - WHITE DASHBOARD DESIGN
+========================================= */
+
+/* ---------- TECHNICAL SKILLS ---------- */
+
+.skills-page-section {
+    background: white;
+}
+
+.skills-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tool-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: white;
+    transition: var(--transition);
+}
+
+.tool-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #d8cbb0;
+}
+
+.tool-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.tool-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #eaf1e8;
+    color: #347b3e;
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.sql-icon {
+    background: #e9edf5;
+    color: #526b98;
+    font-size: 13px;
+}
+
+.powerbi-icon {
+    background: #f8f0d9;
+    color: #9c791f;
+}
+
+.python-icon {
+    background: #e9eef5;
+    color: #45668c;
+    font-size: 18px;
+}
+
+.tool-category {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.tool-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.tool-card > p {
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 46px;
+}
+
+.tool-progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 27px;
+    margin-bottom: 11px;
+}
+
+.tool-progress-info span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.tool-progress-info strong {
+    color: var(--accent-dark);
+    font-size: 10px;
+    text-align: right;
+}
+
+.skill-track {
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    background: #eeece6;
+    border-radius: 20px;
+}
+
+.skill-track span {
+    display: block;
+    height: 100%;
+    background: var(--accent-dark);
+    border-radius: 20px;
+    animation: skillGrow 1.4s ease both;
+    transform-origin: left;
+}
+
+@keyframes skillGrow {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.tool-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.tool-footer span:first-child {
+    font-weight: 800;
+    color: var(--accent-dark);
+}
+
+
+/* ---------- ANALYTICAL COMPETENCIES ---------- */
+
+.analytical-skills-section {
+    background: var(--background);
+}
+
+.analytics-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.analytics-skill-card {
+    position: relative;
+    padding: 27px 23px;
+    min-height: 260px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.analytics-skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #d8cbb0;
+}
+
+.analytics-number {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    color: #e6e2d9;
+    font-weight: 700;
+}
+
+.analytics-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    border-radius: 11px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.analytics-skill-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.analytics-skill-card p {
+    color: var(--secondary);
+    font-size: 11px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.analytics-tag {
+    display: inline-block;
+    padding: 7px 9px;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--accent-dark);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+
+/* ---------- ANALYTICAL APPROACH ---------- */
+
+.skills-approach-section {
+    background: white;
+}
+
+.approach-panel {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    padding: 55px;
+    background: #eeece4;
+    border-radius: 20px;
+}
+
+.approach-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+}
+
+.approach-heading h2 span {
+    color: var(--accent-dark);
+}
+
+.approach-heading > p:last-child {
+    color: var(--secondary);
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 360px;
+}
+
+.approach-steps {
+    display: flex;
+    flex-direction: column;
+}
+
+.approach-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 17px 0;
+    border-bottom: 1px solid #d9d5ca;
+    transition: var(--transition);
+}
+
+.approach-step:last-child {
+    border-bottom: none;
+}
+
+.approach-step:hover {
+    padding-left: 7px;
+}
+
+.approach-step > span {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: white;
+    color: var(--accent-dark);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.approach-step h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.approach-step p {
+    color: var(--secondary);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ---------- LEARNING CTA ---------- */
+
+.skills-learning-section {
+    padding: 75px 0;
+    background: var(--background);
+}
+
+.skills-learning-content {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.learning-symbol {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 27px;
+}
+
+.skills-learning-content > div:nth-child(2) {
+    flex: 1;
+}
+
+.skills-learning-content h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin: 5px 0;
+}
+
+.skills-learning-content > div:nth-child(2) > p:last-child {
+    color: var(--secondary);
+    font-size: 11px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.skills-learning-content .btn {
+    flex-shrink: 0;
+}
+
+
+/* ---------- SKILLS RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+
+    .analytics-skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .approach-panel {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .skills-learning-content {
+        flex-wrap: wrap;
+    }
+
+    .skills-learning-content .btn {
+        margin-left: 80px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .skills-dashboard-grid,
+    .analytics-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tool-card {
+        padding: 24px;
+    }
+
+    .analytics-skill-card {
+        min-height: auto;
+    }
+
+    .approach-panel {
+        padding: 30px 22px;
+    }
+
+    .approach-heading h2 {
+        font-size: 32px;
+    }
+
+    .skills-learning-content {
+        align-items: flex-start;
+        padding: 25px 20px;
+        gap: 15px;
+    }
+
+    .skills-learning-content > div:nth-child(2) {
+        flex-basis: calc(100% - 75px);
+    }
+
+    .skills-learning-content h2 {
+        font-size: 19px;
+    }
+
+    .skills-learning-content .btn {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
