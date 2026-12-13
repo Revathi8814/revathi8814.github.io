@@ -3371,3 +3371,70 @@ section {
     }
 
 }
+
+/* =========================================
+   SHARED NAVIGATION ALIGNMENT FIX
+========================================= */
+
+.site-header .nav-container {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1160px, 90%);
+    margin: 0 auto;
+    gap: 25px;
+}
+
+/* Keep the logo on the far left */
+.site-header .nav-container > .logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: auto;
+}
+
+/* Handle navigation when nav-links is the nav element */
+.site-header .nav-container > .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 31px;
+    margin-left: auto;
+    list-style: none;
+}
+
+/* Handle navigation when nav-links is inside a nav element */
+.site-header .nav-container > nav {
+    margin-left: auto;
+}
+
+.site-header .nav-container > nav .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 31px;
+    list-style: none;
+    margin: 0;
+}
+
+/* Keep the navigation links on one line */
+.site-header .nav-container .nav-links a {
+    white-space: nowrap;
+}
+
+/* Mobile navigation */
+@media (max-width: 760px) {
+    .site-header .nav-container {
+        min-height: 72px;
+        gap: 10px;
+    }
+
+    .site-header .nav-container > .nav-links {
+        margin-left: 0;
+    }
+
+    .site-header .nav-container > nav {
+        margin-left: 0;
+    }
+}
