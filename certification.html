@@ -4,17 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Certifications | Revathi</title>
 
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* =====================================
-           CERTIFICATIONS PAGE
-           Clean White Dashboard Design
-        ===================================== */
+        /* CERTIFICATIONS PAGE HEADER FIX */
+        .site-header .nav-container {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
 
+        .site-header .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .site-header .logo-mark {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 11px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .site-header .logo-dot {
+            color: var(--accent-dark);
+        }
+
+        .site-header nav {
+            margin-left: auto;
+        }
+
+        .site-header nav .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .site-header nav .nav-links a {
+            white-space: nowrap;
+        }
+
+        .site-header nav .nav-links a.nav-contact {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #20231f;
+            color: #ffffff;
+            border-radius: 9px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .site-header nav .nav-links a.nav-contact:hover {
+            background: #88754e;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 760px) {
+            .site-header .nav-container {
+                min-height: 72px;
+            }
+
+            .site-header nav {
+                margin-left: 0;
+            }
+        }
+
+        /* CERTIFICATIONS PAGE */
         .cert-page {
             padding: 65px 0 80px;
             background: #fafaf8;
@@ -26,8 +97,6 @@
             max-width: 1180px;
             margin: 0 auto;
         }
-
-        /* HERO */
 
         .cert-hero {
             display: flex;
@@ -86,8 +155,6 @@
             font-weight: 600;
         }
 
-        /* SUMMARY CARDS */
-
         .cert-summary {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -136,8 +203,6 @@
             font-size: 12px;
         }
 
-        /* SECTION HEADING */
-
         .cert-section-heading {
             display: flex;
             justify-content: space-between;
@@ -157,8 +222,6 @@
             font-size: 12px;
         }
 
-        /* CERTIFICATE GRID */
-
         .cert-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -175,8 +238,7 @@
             border-radius: 16px;
             min-height: 260px;
             overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease,
-                        border-color 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
             animation: certFadeUp 0.7s ease both;
         }
 
@@ -279,8 +341,6 @@
             border-radius: 50%;
         }
 
-        /* LEARNING NOTE */
-
         .cert-learning {
             display: flex;
             justify-content: space-between;
@@ -314,8 +374,6 @@
             flex-shrink: 0;
         }
 
-        /* ANIMATION */
-
         @keyframes certFadeUp {
             from {
                 opacity: 0;
@@ -326,8 +384,6 @@
                 transform: translateY(0);
             }
         }
-
-        /* RESPONSIVE */
 
         @media (max-width: 768px) {
             .cert-page {
@@ -389,7 +445,19 @@
     <!-- NAVIGATION -->
     <header class="site-header">
         <div class="container nav-container">
-            <a href="index.html" class="logo">Revathi.</a>
+
+            <a href="index.html" class="logo">
+                <span class="logo-mark">R</span>
+                <span>Revathi<span class="logo-dot">.</span></span>
+            </a>
+
+            <button class="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
             <nav>
                 <ul class="nav-links">
@@ -397,21 +465,25 @@
                     <li><a href="about.html">About</a></li>
                     <li><a href="skills.html">Skills</a></li>
                     <li><a href="projects.html">Projects</a></li>
-                    <li><a href="certification.html" class="active" aria-current="page">Certifications</a></li>
-                    <li><a href="index.html#contact">Let's Connect</a></li>
+                    <li>
+                        <a href="certification.html" class="active" aria-current="page">
+                            Certifications
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html#contact" class="nav-contact">
+                            Let's Connect ↗
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
-            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                ☰
-            </button>
         </div>
     </header>
 
     <main class="cert-page">
         <div class="container">
 
-            <!-- PAGE INTRO -->
             <section class="cert-hero">
                 <div>
                     <div class="cert-eyebrow">Learning & Development</div>
@@ -429,7 +501,6 @@
                 </div>
             </section>
 
-            <!-- SUMMARY -->
             <section class="cert-summary">
 
                 <div class="cert-summary-card">
@@ -458,7 +529,6 @@
 
             </section>
 
-            <!-- CERTIFICATE LIST -->
             <section>
                 <div class="cert-section-heading">
                     <h2>My Learning Credentials</h2>
@@ -467,169 +537,124 @@
 
                 <div class="cert-grid">
 
-                    <!-- CERTIFICATE 1 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">🤖</div>
                             <span class="cert-type">Internship</span>
                         </div>
-
                         <h3>Object Detection – Internship</h3>
-
                         <p class="cert-organization">
                             SuprMentor | NASSCOM FutureSkills Prime
                         </p>
-
                         <p class="cert-description">
                             Four-month internship focused on object detection
                             and practical exposure to artificial intelligence
                             and machine learning concepts.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2024–2025</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 2 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">🌐</div>
                             <span class="cert-type">Course</span>
                         </div>
-
                         <h3>Computer Network & Internet Security</h3>
-
-                        <p class="cert-organization">
-                            Infosys Springboard
-                        </p>
-
+                        <p class="cert-organization">Infosys Springboard</p>
                         <p class="cert-description">
                             Completed learning in computer networking
                             and internet security fundamentals.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2024</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 3 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">💻</div>
                             <span class="cert-type">Course</span>
                         </div>
-
                         <h3>HTML & CSS</h3>
-
                         <p class="cert-organization">
                             Cisco thingQbator | NASSCOM Foundation
                         </p>
-
                         <p class="cert-description">
                             Completed training in the fundamentals of HTML
                             and CSS for web page structure and styling.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">Certificate Earned</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 4 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">⚙️</div>
                             <span class="cert-type">Internship</span>
                         </div>
-
                         <h3>Java Full Stack Internship</h3>
-
-                        <p class="cert-organization">
-                            Destination
-                        </p>
-
+                        <p class="cert-organization">Destination</p>
                         <p class="cert-description">
                             Participated in a Java Full Stack internship
                             to gain practical exposure to software development.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2023</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 5 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">🐍</div>
                             <span class="cert-type">Workshop</span>
                         </div>
-
                         <h3>Python Workshop – CODENOVICE 1.0</h3>
-
-                        <p class="cert-organization">
-                            BIET Davanagere
-                        </p>
-
+                        <p class="cert-organization">BIET Davanagere</p>
                         <p class="cert-description">
                             Participated in a Python programming workshop
                             focused on developing programming knowledge.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2023</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 6 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">🔐</div>
                             <span class="cert-type">Workshop</span>
                         </div>
-
                         <h3>Cyber Security & Ethical Hacking Workshop</h3>
-
-                        <p class="cert-organization">
-                            CyberSapiens
-                        </p>
-
+                        <p class="cert-organization">CyberSapiens</p>
                         <p class="cert-description">
                             Participated in a workshop introducing
                             cybersecurity and ethical hacking concepts.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2023</span>
                             <span class="cert-status">Completed</span>
                         </div>
                     </article>
 
-                    <!-- CERTIFICATE 7 -->
                     <article class="cert-card">
                         <div class="cert-card-top">
                             <div class="cert-icon">📱</div>
                             <span class="cert-type">Internship</span>
                         </div>
-
                         <h3>Soft Skills, Java & Android App Development Internship</h3>
-
-                        <p class="cert-organization">
-                            Genesis Training
-                        </p>
-
+                        <p class="cert-organization">Genesis Training</p>
                         <p class="cert-description">
                             Internship covering soft skills, Java programming
                             and Android application development.
                         </p>
-
                         <div class="cert-card-bottom">
                             <span class="cert-year">2022</span>
                             <span class="cert-status">Completed</span>
@@ -639,7 +664,6 @@
                 </div>
             </section>
 
-            <!-- LEARNING NOTE -->
             <section class="cert-learning">
                 <div class="cert-learning-content">
                     <h2>Learning never stops.</h2>
@@ -651,14 +675,12 @@
                         certifications and hands-on practice.
                     </p>
                 </div>
-
                 <div class="cert-learning-icon">📈</div>
             </section>
 
         </div>
     </main>
 
-    <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container">
             <p>&copy; <span id="year"></span> Revathi. All rights reserved.</p>
@@ -669,4 +691,3 @@
 
 </body>
 </html>
-```
