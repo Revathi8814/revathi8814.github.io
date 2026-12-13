@@ -1,178 +1,512 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Projects | Revathi</title>
+
+    <meta name="description" content="Explore Revathi's projects in data analytics, business intelligence, web development and computer vision.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-<header class="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="logo">Revathi.</a>
+<!-- NAVIGATION -->
+
+<header class="site-header">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">Revathi<span>.</span></a>
+
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
         <nav class="nav-links">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="skills.html">Skills</a>
-            <a href="projects.html">Projects</a>
+            <a href="projects.html" class="active">Projects</a>
             <a href="certification.html">Certifications</a>
-            <a href="contact.html">Contact</a>
+            <a href="index.html#contact" class="nav-contact">Let's Connect</a>
         </nav>
+
     </div>
 </header>
 
-<main class="page-container">
 
-    <section class="page-heading">
-        <p class="section-label">MY WORK</p>
-        <h1>Projects</h1>
-        <p>
-            A collection of my technical and analytical projects,
-            demonstrating how I apply technology to solve
-            practical problems.
-        </p>
+<main>
+
+    <!-- PAGE INTRODUCTION -->
+
+    <section class="inner-hero">
+        <div class="container">
+
+            <p class="eyebrow">MY WORK / PROJECT PORTFOLIO</p>
+
+            <h1>Ideas transformed into <span>real solutions.</span></h1>
+
+            <p class="inner-hero-description">
+                A collection of projects where I combine technology,
+                analytical thinking and problem-solving to build
+                practical solutions.
+            </p>
+
+            <div class="projects-overview-stats">
+
+                <div class="project-stat">
+                    <span class="project-stat-number">03</span>
+                    <span class="project-stat-label">Featured Projects</span>
+                </div>
+
+                <div class="project-stat">
+                    <span class="project-stat-number">02</span>
+                    <span class="project-stat-label">Technology Areas</span>
+                </div>
+
+                <div class="project-stat">
+                    <span class="project-stat-number">01</span>
+                    <span class="project-stat-label">Project In Progress</span>
+                </div>
+
+            </div>
+
+        </div>
     </section>
 
-    <section class="projects-grid">
 
-        <!-- PROJECT 1: DAYFLOW -->
+    <!-- PROJECTS SECTION -->
 
-        <article class="project-card">
+    <section class="projects-page-section">
+        <div class="container">
 
-            <div class="project-top">
-                <span class="project-category">WEB DEVELOPMENT</span>
-                <span class="project-status completed">Developed</span>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SELECTED WORK</p>
+                    <h2>Projects I've <span>worked on.</span></h2>
+                </div>
+
+                <p class="section-description">
+                    Exploring practical applications of programming,
+                    business analytics and computer vision.
+                </p>
             </div>
 
-            <h2>DAYFLOW – Daily Task Scheduler</h2>
 
-            <p class="project-description">
-                DAYFLOW is a productivity and task management
-                web application designed to help users organise
-                daily activities, manage study schedules and
-                track their progress.
-            </p>
+            <div class="projects-dashboard-grid">
 
-            <h3>Key Features</h3>
 
-            <ul class="project-features">
-                <li>Daily task creation and management</li>
-                <li>Calendar and weekly schedule views</li>
-                <li>Customisable Focus Mode and break sessions</li>
-                <li>Study roadmap and progress tracking</li>
-                <li>Daily notes and task reminders</li>
-            </ul>
+                <!-- PROJECT 1: DAYFLOW -->
 
-            <div class="project-tech">
-                <span>Python</span>
-                <span>Flask</span>
-                <span>SQLite</span>
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
+                <article class="project-dashboard-card">
+
+                    <div class="project-visual dayflow-visual">
+
+                        <div class="project-visual-top">
+                            <span class="visual-label">PROJECT 01</span>
+                            <span class="visual-icon">01</span>
+                        </div>
+
+                        <div class="dayflow-preview">
+
+                            <div class="preview-sidebar">
+                                <div class="preview-logo">D.</div>
+                                <div class="preview-menu active"></div>
+                                <div class="preview-menu"></div>
+                                <div class="preview-menu"></div>
+                                <div class="preview-menu"></div>
+                            </div>
+
+                            <div class="preview-content">
+
+                                <div class="preview-heading">
+                                    <div>
+                                        <span class="preview-small-text">YOUR WORKSPACE</span>
+                                        <div class="preview-title">My Dashboard</div>
+                                    </div>
+                                    <div class="preview-avatar">R</div>
+                                </div>
+
+                                <div class="preview-stats">
+                                    <div class="preview-stat-card">
+                                        <span>Tasks</span>
+                                        <strong>12</strong>
+                                    </div>
+                                    <div class="preview-stat-card">
+                                        <span>Done</span>
+                                        <strong>08</strong>
+                                    </div>
+                                    <div class="preview-stat-card">
+                                        <span>Pending</span>
+                                        <strong>04</strong>
+                                    </div>
+                                </div>
+
+                                <div class="preview-task-area">
+                                    <span>Today's Schedule</span>
+                                    <div class="preview-task-line"></div>
+                                    <div class="preview-task-line short"></div>
+                                    <div class="preview-task-line"></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-card-content">
+
+                        <div class="project-card-meta">
+                            <span class="project-category-label">WEB DEVELOPMENT</span>
+                            <span class="project-status-label completed-label">
+                                <span></span> Developed
+                            </span>
+                        </div>
+
+                        <h3>DAYFLOW – Daily Task Scheduler</h3>
+
+                        <p>
+                            A productivity and task management web application
+                            designed to help users organise daily activities,
+                            manage study schedules and monitor their progress.
+                        </p>
+
+                        <div class="project-details">
+                            <h4>Key Features</h4>
+
+                            <ul>
+                                <li>Daily task creation and management</li>
+                                <li>Calendar and weekly schedule views</li>
+                                <li>Customisable focus and break sessions</li>
+                                <li>Study roadmap and progress tracking</li>
+                                <li>Daily notes and task reminders</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>SQLite</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span>PRODUCTIVITY APPLICATION</span>
+                            <span class="project-number">01 / 03</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROJECT 2: DECISION360 AI -->
+
+                <article class="project-dashboard-card">
+
+                    <div class="project-visual decision-visual">
+
+                        <div class="project-visual-top">
+                            <span class="visual-label">PROJECT 02</span>
+                            <span class="visual-icon">02</span>
+                        </div>
+
+                        <div class="decision-preview">
+
+                            <div class="decision-preview-header">
+                                <div>
+                                    <span class="preview-small-text">BUSINESS INTELLIGENCE</span>
+                                    <div class="decision-preview-title">DECISION360 AI</div>
+                                </div>
+                                <div class="decision-ai-label">AI INSIGHTS</div>
+                            </div>
+
+                            <div class="decision-metric-grid">
+                                <div class="decision-metric">
+                                    <span>Revenue</span>
+                                    <strong>Analysis</strong>
+                                </div>
+                                <div class="decision-metric">
+                                    <span>Growth</span>
+                                    <strong>Trends</strong>
+                                </div>
+                            </div>
+
+                            <div class="decision-chart">
+                                <div class="chart-heading">Business Performance</div>
+                                <div class="chart-bars">
+                                    <span style="height: 35%"></span>
+                                    <span style="height: 55%"></span>
+                                    <span style="height: 45%"></span>
+                                    <span style="height: 75%"></span>
+                                    <span style="height: 62%"></span>
+                                    <span style="height: 90%"></span>
+                                    <span style="height: 78%"></span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-card-content">
+
+                        <div class="project-card-meta">
+                            <span class="project-category-label">BUSINESS & DATA ANALYTICS</span>
+                            <span class="project-status-label progress-label">
+                                <span></span> In Progress
+                            </span>
+                        </div>
+
+                        <h3>DECISION360 AI</h3>
+
+                        <p>
+                            An AI-powered Business Decision Intelligence
+                            System planned to help businesses analyse
+                            performance, identify trends and generate
+                            meaningful insights for better decisions.
+                        </p>
+
+                        <div class="project-details">
+                            <h4>Planned Features</h4>
+
+                            <ul>
+                                <li>Analysis of Indian business datasets</li>
+                                <li>Business performance monitoring</li>
+                                <li>Interactive analytical dashboards</li>
+                                <li>Business trend and pattern identification</li>
+                                <li>AI-assisted business insights</li>
+                                <li>Web-based decision support application</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Power BI</span>
+                            <span>Machine Learning</span>
+                            <span>Business Analytics</span>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span>BUSINESS INTELLIGENCE</span>
+                            <span class="project-number">02 / 03</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- PROJECT 3: VIDEO CARTOONIFICATION -->
+
+                <article class="project-dashboard-card">
+
+                    <div class="project-visual cartoon-visual">
+
+                        <div class="project-visual-top">
+                            <span class="visual-label">PROJECT 03</span>
+                            <span class="visual-icon">03</span>
+                        </div>
+
+                        <div class="cartoon-preview">
+
+                            <div class="cartoon-frame original-frame">
+                                <div class="frame-overlay">VIDEO INPUT</div>
+                                <div class="frame-scene">
+                                    <div class="scene-sun"></div>
+                                    <div class="scene-mountain mountain-one"></div>
+                                    <div class="scene-mountain mountain-two"></div>
+                                    <div class="scene-ground"></div>
+                                </div>
+                            </div>
+
+                            <div class="cartoon-transform-arrow">→</div>
+
+                            <div class="cartoon-frame output-frame">
+                                <div class="frame-overlay">CARTOON OUTPUT</div>
+                                <div class="frame-scene">
+                                    <div class="scene-sun"></div>
+                                    <div class="scene-mountain mountain-one"></div>
+                                    <div class="scene-mountain mountain-two"></div>
+                                    <div class="scene-ground"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="cartoon-caption">
+                            VIDEO PROCESSING <span>•</span> OPENCV
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-card-content">
+
+                        <div class="project-card-meta">
+                            <span class="project-category-label">COMPUTER VISION</span>
+                            <span class="project-status-label completed-label">
+                                <span></span> Developed
+                            </span>
+                        </div>
+
+                        <h3>Video Cartoonification</h3>
+
+                        <p>
+                            A Python-based computer vision project that
+                            transforms ordinary video footage into
+                            cartoon-style visuals using OpenCV and
+                            image processing techniques.
+                        </p>
+
+                        <div class="project-details">
+                            <h4>Project Highlights</h4>
+
+                            <ul>
+                                <li>Video frame processing using OpenCV</li>
+                                <li>Cartoon-style visual transformation</li>
+                                <li>Image filtering and edge enhancement</li>
+                                <li>Processing frames into cartoonified output</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>OpenCV</span>
+                            <span>Image Processing</span>
+                            <span>Video Processing</span>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span>COMPUTER VISION</span>
+                            <span class="project-number">03 / 03</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
             </div>
 
-        </article>
-
-
-        <!-- PROJECT 2: DECISION360 AI -->
-
-        <article class="project-card">
-
-            <div class="project-top">
-                <span class="project-category">BUSINESS & DATA ANALYTICS</span>
-                <span class="project-status progress">In Progress</span>
-            </div>
-
-            <h2>DECISION360 AI</h2>
-
-            <p class="project-description">
-                An AI-powered Business Decision Intelligence
-                System planned to help businesses analyse
-                performance, identify trends and generate
-                meaningful insights for better management decisions.
-            </p>
-
-            <h3>Planned Features</h3>
-
-            <ul class="project-features">
-                <li>Analysis of Indian business datasets</li>
-                <li>Business performance monitoring</li>
-                <li>Interactive analytical dashboards</li>
-                <li>Business trend and pattern identification</li>
-                <li>AI-assisted business insights</li>
-                <li>Web application for decision support</li>
-            </ul>
-
-            <div class="project-tech">
-                <span>Python</span>
-                <span>SQL</span>
-                <span>Power BI</span>
-                <span>Machine Learning</span>
-                <span>Business Analytics</span>
-            </div>
-
-        </article>
-
-
-        <!-- PROJECT 3: VIDEO CARTOONIFICATION -->
-
-        <article class="project-card">
-
-            <div class="project-top">
-                <span class="project-category">COMPUTER VISION</span>
-                <span class="project-status completed">Developed</span>
-            </div>
-
-            <h2>Video Cartoonification</h2>
-
-            <p class="project-description">
-                A Python-based computer vision project that converts
-                ordinary video footage into cartoon-style visuals
-                using OpenCV and image processing techniques.
-            </p>
-
-            <h3>Project Highlights</h3>
-
-            <ul class="project-features">
-                <li>Video frame processing using OpenCV</li>
-                <li>Cartoon-style visual transformation</li>
-                <li>Image filtering and edge enhancement</li>
-                <li>Processing video frames into cartoonified output</li>
-            </ul>
-
-            <div class="project-tech">
-                <span>Python</span>
-                <span>OpenCV</span>
-                <span>Image Processing</span>
-                <span>Video Processing</span>
-            </div>
-
-        </article>
-
+        </div>
     </section>
 
-    <section class="projects-note">
-        <h2>Learning Through Projects</h2>
-        <p>
-            I believe practical projects are an important part
-            of developing analytical and technical skills.
-            I continuously work on improving my ability to
-            transform ideas into useful solutions.
-        </p>
+
+    <!-- PROJECT APPROACH -->
+
+    <section class="project-approach-section">
+        <div class="container">
+
+            <div class="project-approach-panel">
+
+                <div class="project-approach-heading">
+                    <p class="eyebrow">MY APPROACH</p>
+                    <h2>Learning by <span>building.</span></h2>
+                    <p>
+                        Every project is an opportunity to explore
+                        new technologies, strengthen my skills and
+                        solve practical problems.
+                    </p>
+                </div>
+
+                <div class="project-approach-steps">
+
+                    <div class="project-approach-step">
+                        <span>01</span>
+                        <div>
+                            <h3>Understand</h3>
+                            <p>Identify the problem and define the objective.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-approach-step">
+                        <span>02</span>
+                        <div>
+                            <h3>Build</h3>
+                            <p>Apply technical knowledge to develop a solution.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-approach-step">
+                        <span>03</span>
+                        <div>
+                            <h3>Improve</h3>
+                            <p>Test, learn and continuously improve the outcome.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT CTA -->
+
+    <section class="projects-contact-section">
+        <div class="container">
+
+            <div class="projects-contact-content">
+                <p class="eyebrow">LET'S CONNECT</p>
+
+                <h2>Have an interesting opportunity?</h2>
+
+                <p>
+                    I'm interested in Data Analyst and Business Analyst
+                    internship opportunities where I can learn, contribute
+                    and grow.
+                </p>
+
+                <a href="index.html#contact" class="btn btn-primary">
+                    Get in Touch <span>↗</span>
+                </a>
+            </div>
+
+        </div>
     </section>
 
 </main>
 
-<footer class="footer">
-    <p>© <span id="year"></span> Revathi. All rights reserved.</p>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+    <div class="container footer-content">
+
+        <p>© <span id="year"></span> Revathi. All rights reserved.</p>
+
+        <div class="footer-links">
+            <a href="https://github.com/Revathi8814" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
+        </div>
+
+    </div>
 </footer>
+
 
 <script src="js/script.js"></script>
 
 </body>
 </html>
+```
