@@ -2455,3 +2455,12 @@ p {
     color: #88754e;
     border-radius: 8px;
 }
+/* CONSISTENT TOP SPACING — ABOUT AND SKILLS */
+
+.inner-hero {
+    padding-top: 85px !important;
+}
+
+.skills-page-section {
+    padding-top: 85px !important;
+}
