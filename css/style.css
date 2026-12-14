@@ -2363,18 +2363,6 @@ p {
     .timeline-item {
         gap: 12px;
     }
-   /* Keep navigation fixed at the top while scrolling */
-
-.site-header {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 9999 !important;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.96) !important;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-}
-
     .timeline-card {
         padding: 18px;
     }
@@ -2417,5 +2405,35 @@ p {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+/* Projects page — fixed navigation */
+
+.site-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 82px;
+    z-index: 99999 !important;
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Prevent project content from going underneath the header */
+
+.projects-clean {
+    padding-top: 82px !important;
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        min-height: 72px;
+    }
+
+    .projects-clean {
+        padding-top: 72px !important;
     }
 }
