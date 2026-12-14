@@ -2448,19 +2448,8 @@ p {
     transition: all 0.3s ease;
 }
 
-/* NAVIGATION HOVER */
+/* MATCH TOP SPACING WITH PROJECTS PAGE */
 
-.site-header .nav-links a:not(.nav-contact):hover {
-    background: #f3efe7;
-    color: #88754e;
-    border-radius: 8px;
-}
-/* CONSISTENT TOP SPACING — ABOUT AND SKILLS */
-
-.inner-hero {
-    padding-top: 85px !important;
-}
-
-.skills-page-section {
-    padding-top: 85px !important;
+.inner-hero-content {
+    margin-top: 35px !important;
 }
