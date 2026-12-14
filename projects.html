@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,29 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Projects | Revathi</title>
-
     <meta name="description" content="Explore Revathi's projects in data analytics, business intelligence, Python development and computer vision.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* ==================================
-           PROJECTS PAGE - CLEAN DESIGN
-        ================================== */
-
-        /* HEADER — MATCHES THE HOME PAGE */
-
+        /* HEADER */
         header.site-header {
             width: 100%;
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.97);
+            background: rgba(255,255,255,.97);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid #e9e8e2;
@@ -66,13 +60,11 @@
             display: inline-grid;
             place-items: center;
             background: #20231f;
-            color: #ffffff;
+            color: white;
             border-radius: 11px;
             font-family: 'Space Grotesk', sans-serif;
             font-size: 18px;
             font-weight: 700;
-            letter-spacing: 0;
-            text-transform: uppercase;
         }
 
         header.site-header .logo > span:last-child {
@@ -100,21 +92,20 @@
             display: inline-block;
             padding: 12px 18px;
             background: #20231f;
-            color: #ffffff;
+            color: white;
             border-radius: 9px;
-            transition: background 0.3s ease, transform 0.3s ease;
+            transition: background .3s ease, transform .3s ease;
         }
 
         .site-header .nav-contact:hover {
             background: #88754e;
-            color: #ffffff;
+            color: white;
             transform: translateY(-2px);
         }
 
         /* PROJECTS PAGE */
-
         .projects-clean {
-            background: #ffffff;
+            background: white;
         }
 
         .projects-clean .projects-hero {
@@ -169,7 +160,6 @@
         }
 
         /* PROJECT LIST */
-
         .projects-clean .projects-list-section {
             padding: 75px 0 85px;
         }
@@ -190,22 +180,21 @@
             font-size: 13px;
         }
 
-        /* INDIVIDUAL PROJECT */
-
+        /* PROJECT CARDS */
         .projects-clean .clean-project-card {
-            background: #ffffff;
+            background: white;
             border: 1px solid #e9e8e2;
             border-radius: 15px;
             padding: 32px;
             margin-bottom: 25px;
-            transition: border-color 0.3s ease,
-                        box-shadow 0.3s ease,
-                        transform 0.3s ease;
+            transition: border-color .3s ease,
+                        box-shadow .3s ease,
+                        transform .3s ease;
         }
 
         .projects-clean .clean-project-card:hover {
             border-color: #d5c9ad;
-            box-shadow: 0 15px 40px rgba(30, 32, 27, 0.07);
+            box-shadow: 0 15px 40px rgba(30,32,27,.07);
             transform: translateY(-3px);
         }
 
@@ -276,7 +265,6 @@
         }
 
         /* INFORMATION GRID */
-
         .projects-clean .project-information {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -317,7 +305,6 @@
         }
 
         /* TECHNOLOGIES */
-
         .projects-clean .technology-section {
             margin-top: 25px;
             padding-top: 22px;
@@ -362,7 +349,6 @@
         }
 
         /* PROJECT APPROACH */
-
         .projects-clean .approach-section {
             padding: 0 0 85px;
         }
@@ -390,7 +376,7 @@
 
         .projects-clean .approach-steps {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3,1fr);
             gap: 25px;
             margin-top: 30px;
         }
@@ -419,7 +405,6 @@
         }
 
         /* CONTACT */
-
         .projects-clean .projects-contact {
             text-align: center;
             padding: 0 0 85px;
@@ -441,8 +426,7 @@
         }
 
         /* RESPONSIVE */
-
-        @media (max-width: 760px) {
+        @media (max-width:760px) {
             header.site-header .container.nav-container {
                 min-height: 72px;
             }
@@ -452,7 +436,7 @@
             }
         }
 
-        @media (max-width: 700px) {
+        @media (max-width:700px) {
             .projects-clean .projects-hero {
                 padding: 60px 0 45px;
             }
@@ -496,8 +480,6 @@
 
 <body>
 
-<!-- NAVIGATION -->
-
 <header class="site-header">
     <div class="container nav-container">
 
@@ -528,11 +510,9 @@
 
 <main class="projects-clean">
 
-    <section class="projects-hero">
+    <section class="projects-hero reveal">
         <div class="container">
-
             <p class="eyebrow">MY WORK / PROJECT PORTFOLIO</p>
-
             <h1>Projects built through <span>learning and practice.</span></h1>
 
             <p class="hero-description">
@@ -542,39 +522,34 @@
                 I'm currently working towards.
             </p>
 
-            <div class="projects-summary">
+            <div class="projects-summary reveal">
                 <div class="summary-item">
                     <strong>03</strong>
                     <span>Featured Projects</span>
                 </div>
-
                 <div class="summary-item">
                     <strong>02</strong>
                     <span>Developed Projects</span>
                 </div>
-
                 <div class="summary-item">
                     <strong>01</strong>
                     <span>In Progress</span>
                 </div>
             </div>
-
         </div>
     </section>
 
     <section class="projects-list-section">
         <div class="container">
 
-            <div class="projects-section-heading">
+            <div class="projects-section-heading reveal">
                 <p class="eyebrow">SELECTED WORK</p>
                 <h2>My Projects</h2>
                 <p>Explore the purpose, features and technologies behind each project.</p>
             </div>
 
             <!-- PROJECT 1 -->
-
-            <article class="clean-project-card">
-
+            <article class="clean-project-card reveal">
                 <div class="project-topline">
                     <span class="project-category">01 / WEB DEVELOPMENT</span>
                     <span class="project-status status-completed">Developed</span>
@@ -590,7 +565,6 @@
                 </p>
 
                 <div class="project-information">
-
                     <div>
                         <h4 class="information-heading">Key Features</h4>
                         <ul class="feature-list">
@@ -611,7 +585,6 @@
                             <li>Connecting application features with backend logic.</li>
                         </ul>
                     </div>
-
                 </div>
 
                 <div class="technology-section">
@@ -630,13 +603,10 @@
                     <span>PRODUCTIVITY APPLICATION</span>
                     <span class="project-index">PROJECT 01</span>
                 </div>
-
             </article>
 
             <!-- PROJECT 2 -->
-
-            <article class="clean-project-card">
-
+            <article class="clean-project-card reveal">
                 <div class="project-topline">
                     <span class="project-category">02 / BUSINESS & DATA ANALYTICS</span>
                     <span class="project-status status-progress">In Progress</span>
@@ -653,7 +623,6 @@
                 </p>
 
                 <div class="project-information">
-
                     <div>
                         <h4 class="information-heading">Planned Features</h4>
                         <ul class="feature-list">
@@ -675,7 +644,6 @@
                             <li>Combine analytics with technology.</li>
                         </ul>
                     </div>
-
                 </div>
 
                 <div class="technology-section">
@@ -693,13 +661,10 @@
                     <span>BUSINESS INTELLIGENCE</span>
                     <span class="project-index">PROJECT 02</span>
                 </div>
-
             </article>
 
             <!-- PROJECT 3 -->
-
-            <article class="clean-project-card">
-
+            <article class="clean-project-card reveal">
                 <div class="project-topline">
                     <span class="project-category">03 / COMPUTER VISION</span>
                     <span class="project-status status-completed">Developed</span>
@@ -716,7 +681,6 @@
                 </p>
 
                 <div class="project-information">
-
                     <div>
                         <h4 class="information-heading">Project Highlights</h4>
                         <ul class="feature-list">
@@ -736,7 +700,6 @@
                             <li>Transforming visual data through image processing.</li>
                         </ul>
                     </div>
-
                 </div>
 
                 <div class="technology-section">
@@ -753,7 +716,6 @@
                     <span>COMPUTER VISION</span>
                     <span class="project-index">PROJECT 03</span>
                 </div>
-
             </article>
 
         </div>
@@ -761,8 +723,7 @@
 
     <section class="approach-section">
         <div class="container">
-
-            <div class="approach-panel">
+            <div class="approach-panel reveal">
 
                 <p class="eyebrow">MY APPROACH</p>
                 <h2>Learning through practical work.</h2>
@@ -774,7 +735,6 @@
                 </p>
 
                 <div class="approach-steps">
-
                     <div class="approach-step">
                         <span>01</span>
                         <h3>Understand</h3>
@@ -792,17 +752,14 @@
                         <h3>Improve</h3>
                         <p>Test, learn and refine the work through practice.</p>
                     </div>
-
                 </div>
 
             </div>
-
         </div>
     </section>
 
-    <section class="projects-contact">
+    <section class="projects-contact reveal">
         <div class="container">
-
             <p class="eyebrow">LET'S CONNECT</p>
             <h2>Let's create something meaningful.</h2>
 
@@ -815,7 +772,6 @@
             <a href="index.html#contact" class="btn btn-primary">
                 Get in Touch <span>↗</span>
             </a>
-
         </div>
     </section>
 
@@ -823,7 +779,6 @@
 
 <footer class="site-footer">
     <div class="container footer-content">
-
         <p>© <span id="year"></span> Revathi. All rights reserved.</p>
 
         <div class="footer-links">
@@ -831,7 +786,6 @@
             <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
         </div>
-
     </div>
 </footer>
 
