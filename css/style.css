@@ -2495,3 +2495,301 @@ body:has(.cert-page) .cert-page {
         padding-top: 105px !important;
     }
 }
+
+/* =========================================
+   ABOUT PAGE — ANALYTICS HERO ILLUSTRATION
+========================================= */
+
+.about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.about-hero-grid .inner-hero-content {
+    max-width: 600px;
+}
+
+.about-hero-art {
+    position: relative;
+    min-width: 0;
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.about-art-halo {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(182, 164, 123, .35);
+    border-radius: 50%;
+}
+
+.about-art-halo::before,
+.about-art-halo::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(182, 164, 123, .2);
+    border-radius: 50%;
+}
+
+.about-art-halo::before {
+    inset: 25px;
+}
+
+.about-art-halo::after {
+    inset: 55px;
+}
+
+.about-chart-panel {
+    position: absolute;
+    top: 25px;
+    right: 20px;
+    width: 78%;
+    max-width: 390px;
+    padding: 20px 20px 14px;
+    background: rgba(255, 255, 255, .88);
+    border: 1px solid #e8e3d8;
+    border-radius: 15px;
+    box-shadow: 0 18px 40px rgba(32, 35, 31, .07);
+    z-index: 2;
+    animation: aboutChartFloat 6s ease-in-out infinite;
+}
+
+.about-chart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.about-chart-heading span:first-child {
+    color: #555950;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.about-chart-heading span:last-child {
+    color: #88754e;
+    font-size: 10px;
+}
+
+.about-chart-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.about-chart-svg .chart-gridline {
+    stroke: #eae7df;
+    stroke-width: 1;
+}
+
+.about-chart-svg .chart-bar {
+    fill: #d9cbb0;
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: aboutBarGrow 1.2s ease both;
+}
+
+.about-chart-svg .chart-bar:nth-of-type(even) {
+    fill: #b6a47b;
+}
+
+.about-chart-svg .chart-line {
+    fill: none;
+    stroke: #88754e;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: aboutLineDraw 2s ease forwards .5s;
+}
+
+.about-chart-svg .chart-point {
+    fill: #88754e;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.about-chart-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 7px;
+    color: #99958b;
+    font-size: 9px;
+}
+
+.about-laptop {
+    position: absolute;
+    bottom: 35px;
+    left: 10px;
+    width: 65%;
+    max-width: 300px;
+    z-index: 3;
+    animation: aboutLaptopFloat 5s ease-in-out infinite;
+}
+
+.about-laptop-screen {
+    position: relative;
+    width: 82%;
+    height: 155px;
+    margin: auto;
+    padding: 12px;
+    background: #292c28;
+    border: 5px solid #41433e;
+    border-bottom-width: 9px;
+    border-radius: 12px 12px 5px 5px;
+    box-shadow: 0 12px 25px rgba(32, 35, 31, .13);
+    transform: perspective(500px) rotateY(-8deg);
+}
+
+.about-laptop-screen svg {
+    width: 100%;
+    height: 100%;
+}
+
+.about-laptop-base {
+    width: 100%;
+    height: 12px;
+    margin-top: -1px;
+    background: linear-gradient(#d8d4ca, #aaa69d);
+    border-radius: 2px 2px 12px 12px;
+    clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+
+.about-books {
+    position: absolute;
+    right: 5px;
+    bottom: 28px;
+    width: 105px;
+    z-index: 4;
+}
+
+.about-book {
+    height: 25px;
+    margin-top: 3px;
+    padding: 3px 9px;
+    display: flex;
+    align-items: center;
+    background: #eee8dc;
+    border: 1px solid #ded5c4;
+    border-radius: 3px 6px 6px 3px;
+    box-shadow: 0 4px 7px rgba(32, 35, 31, .06);
+    color: #74664e;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.about-book:nth-child(2) {
+    background: #ded4c1;
+}
+
+.about-book:nth-child(3) {
+    background: #f5f2eb;
+}
+
+.about-art-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #b6a47b;
+    border-radius: 50%;
+}
+
+.about-art-dot.one {
+    top: 55px;
+    left: 12%;
+}
+
+.about-art-dot.two {
+    right: 5%;
+    top: 48%;
+    width: 13px;
+    height: 13px;
+    opacity: .7;
+}
+
+.about-art-caption {
+    position: absolute;
+    left: 8%;
+    top: 40px;
+    color: #88754e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+@keyframes aboutChartFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes aboutLaptopFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+@keyframes aboutBarGrow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes aboutLineDraw {
+    to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 850px) {
+    .about-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-hero-art {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero-art {
+        min-height: 290px;
+    }
+
+    .about-art-halo {
+        width: 250px;
+        height: 250px;
+    }
+
+    .about-chart-panel {
+        width: 80%;
+        right: 5px;
+        top: 15px;
+        padding: 13px;
+    }
+
+    .about-laptop {
+        width: 65%;
+        bottom: 20px;
+    }
+
+    .about-laptop-screen {
+        height: 115px;
+    }
+
+    .about-books {
+        width: 80px;
+        bottom: 18px;
+    }
+
+    .about-book {
+        height: 20px;
+        font-size: 6px;
+    }
+}
