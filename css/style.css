@@ -2363,6 +2363,17 @@ p {
     .timeline-item {
         gap: 12px;
     }
+   /* Keep navigation fixed at the top while scrolling */
+
+.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
 
     .timeline-card {
         padding: 18px;
