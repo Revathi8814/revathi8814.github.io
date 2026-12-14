@@ -2395,10 +2395,14 @@ p {
     }
 }
 
-/* ===================== PROJECTS PAGE — FIXED NAVIGATION ===================== */
 
-/* Fix the navigation only on the Projects page */
-body:has(.projects-clean) .site-header {
+/* =========================================
+   PROJECTS + CERTIFICATION — FIXED NAVIGATION
+========================================= */
+
+/* Fixed navigation on Projects and Certification */
+body:has(.projects-clean) .site-header,
+body:has(.cert-page) .site-header {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -2411,20 +2415,33 @@ body:has(.projects-clean) .site-header {
     -webkit-backdrop-filter: blur(16px);
 }
 
-/* Add space below the fixed header on the Projects page */
-body:has(.projects-clean) .projects-clean {
+/* Space below the fixed header */
+body:has(.projects-clean) .projects-clean,
+body:has(.cert-page) .cert-page {
     padding-top: 82px !important;
 }
 
-/* Mobile navigation spacing */
+/* Mobile navigation */
 @media (max-width: 760px) {
-    body:has(.projects-clean) .site-header {
+    body:has(.projects-clean) .site-header,
+    body:has(.cert-page) .site-header {
         min-height: 72px;
     }
 
-    body:has(.projects-clean) .projects-clean {
+    body:has(.projects-clean) .projects-clean,
+    body:has(.cert-page) .cert-page {
         padding-top: 72px !important;
     }
+}
+
+/* Active navigation link */
+.site-header .nav-links a.active {
+    background: #e9e2d3;
+    color: #88754e !important;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
 }
 
 /* ===================== ACTIVE NAVIGATION LINK ===================== */
