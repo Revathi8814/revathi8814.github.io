@@ -2395,18 +2395,19 @@ p {
     }
 }
 
+
 /* =========================================
-   SKILLS PAGE — HERO ALIGNMENT FIX
+   SKILLS HERO — MATCH ABOUT PAGE ALIGNMENT
 ========================================= */
 
 body:has(.skills-page-section) .inner-hero-content {
+    width: 90% !important;
+    max-width: 1160px !important;
+    margin: 0 auto !important;
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: 90% !important;
-    max-width: 1160px !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
     text-align: left !important;
 }
 
@@ -2418,7 +2419,6 @@ body:has(.skills-page-section) .inner-hero-content > p {
 
 body:has(.skills-page-section) .inner-hero-content .breadcrumb {
     align-self: flex-start;
-    justify-content: flex-start;
     text-align: left !important;
 }
 
