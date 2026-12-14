@@ -2437,3 +2437,21 @@ p {
         padding-top: 72px !important;
     }
 }
+/* ACTIVE NAVIGATION LINK */
+
+.site-header .nav-links a.active {
+    background: #e9e2d3;
+    color: #88754e !important;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* NAVIGATION HOVER */
+
+.site-header .nav-links a:not(.nav-contact):hover {
+    background: #f3efe7;
+    color: #88754e;
+    border-radius: 8px;
+}
