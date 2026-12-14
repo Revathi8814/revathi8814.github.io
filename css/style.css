@@ -2481,3 +2481,17 @@ body:has(.cert-page) .cert-page {
     font-weight: 600;
     transition: all 0.3s ease;
 }
+
+/* =========================================
+   CERTIFICATIONS — HERO TOP SPACING
+========================================= */
+
+body:has(.cert-page) .cert-page {
+    padding-top: 125px !important;
+}
+
+@media (max-width: 760px) {
+    body:has(.cert-page) .cert-page {
+        padding-top: 105px !important;
+    }
+}
