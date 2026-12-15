@@ -20,8 +20,6 @@
            DASHBOARD DESIGN
         ===================================== */
 
-        /* SKILL PROGRESS BARS */
-
         .skills-dashboard-grid .skill-track {
             display: block;
             width: 100%;
@@ -90,9 +88,9 @@
             justify-content: flex-end;
         }
 
-        /* MOBILE */
+        /* MOBILE NAVIGATION */
 
-        @media (max-width: 768px) {
+        @media (max-width: 760px) {
             .site-header .nav-container {
                 justify-content: space-between;
             }
@@ -116,13 +114,17 @@
             <span>revathi<span class="logo-dot">.</span></span>
         </a>
 
-        <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="navLinks">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <nav class="nav-links">
+        <nav class="nav-links" id="navLinks">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="skills.html" class="active">Skills</a>
@@ -137,14 +139,10 @@
 
 <main>
 
-    <!-- =====================================
-         HERO — ANALYTICS TOOLKIT ILLUSTRATION
-    ====================================== -->
+    <!-- HERO — ANALYTICS TOOLKIT ILLUSTRATION -->
 
     <section class="inner-hero skills-hero">
         <div class="container skills-hero-grid">
-
-            <!-- LEFT: INTRODUCTION -->
 
             <div class="inner-hero-content reveal">
 
@@ -169,7 +167,6 @@
 
             </div>
 
-
             <!-- RIGHT: CUSTOM ANALYTICS ILLUSTRATION -->
 
             <div class="skills-hero-art reveal" aria-label="Illustration of Excel, SQL, Power BI and Python analytics tools">
@@ -178,13 +175,10 @@
                 <div class="skills-art-orbit skills-orbit-one"></div>
                 <div class="skills-art-orbit skills-orbit-two"></div>
 
-                <!-- DECORATIVE FLOATING DOTS -->
-
                 <span class="skills-art-dot dot-one"></span>
                 <span class="skills-art-dot dot-two"></span>
                 <span class="skills-art-dot dot-three"></span>
                 <span class="skills-art-dot dot-four"></span>
-
 
                 <!-- CENTRAL DASHBOARD -->
 
@@ -208,8 +202,6 @@
                             </div>
                             <span class="skills-dashboard-menu">•••</span>
                         </div>
-
-                        <!-- MINI CHART -->
 
                         <div class="skills-chart-container">
 
@@ -249,8 +241,6 @@
 
                         </div>
 
-                        <!-- DASHBOARD METRICS -->
-
                         <div class="skills-dashboard-metrics">
 
                             <div class="skills-metric">
@@ -274,8 +264,7 @@
                     </div>
                 </div>
 
-
-                <!-- EXCEL FLOATING CARD -->
+                <!-- EXCEL -->
 
                 <div class="skills-floating-tool excel-floating-card">
 
@@ -288,16 +277,13 @@
                         <span>Data Analysis</span>
                     </div>
 
-                    <svg class="skills-mini-chart"
-                         viewBox="0 0 65 35"
-                         aria-hidden="true">
+                    <svg class="skills-mini-chart" viewBox="0 0 65 35" aria-hidden="true">
                         <path d="M2 28 L15 20 L27 23 L40 10 L52 15 L63 3"/>
                     </svg>
 
                 </div>
 
-
-                <!-- SQL FLOATING CARD -->
+                <!-- SQL -->
 
                 <div class="skills-floating-tool sql-floating-card">
 
@@ -316,8 +302,7 @@
 
                 </div>
 
-
-                <!-- POWER BI FLOATING CARD -->
+                <!-- POWER BI -->
 
                 <div class="skills-floating-tool powerbi-floating-card">
 
@@ -336,8 +321,7 @@
 
                 </div>
 
-
-                <!-- PYTHON FLOATING CARD -->
+                <!-- PYTHON -->
 
                 <div class="skills-floating-tool python-floating-card">
 
@@ -355,9 +339,6 @@
                     </div>
 
                 </div>
-
-
-                <!-- BOTTOM CAPTION -->
 
                 <div class="skills-art-caption">
                     <span></span>
@@ -389,139 +370,100 @@
 
             <div class="skills-dashboard-grid">
 
-                <!-- EXCEL -->
-
                 <article class="tool-card reveal">
-
                     <div class="tool-card-top">
                         <div class="tool-icon">X</div>
                         <span class="tool-category">SPREADSHEETS</span>
                     </div>
-
                     <h3>Microsoft Excel</h3>
-
                     <p>
                         Advanced spreadsheet functions, formulas,
                         data cleaning, lookups, Pivot Tables,
                         data analysis and dashboard development.
                     </p>
-
                     <div class="tool-progress-info">
                         <span>Current proficiency</span>
                         <strong>85% – Advanced</strong>
                     </div>
-
                     <div class="skill-track">
                         <span style="width:85%"></span>
                     </div>
-
                     <div class="tool-footer">
                         <span>01</span>
                         <span>Strongest technical skill</span>
                     </div>
-
                 </article>
 
-
-                <!-- SQL -->
-
                 <article class="tool-card reveal">
-
                     <div class="tool-card-top">
                         <div class="tool-icon sql-icon">SQL</div>
                         <span class="tool-category">DATABASE</span>
                     </div>
-
                     <h3>SQL</h3>
-
                     <p>
                         Database querying, filtering, sorting,
                         joins, aggregate functions and retrieving
                         information from structured datasets.
                     </p>
-
                     <div class="tool-progress-info">
                         <span>Current proficiency</span>
                         <strong>50% – Intermediate</strong>
                     </div>
-
                     <div class="skill-track">
                         <span style="width:50%"></span>
                     </div>
-
                     <div class="tool-footer">
                         <span>02</span>
                         <span>Building query skills</span>
                     </div>
-
                 </article>
 
-
-                <!-- POWER BI -->
-
                 <article class="tool-card reveal">
-
                     <div class="tool-card-top">
                         <div class="tool-icon powerbi-icon">P</div>
                         <span class="tool-category">VISUALIZATION</span>
                     </div>
-
                     <h3>Power BI</h3>
-
                     <p>
                         Data visualization, Power Query basics,
                         report creation, data modelling and
                         interactive dashboard development.
                     </p>
-
                     <div class="tool-progress-info">
                         <span>Current proficiency</span>
                         <strong>60% – Intermediate</strong>
                     </div>
-
                     <div class="skill-track">
                         <span style="width:60%"></span>
                     </div>
-
                     <div class="tool-footer">
                         <span>03</span>
                         <span>Developing dashboard skills</span>
                     </div>
-
                 </article>
 
-
-                <!-- PYTHON -->
-
                 <article class="tool-card reveal">
-
                     <div class="tool-card-top">
                         <div class="tool-icon python-icon">Py</div>
                         <span class="tool-category">PROGRAMMING</span>
                     </div>
-
                     <h3>Python</h3>
-
                     <p>
                         Programming fundamentals, Python libraries,
                         OpenCV and practical programming for
                         data-related problem-solving.
                     </p>
-
                     <div class="tool-progress-info">
                         <span>Current proficiency</span>
                         <strong>75% – Proficient</strong>
                     </div>
-
                     <div class="skill-track">
                         <span style="width:75%"></span>
                     </div>
-
                     <div class="tool-footer">
                         <span>04</span>
                         <span>Applying through projects</span>
                     </div>
-
                 </article>
 
             </div>
@@ -641,9 +583,7 @@
 
                 <div class="approach-heading">
                     <p class="eyebrow">03 / MY APPROACH</p>
-
                     <h2>From raw data<br>to <span>meaningful decisions.</span></h2>
-
                     <p>
                         Good analytics is more than working with tools.
                         It is about asking the right questions,
@@ -705,7 +645,6 @@
                 <div>
                     <p class="eyebrow">ALWAYS LEARNING</p>
                     <h2>Growing one skill at a time.</h2>
-
                     <p>
                         I continue to improve my technical and analytical
                         abilities through structured learning,
@@ -743,7 +682,7 @@
 </footer>
 
 
-<script src="js/script.js"></script>
+<script src="js/script.js" defer></script>
 
 </body>
 </html>
