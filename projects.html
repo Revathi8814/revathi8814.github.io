@@ -120,7 +120,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
-            gap: 35px;
+            gap: 25px;
         }
 
         .projects-hero-content {
@@ -174,558 +174,506 @@
         }
 
         /* =====================================
-           ANALYTICS WORKSPACE ILLUSTRATION
+           ISOMETRIC DATA ILLUSTRATION
         ===================================== */
 
         .business-world-wrap {
             width: 100%;
             min-width: 0;
+            display: flex;
+            justify-content: center;
         }
 
         .project-world {
-            position: relative;
             width: 100%;
             max-width: 570px;
-            height: 440px;
-            margin: 0 auto;
+            height: 455px;
+            position: relative;
             isolation: isolate;
+            overflow: hidden;
         }
 
-        .world-glow {
+        .iso-glow {
             position: absolute;
-            width: 95%;
-            height: 85%;
-            left: 50%;
-            top: 5%;
-            transform: translateX(-50%);
+            width: 90%;
+            height: 75%;
+            left: 5%;
+            top: 10%;
             background: radial-gradient(
                 ellipse,
-                rgba(218,204,173,.40),
-                rgba(246,242,232,.22) 55%,
-                transparent 78%
+                rgba(216,201,169,.38),
+                rgba(247,244,235,.25) 52%,
+                transparent 75%
             );
-            filter: blur(15px);
+            filter: blur(18px);
             z-index: -2;
         }
 
-        .world-orbit {
+        .iso-orbit {
             position: absolute;
-            width: 86%;
-            height: 68%;
-            left: 50%;
-            top: 49%;
-            transform: translate(-50%,-50%) rotate(-12deg);
-            border: 1px solid rgba(182,164,123,.25);
+            width: 88%;
+            height: 65%;
+            top: 43%;
+            left: 6%;
+            border: 1px solid rgba(182,164,123,.22);
             border-radius: 50%;
-            pointer-events: none;
+            transform: rotate(-17deg);
         }
 
-        .world-orbit-two {
-            width: 95%;
-            height: 76%;
-            transform: translate(-50%,-50%) rotate(13deg);
+        .iso-orbit.orbit-two {
+            width: 98%;
+            height: 74%;
+            top: 40%;
+            left: 1%;
+            transform: rotate(14deg);
             border-style: dashed;
-            opacity: .55;
+            opacity: .6;
         }
 
-        .workspace-platform {
+        /* Main ground platform */
+
+        .iso-platform {
             position: absolute;
-            width: 91%;
-            height: 66px;
-            bottom: 30px;
-            left: 4.5%;
-            border-radius: 50%;
-            background: linear-gradient(180deg,#fffefa,#e8dfcf);
-            border: 1px solid #e1d6c2;
-            box-shadow: 0 17px 30px rgba(91,76,48,.10);
-            transform: perspective(500px) rotateX(48deg);
+            width: 84%;
+            height: 95px;
+            left: 8%;
+            bottom: 53px;
+            transform: rotate(-17deg) skewX(17deg);
+            border-radius: 17px;
+            background: linear-gradient(145deg,#fffefa,#e8e0d1);
+            border: 1px solid #ded3c0;
+            box-shadow:
+                0 28px 38px rgba(74,61,39,.13),
+                inset 0 2px 3px rgba(255,255,255,.95);
         }
 
-        .workspace-platform::after {
+        .iso-platform::before {
             content: "";
             position: absolute;
-            inset: 12px 8%;
-            border: 1px solid rgba(182,164,123,.28);
-            border-radius: 50%;
+            inset: 12px;
+            border: 1px solid rgba(182,164,123,.3);
+            border-radius: 12px;
         }
 
-        .workspace-laptop {
+        .iso-platform::after {
+            content: "";
             position: absolute;
-            width: 69%;
-            height: 255px;
-            left: 15.5%;
-            top: 72px;
-            z-index: 3;
-            animation: workspaceFloat 6s ease-in-out infinite;
+            left: 9%;
+            right: 9%;
+            bottom: -12px;
+            height: 18px;
+            background: #d8cbb5;
+            border-radius: 0 0 12px 12px;
+            filter: blur(5px);
+            z-index: -1;
         }
 
-        .laptop-screen-frame {
+        /* Spreadsheet stack */
+
+        .sheet-stack {
             position: absolute;
-            width: 100%;
-            height: 225px;
-            top: 0;
-            padding: 9px;
-            border-radius: 15px 15px 8px 8px;
-            background: linear-gradient(135deg,#777970,#343831);
-            box-shadow: 0 18px 35px rgba(49,47,39,.18);
+            width: 310px;
+            height: 260px;
+            left: 21%;
+            top: 54px;
+            z-index: 4;
+            transform: rotate(-12deg) skewY(5deg);
+            animation: sheetHover 6s ease-in-out infinite;
         }
 
-        .laptop-screen {
+        .sheet-shadow {
+            position: absolute;
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            border-radius: 7px;
-            background: #fbfaf6;
-            padding: 12px;
+            left: 14px;
+            top: 18px;
+            border-radius: 9px;
+            background: #b6aa94;
+            box-shadow: 0 20px 24px rgba(45,42,33,.16);
+            transform: translateZ(-1px);
         }
 
-        .dashboard-topbar {
+        .sheet-back {
+            position: absolute;
+            inset: 10px -9px -12px 10px;
+            border-radius: 8px;
+            background: #e6dfd1;
+            border: 1px solid #d4c8b4;
+        }
+
+        .spreadsheet {
+            position: absolute;
+            inset: 0;
+            padding: 13px;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #ddd9ce;
+            box-shadow: 0 15px 30px rgba(43,43,34,.14);
+            overflow: hidden;
+        }
+
+        .sheet-toolbar {
+            height: 26px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding-bottom: 9px;
-            border-bottom: 1px solid #ebe8df;
+            padding: 0 4px 7px;
+            border-bottom: 1px solid #e9e8e1;
         }
 
-        .dashboard-brand {
+        .sheet-brand {
             display: flex;
             align-items: center;
             gap: 6px;
-            color: #34372f;
-            font-family: 'Space Grotesk',sans-serif;
+            color: #42483f;
             font-size: 9px;
             font-weight: 700;
         }
 
-        .dashboard-brand-mark {
-            width: 15px;
-            height: 15px;
+        .sheet-brand-icon {
+            width: 18px;
+            height: 18px;
             display: grid;
             place-items: center;
-            border-radius: 4px;
-            background: #b6a47b;
             color: white;
-            font-size: 9px;
-        }
-
-        .dashboard-period {
-            padding: 4px 7px;
-            border-radius: 5px;
-            background: #f0ede5;
-            color: #88754e;
-            font-size: 6px;
-            font-weight: 700;
-        }
-
-        .dashboard-title {
-            margin: 11px 0 8px;
-            color: #33362f;
-            font-family: 'Space Grotesk',sans-serif;
+            background: #23834d;
+            border-radius: 3px;
             font-size: 11px;
             font-weight: 700;
         }
 
-        .dashboard-kpis {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
+        .sheet-toolbar-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .sheet-toolbar-actions span {
+            width: 5px;
+            height: 5px;
+            background: #c8c8bd;
+            border-radius: 50%;
+        }
+
+        .sheet-formula {
+            height: 21px;
+            display: flex;
+            align-items: center;
             gap: 7px;
-        }
-
-        .dashboard-kpi {
-            padding: 8px 7px;
-            border: 1px solid #ebe8df;
-            border-radius: 6px;
-            background: white;
-        }
-
-        .dashboard-kpi span {
-            display: block;
-            color: #929187;
+            color: #74776d;
             font-size: 6px;
-            margin-bottom: 5px;
+            border-bottom: 1px solid #e9e8e1;
         }
 
-        .dashboard-kpi strong {
-            display: block;
-            color: #3c4037;
-            font-family: 'Space Grotesk',sans-serif;
-            font-size: 12px;
+        .formula-box {
+            flex: 1;
+            padding: 3px 6px;
+            border: 1px solid #e5e5dc;
+            border-radius: 3px;
+            color: #697064;
         }
 
-        .dashboard-kpi small {
-            color: #78906f;
-            font-size: 6px;
-        }
-
-        .dashboard-charts {
+        .sheet-grid {
             display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 8px;
-            margin-top: 9px;
+            grid-template-columns: 22px repeat(5,1fr);
+            grid-template-rows: 17px repeat(6,22px);
+            border-left: 1px solid #e3e7e1;
+            border-top: 1px solid #e3e7e1;
+            margin-top: 8px;
+            overflow: hidden;
         }
 
-        .dashboard-chart {
-            height: 94px;
-            padding: 8px;
-            background: white;
-            border: 1px solid #ebe8df;
-            border-radius: 6px;
+        .sheet-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            padding: 2px;
+            border-right: 1px solid #e3e7e1;
+            border-bottom: 1px solid #e3e7e1;
+            color: #687064;
+            font-size: 6px;
+            background: #fff;
         }
 
-        .chart-heading {
-            color: #686a61;
+        .sheet-cell.heading {
+            background: #eaf3ec;
+            color: #34734a;
+            font-weight: 700;
+        }
+
+        .sheet-cell.row-number {
+            background: #f3f4f0;
+            color: #9a9c92;
+        }
+
+        .sheet-cell.highlight {
+            background: #f0f7f0;
+            color: #2d7847;
+            font-weight: 700;
+        }
+
+        .sheet-bottom {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 22px;
+            padding-left: 7px;
+            background: #f7f8f5;
+            color: #4b7855;
             font-size: 7px;
             font-weight: 700;
         }
 
-        .bar-chart {
-            height: 57px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            gap: 5px;
-            padding: 6px 5px 0;
-            border-bottom: 1px solid #e9e5db;
-            background: repeating-linear-gradient(
-                to bottom,
-                transparent 0,
-                transparent 18px,
-                #f0eee8 19px
-            );
+        .sheet-bottom span:last-child {
+            color: #898b81;
+            font-weight: 500;
         }
 
-        .bar-chart span {
-            width: 13%;
-            border-radius: 3px 3px 0 0;
-            background: linear-gradient(180deg,#cdbb94,#a58d5c);
-            animation: barGrow 1.2s ease both;
-            transform-origin: bottom;
-        }
+        /* Green database stack */
 
-        .bar-chart span:nth-child(1) {height: 38%;}
-        .bar-chart span:nth-child(2) {height: 60%;}
-        .bar-chart span:nth-child(3) {height: 47%;}
-        .bar-chart span:nth-child(4) {height: 82%;}
-        .bar-chart span:nth-child(5) {height: 67%;}
-        .bar-chart span:nth-child(6) {height: 100%;}
-
-        .pie-area {
-            height: 65px;
-            display: grid;
-            place-items: center;
-        }
-
-        .pie-chart {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            background: conic-gradient(
-                #aa966c 0 42%,
-                #d8c9a9 42% 72%,
-                #eae5d9 72% 100%
-            );
-            position: relative;
-        }
-
-        .pie-chart::after {
-            content: "";
+        .database-stack {
             position: absolute;
-            width: 24px;
-            height: 24px;
-            background: white;
-            border-radius: 50%;
-            top: 14px;
-            left: 14px;
-        }
-
-        .laptop-base {
-            position: absolute;
-            bottom: 17px;
-            left: -5%;
-            width: 110%;
-            height: 13px;
-            border-radius: 2px 2px 10px 10px;
-            background: linear-gradient(180deg,#d8d5cc,#aaa99f);
-            box-shadow: 0 7px 12px rgba(40,39,33,.13);
-        }
-
-        .laptop-base::after {
-            content: "";
-            position: absolute;
-            width: 22%;
-            height: 3px;
-            left: 39%;
-            top: 1px;
-            background: #929187;
-            border-radius: 0 0 5px 5px;
-        }
-
-        /* Floating KPI cards */
-
-        .floating-kpi {
-            position: absolute;
+            width: 75px;
+            height: 100px;
+            left: 9%;
+            bottom: 103px;
             z-index: 5;
-            min-width: 112px;
-            padding: 12px 13px;
-            border: 1px solid #e9e1d1;
-            border-radius: 11px;
-            background: rgba(255,255,255,.96);
-            box-shadow: 0 12px 28px rgba(57,50,36,.10);
-            animation: cardFloat 5s ease-in-out infinite;
+            transform: rotate(-16deg);
+            animation: databaseFloat 5.5s ease-in-out infinite;
         }
 
-        .floating-kpi small {
-            display: block;
-            color: #929187;
-            font-size: 8px;
-            margin-bottom: 5px;
+        .database-cylinder {
+            position: absolute;
+            width: 67px;
+            height: 27px;
+            left: 3px;
+            border-radius: 50%;
+            background: linear-gradient(90deg,#247847,#4d9b65);
+            border: 1px solid #226b40;
+            box-shadow: 0 5px 7px rgba(34,91,53,.13);
         }
 
-        .floating-kpi strong {
+        .database-cylinder::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 8px;
+            height: 17px;
+            border-radius: 0 0 50% 50%;
+            background: linear-gradient(90deg,#2d8050,#65a875);
+            border-bottom: 1px solid #246b40;
+        }
+
+        .database-cylinder:nth-child(1) {top: 0;z-index: 3;}
+        .database-cylinder:nth-child(2) {top: 18px;z-index: 2;}
+        .database-cylinder:nth-child(3) {top: 36px;z-index: 1;}
+
+        .database-cylinder:nth-child(1)::before {
+            content: "";
+            position: absolute;
+            inset: 4px 10px 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.35);
+            z-index: 4;
+        }
+
+        .database-label {
+            position: absolute;
+            top: 72px;
+            left: 13px;
+            color: #39734a;
+            font-size: 7px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Floating dark data panels */
+
+        .data-panel {
+            position: absolute;
+            z-index: 7;
+            padding: 11px 13px;
+            color: #f7f7f2;
+            background: linear-gradient(145deg,#373d37,#202720);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 8px;
+            box-shadow: 0 13px 25px rgba(32,39,32,.2);
+            animation: panelFloat 5s ease-in-out infinite;
+        }
+
+        .data-panel small {
             display: block;
-            color: #35382f;
+            margin-bottom: 6px;
+            color: #b7c2b5;
+            font-size: 7px;
+            letter-spacing: 1.1px;
+        }
+
+        .data-panel strong {
+            display: block;
             font-family: 'Space Grotesk',sans-serif;
-            font-size: 17px;
+            font-size: 15px;
+            letter-spacing: -.3px;
         }
 
-        .floating-kpi em {
+        .data-panel em {
             display: block;
-            margin-top: 3px;
-            color: #78906f;
-            font-size: 8px;
+            margin-top: 4px;
+            color: #91c69a;
+            font-size: 7px;
             font-style: normal;
         }
 
-        .kpi-revenue {
-            top: 45px;
+        .panel-xlsx {
+            right: 1%;
+            top: 70px;
+            transform: rotate(7deg);
+        }
+
+        .panel-json {
             right: 0;
+            bottom: 118px;
+            min-width: 108px;
+            animation-delay: -2s;
+            transform: rotate(5deg);
         }
 
-        .kpi-growth {
-            top: 200px;
-            left: -3px;
-            animation-delay: -1.5s;
+        .panel-import {
+            left: 1%;
+            top: 105px;
+            animation-delay: -1s;
+            transform: rotate(-7deg);
         }
 
-        .kpi-revenue::before,
-        .kpi-growth::before {
+        .panel-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            color: #b7c2b5;
+            font-size: 7px;
+        }
+
+        .panel-status::before {
             content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #7fc38a;
+        }
+
+        /* Mini chart block */
+
+        .mini-chart-block {
+            position: absolute;
+            width: 93px;
+            height: 73px;
+            right: 12%;
+            bottom: 75px;
+            z-index: 5;
+            padding: 9px;
+            border: 1px solid #e4ddcf;
+            border-radius: 7px;
+            background: #fffefa;
+            box-shadow: 0 10px 20px rgba(57,50,36,.1);
+            transform: rotate(8deg);
+            animation: panelFloat 5.8s ease-in-out infinite;
+        }
+
+        .mini-chart-heading {
+            color: #74776c;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .mini-chart-bars {
+            height: 39px;
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            margin-top: 5px;
+            border-bottom: 1px solid #e7e3d8;
+        }
+
+        .mini-chart-bars span {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            background: linear-gradient(180deg,#7cb48a,#347c4d);
+        }
+
+        .mini-chart-bars span:nth-child(1) {height: 35%;}
+        .mini-chart-bars span:nth-child(2) {height: 55%;}
+        .mini-chart-bars span:nth-child(3) {height: 43%;}
+        .mini-chart-bars span:nth-child(4) {height: 80%;}
+        .mini-chart-bars span:nth-child(5) {height: 100%;}
+
+        /* Floating cubes and details */
+
+        .iso-cube {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            z-index: 3;
+            background: linear-gradient(135deg,#e4d7bd,#bca77e);
+            transform: rotate(30deg) skew(-8deg,-8deg);
+            box-shadow: 5px 7px 12px rgba(80,67,43,.13);
+        }
+
+        .cube-one {
+            right: 16%;
+            top: 27px;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg,#d7e7d8,#78a982);
+        }
+
+        .cube-two {
+            left: 24%;
+            bottom: 66px;
+            width: 15px;
+            height: 15px;
+        }
+
+        .iso-dot {
             position: absolute;
             width: 7px;
             height: 7px;
             border-radius: 50%;
             background: #b6a47b;
-            top: 12px;
-            right: 12px;
+            box-shadow: 0 0 0 5px rgba(182,164,123,.12);
         }
 
-        /* Tablet */
+        .dot-one {top: 48px;left: 34%;}
+        .dot-two {top: 230px;right: 5%;width: 5px;height: 5px;}
+        .dot-three {bottom: 45px;left: 43%;width: 5px;height: 5px;}
 
-        .workspace-tablet {
+        .iso-caption {
             position: absolute;
-            width: 110px;
-            height: 145px;
-            bottom: 57px;
-            right: 3%;
-            z-index: 4;
-            padding: 7px;
-            border: 3px solid #8d8d83;
-            border-radius: 11px;
-            background: #55574f;
-            box-shadow: 0 12px 22px rgba(46,43,34,.16);
-            transform: rotate(8deg);
-            animation: tabletFloat 6s ease-in-out infinite;
-        }
-
-        .tablet-screen {
-            height: 100%;
-            padding: 8px 6px;
-            border-radius: 5px;
-            background: #faf9f5;
-        }
-
-        .tablet-title {
-            color: #4b4d44;
-            font-size: 7px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .tablet-line {
-            height: 5px;
-            margin-bottom: 5px;
-            border-radius: 4px;
-            background: #e9e5da;
-        }
-
-        .tablet-line.short {
-            width: 60%;
-        }
-
-        .tablet-mini-chart {
-            height: 47px;
-            display: flex;
-            align-items: flex-end;
-            gap: 4px;
-            padding: 5px;
-            margin-top: 9px;
-            border-radius: 5px;
-            background: #f1eee6;
-        }
-
-        .tablet-mini-chart span {
-            flex: 1;
-            border-radius: 2px 2px 0 0;
-            background: #b6a47b;
-        }
-
-        .tablet-mini-chart span:nth-child(1) {height: 35%;}
-        .tablet-mini-chart span:nth-child(2) {height: 65%;}
-        .tablet-mini-chart span:nth-child(3) {height: 48%;}
-        .tablet-mini-chart span:nth-child(4) {height: 90%;}
-
-        /* Documents and folder */
-
-        .workspace-documents {
-            position: absolute;
-            width: 110px;
-            height: 105px;
-            bottom: 55px;
-            left: 2%;
-            z-index: 4;
-            transform: rotate(-8deg);
-        }
-
-        .document-sheet {
-            position: absolute;
-            width: 70px;
-            height: 88px;
-            padding: 12px 9px;
-            border: 1px solid #e5dece;
-            border-radius: 5px;
-            background: #fffefa;
-            box-shadow: 0 8px 15px rgba(52,47,35,.09);
-        }
-
-        .document-sheet.back {
-            left: 17px;
-            top: 0;
-            transform: rotate(10deg);
-            background: #f3efe5;
-        }
-
-        .document-sheet.front {
-            left: 0;
-            top: 10px;
-        }
-
-        .document-heading {
-            width: 35px;
-            height: 5px;
-            margin-bottom: 9px;
-            border-radius: 3px;
-            background: #b6a47b;
-        }
-
-        .document-line {
-            height: 3px;
-            width: 100%;
-            margin-bottom: 6px;
-            border-radius: 3px;
-            background: #e5e1d7;
-        }
-
-        .document-line.short {
-            width: 65%;
-        }
-
-        .folder {
-            position: absolute;
-            right: -9px;
-            bottom: 0;
-            width: 40px;
-            height: 29px;
-            border-radius: 4px;
-            background: linear-gradient(135deg,#d8c7a5,#b8a27a);
-            box-shadow: 0 5px 10px rgba(52,47,35,.12);
-        }
-
-        .folder::before {
-            content: "";
-            position: absolute;
-            width: 19px;
-            height: 6px;
-            top: -5px;
-            left: 3px;
-            border-radius: 4px 4px 0 0;
-            background: #cbb78f;
-        }
-
-        /* Decorative details */
-
-        .workspace-plant {
-            position: absolute;
-            right: 4%;
-            bottom: 48px;
-            z-index: 3;
-            width: 35px;
-            height: 75px;
-        }
-
-        .plant-leaf {
-            position: absolute;
-            width: 16px;
-            height: 30px;
-            border-radius: 100% 0 100% 0;
-            background: #87977b;
-            transform-origin: bottom;
-        }
-
-        .plant-leaf.one {left: 2px;top: 4px;transform: rotate(-32deg);}
-        .plant-leaf.two {left: 17px;top: 0;transform: rotate(30deg);}
-        .plant-leaf.three {left: 10px;top: 17px;transform: rotate(5deg);}
-
-        .plant-pot {
-            position: absolute;
-            left: 6px;
-            bottom: 0;
-            width: 25px;
-            height: 23px;
-            border-radius: 3px 3px 8px 8px;
-            background: #cbb995;
-        }
-
-        .world-caption {
-            position: absolute;
-            bottom: 4px;
             left: 50%;
+            bottom: 15px;
             transform: translateX(-50%);
             color: #8c826d;
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 2px;
             white-space: nowrap;
-            z-index: 6;
+            z-index: 8;
         }
 
-        @keyframes workspaceFloat {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(-6px);}
+        @keyframes sheetHover {
+            0%,100% {transform: rotate(-12deg) skewY(5deg) translateY(0);}
+            50% {transform: rotate(-12deg) skewY(5deg) translateY(-7px);}
         }
 
-        @keyframes cardFloat {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(-8px);}
+        @keyframes panelFloat {
+            0%,100% {translate: 0 0;}
+            50% {translate: 0 -7px;}
         }
 
-        @keyframes tabletFloat {
-            0%,100% {transform: rotate(8deg) translateY(0);}
-            50% {transform: rotate(8deg) translateY(-6px);}
-        }
-
-        @keyframes barGrow {
-            from {transform: scaleY(.2);opacity:.4;}
-            to {transform: scaleY(1);opacity:1;}
+        @keyframes databaseFloat {
+            0%,100% {translate: 0 0;}
+            50% {translate: 0 -6px;}
         }
 
         /* =====================================
@@ -1006,17 +954,12 @@
 
         @media (max-width: 1000px) {
             .projects-hero-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 15px;
+                gap: 10px;
             }
 
             .project-world {
-                transform: scale(.92);
+                transform: scale(.91);
                 transform-origin: center;
-            }
-
-            .floating-kpi {
-                min-width: 100px;
             }
         }
 
@@ -1089,15 +1032,10 @@
             }
 
             .project-world {
-                height: 390px;
+                height: 420px;
                 transform: scale(.88);
                 transform-origin: top center;
                 margin-bottom: -45px;
-            }
-
-            .world-caption {
-                bottom: 4px;
-                font-size: 8px;
             }
         }
 
@@ -1105,32 +1043,34 @@
             .project-world {
                 width: 115%;
                 margin-left: -7.5%;
-                transform: scale(.82);
+                transform: scale(.79);
                 transform-origin: top center;
-                margin-bottom: -70px;
+                margin-bottom: -85px;
             }
 
-            .workspace-laptop {
-                width: 72%;
-                left: 14%;
+            .sheet-stack {
+                left: 19%;
+                transform: scale(.88) rotate(-12deg) skewY(5deg);
+                transform-origin: center;
             }
 
-            .floating-kpi {
-                min-width: 88px;
-                padding: 9px;
+            .panel-import {
+                left: 0;
             }
 
-            .floating-kpi strong {
-                font-size: 14px;
+            .panel-xlsx {
+                right: 0;
             }
 
-            .workspace-tablet {
-                width: 90px;
-                height: 125px;
-                right: 1%;
+            .data-panel {
+                padding: 9px 10px;
             }
 
-            .world-caption {
+            .data-panel strong {
+                font-size: 13px;
+            }
+
+            .iso-caption {
                 letter-spacing: 1.2px;
             }
         }
@@ -1217,161 +1157,161 @@
 
             </div>
 
-            <!-- FLOATING ANALYTICS WORKSPACE -->
+            <!-- ISOMETRIC DATA WORKSPACE -->
             <div class="business-world-wrap">
 
                 <div class="project-world"
                      role="img"
-                     aria-label="A modern analytics workspace with a laptop dashboard, floating business metrics, charts, tablet and documents.">
+                     aria-label="Isometric three-dimensional data workspace featuring an Excel spreadsheet, database stack, data import panels, JSON and XLSX file cards, and an analytics chart.">
 
-                    <div class="world-glow"></div>
-                    <div class="world-orbit"></div>
-                    <div class="world-orbit world-orbit-two"></div>
+                    <div class="iso-glow"></div>
+                    <div class="iso-orbit"></div>
+                    <div class="iso-orbit orbit-two"></div>
 
-                    <div class="workspace-platform"></div>
+                    <div class="iso-platform"></div>
 
-                    <!-- DOCUMENT STACK -->
-                    <div class="workspace-documents">
-                        <div class="document-sheet back">
-                            <div class="document-heading"></div>
-                            <div class="document-line"></div>
-                            <div class="document-line"></div>
-                            <div class="document-line short"></div>
-                        </div>
-
-                        <div class="document-sheet front">
-                            <div class="document-heading"></div>
-                            <div class="document-line"></div>
-                            <div class="document-line"></div>
-                            <div class="document-line short"></div>
-                            <div class="document-line"></div>
-                        </div>
-
-                        <div class="folder"></div>
+                    <!-- DATABASE STACK -->
+                    <div class="database-stack">
+                        <div class="database-cylinder"></div>
+                        <div class="database-cylinder"></div>
+                        <div class="database-cylinder"></div>
+                        <span class="database-label">DATABASE</span>
                     </div>
 
-                    <!-- CENTRAL LAPTOP -->
-                    <div class="workspace-laptop">
+                    <!-- MAIN SPREADSHEET -->
+                    <div class="sheet-stack">
 
-                        <div class="laptop-screen-frame">
-                            <div class="laptop-screen">
+                        <div class="sheet-shadow"></div>
+                        <div class="sheet-back"></div>
 
-                                <div class="dashboard-topbar">
-                                    <div class="dashboard-brand">
-                                        <span class="dashboard-brand-mark">R</span>
-                                        ANALYTICS OVERVIEW
-                                    </div>
-                                    <span class="dashboard-period">THIS MONTH</span>
+                        <div class="spreadsheet">
+
+                            <div class="sheet-toolbar">
+                                <div class="sheet-brand">
+                                    <span class="sheet-brand-icon">X</span>
+                                    WORKBOOK · SALES DATA
                                 </div>
 
-                                <div class="dashboard-title">
-                                    Business Performance
+                                <div class="sheet-toolbar-actions">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
                                 </div>
-
-                                <div class="dashboard-kpis">
-                                    <div class="dashboard-kpi">
-                                        <span>Total Revenue</span>
-                                        <strong>₹8.4L</strong>
-                                        <small>↗ 12.8%</small>
-                                    </div>
-
-                                    <div class="dashboard-kpi">
-                                        <span>Customers</span>
-                                        <strong>2,480</strong>
-                                        <small>↗ 8.2%</small>
-                                    </div>
-
-                                    <div class="dashboard-kpi">
-                                        <span>Growth</span>
-                                        <strong>18.6%</strong>
-                                        <small>↗ 4.5%</small>
-                                    </div>
-                                </div>
-
-                                <div class="dashboard-charts">
-
-                                    <div class="dashboard-chart">
-                                        <div class="chart-heading">
-                                            Revenue Trend
-                                        </div>
-
-                                        <div class="bar-chart">
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                            <span></span>
-                                        </div>
-                                    </div>
-
-                                    <div class="dashboard-chart">
-                                        <div class="chart-heading">
-                                            Sales Mix
-                                        </div>
-
-                                        <div class="pie-area">
-                                            <div class="pie-chart"></div>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <div class="laptop-base"></div>
-
-                    </div>
-
-                    <!-- FLOATING KPI CARDS -->
-                    <div class="floating-kpi kpi-revenue">
-                        <small>Monthly Revenue</small>
-                        <strong>₹8.4 L</strong>
-                        <em>↗ Performance improving</em>
-                    </div>
-
-                    <div class="floating-kpi kpi-growth">
-                        <small>Business Growth</small>
-                        <strong>+18.6%</strong>
-                        <em>Positive trend</em>
-                    </div>
-
-                    <!-- TABLET -->
-                    <div class="workspace-tablet">
-                        <div class="tablet-screen">
-                            <div class="tablet-title">Sales Report</div>
-                            <div class="tablet-line"></div>
-                            <div class="tablet-line short"></div>
-                            <div class="tablet-line"></div>
-
-                            <div class="tablet-mini-chart">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                                <span></span>
                             </div>
 
-                            <div class="tablet-line" style="margin-top:9px;"></div>
-                            <div class="tablet-line short"></div>
+                            <div class="sheet-formula">
+                                fx
+                                <span class="formula-box">=SUM(B2:B6)</span>
+                            </div>
+
+                            <div class="sheet-grid">
+                                <div class="sheet-cell heading"></div>
+                                <div class="sheet-cell heading">A</div>
+                                <div class="sheet-cell heading">B</div>
+                                <div class="sheet-cell heading">C</div>
+                                <div class="sheet-cell heading">D</div>
+                                <div class="sheet-cell heading">E</div>
+
+                                <div class="sheet-cell row-number">1</div>
+                                <div class="sheet-cell heading">Region</div>
+                                <div class="sheet-cell heading">Sales</div>
+                                <div class="sheet-cell heading">Units</div>
+                                <div class="sheet-cell heading">Growth</div>
+                                <div class="sheet-cell heading">Status</div>
+
+                                <div class="sheet-cell row-number">2</div>
+                                <div class="sheet-cell">South</div>
+                                <div class="sheet-cell highlight">84,500</div>
+                                <div class="sheet-cell">240</div>
+                                <div class="sheet-cell">12%</div>
+                                <div class="sheet-cell">High</div>
+
+                                <div class="sheet-cell row-number">3</div>
+                                <div class="sheet-cell">North</div>
+                                <div class="sheet-cell">62,300</div>
+                                <div class="sheet-cell">180</div>
+                                <div class="sheet-cell">8%</div>
+                                <div class="sheet-cell">Good</div>
+
+                                <div class="sheet-cell row-number">4</div>
+                                <div class="sheet-cell">West</div>
+                                <div class="sheet-cell">73,200</div>
+                                <div class="sheet-cell">205</div>
+                                <div class="sheet-cell">15%</div>
+                                <div class="sheet-cell">High</div>
+
+                                <div class="sheet-cell row-number">5</div>
+                                <div class="sheet-cell">East</div>
+                                <div class="sheet-cell">48,900</div>
+                                <div class="sheet-cell">140</div>
+                                <div class="sheet-cell">6%</div>
+                                <div class="sheet-cell">Good</div>
+
+                                <div class="sheet-cell row-number">6</div>
+                                <div class="sheet-cell">Central</div>
+                                <div class="sheet-cell">56,700</div>
+                                <div class="sheet-cell">165</div>
+                                <div class="sheet-cell">9%</div>
+                                <div class="sheet-cell">Good</div>
+                            </div>
+
+                            <div class="sheet-bottom">
+                                <span>Sales Data</span>
+                                <span>Summary</span>
+                                <span>Analysis</span>
+                            </div>
+
                         </div>
                     </div>
 
-                    <!-- PLANT -->
-                    <div class="workspace-plant">
-                        <span class="plant-leaf one"></span>
-                        <span class="plant-leaf two"></span>
-                        <span class="plant-leaf three"></span>
-                        <span class="plant-pot"></span>
+                    <!-- DATA IMPORT PANEL -->
+                    <div class="data-panel panel-import">
+                        <small>DATA PIPELINE</small>
+                        <strong>IMPORT</strong>
+                        <div class="panel-status">Connected</div>
                     </div>
 
-                    <div class="world-caption">
-                        ANALYSE · VISUALISE · DECIDE
+                    <!-- XLSX PANEL -->
+                    <div class="data-panel panel-xlsx">
+                        <small>SPREADSHEET FILE</small>
+                        <strong>.XLSX</strong>
+                        <em>Workbook ready</em>
+                    </div>
+
+                    <!-- JSON PANEL -->
+                    <div class="data-panel panel-json">
+                        <small>DATA FORMAT</small>
+                        <strong>{ JSON }</strong>
+                        <em>Structured data</em>
+                    </div>
+
+                    <!-- MINI ANALYTICS CHART -->
+                    <div class="mini-chart-block">
+                        <div class="mini-chart-heading">DATA INSIGHTS</div>
+                        <div class="mini-chart-bars">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <!-- FLOATING 3D DETAILS -->
+                    <div class="iso-cube cube-one"></div>
+                    <div class="iso-cube cube-two"></div>
+
+                    <span class="iso-dot dot-one"></span>
+                    <span class="iso-dot dot-two"></span>
+                    <span class="iso-dot dot-three"></span>
+
+                    <div class="iso-caption">
+                        DATA · ANALYSIS · INSIGHTS
                     </div>
 
                 </div>
             </div>
-            <!-- END ANALYTICS WORKSPACE -->
+            <!-- END ISOMETRIC DATA WORKSPACE -->
 
         </div>
     </section>
