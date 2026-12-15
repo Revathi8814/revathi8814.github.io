@@ -1,47 +1,75 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. MOBILE NAVIGATION
+    // =========================================
+    // 1. MOBILE NAVIGATION — ALL PAGES
+    // =========================================
 
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
 
     if (menuToggle && navLinks) {
 
-        menuToggle.addEventListener("click", function (event) {
+        function openMenu() {
+            navLinks.classList.add("active");
+            navLinks.classList.add("open");
+            menuToggle.setAttribute("aria-expanded", "true");
+        }
+
+        function closeMenu() {
+            navLinks.classList.remove("active", "open", "show");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleMenu(event) {
+            event.preventDefault();
             event.stopPropagation();
 
-            const isOpen = navLinks.classList.toggle("active");
+            const isOpen =
+                navLinks.classList.contains("active") ||
+                navLinks.classList.contains("open");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
-        });
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        }
 
-        // Close menu when a link is clicked
+        menuToggle.addEventListener("click", toggleMenu);
+
+        // Close after selecting a navigation link
         navLinks.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
-
-                navLinks.classList.remove("active", "open", "show");
-
-                menuToggle.setAttribute("aria-expanded", "false");
+                closeMenu();
             });
         });
 
-        // Close menu when clicking outside
+        // Close when clicking outside the menu
         document.addEventListener("click", function (event) {
-
             if (
                 !menuToggle.contains(event.target) &&
                 !navLinks.contains(event.target)
             ) {
-                navLinks.classList.remove("active", "open", "show");
-
-                menuToggle.setAttribute("aria-expanded", "false");
+                closeMenu();
             }
         });
+
+        // Close when switching back to desktop view
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 760) {
+                closeMenu();
+            }
+        });
+
+        // Start with the menu closed
+        closeMenu();
     }
 
 
+    // =========================================
     // 2. SCROLL REVEAL ANIMATIONS
+    // =========================================
 
     const revealElements = document.querySelectorAll(".reveal");
 
@@ -55,6 +83,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     entry.target.classList.add("visible");
                     observer.unobserve(entry.target);
                 }
+
             });
 
         }, {
@@ -71,10 +100,13 @@ document.addEventListener("DOMContentLoaded", function () {
         revealElements.forEach(function (element) {
             element.classList.add("visible");
         });
+
     }
 
 
+    // =========================================
     // 3. FOOTER YEAR
+    // =========================================
 
     const yearElement = document.getElementById("year");
 
@@ -83,7 +115,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    // =========================================
     // 4. ACTIVE NAVIGATION LINK
+    // =========================================
 
     const currentPage = window.location.pathname
         .split("/")
@@ -102,10 +136,13 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
             link.classList.remove("active");
         }
+
     });
 
 
+    // =========================================
     // 5. NAVBAR SCROLL EFFECT
+    // =========================================
 
     const header = document.querySelector(".site-header");
 
@@ -120,10 +157,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         }, { passive: true });
+
     }
 
 
+    // =========================================
     // 6. SMOOTH ANCHOR NAVIGATION
+    // =========================================
 
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
@@ -136,14 +176,18 @@ document.addEventListener("DOMContentLoaded", function () {
             const target = document.querySelector(targetId);
 
             if (target) {
+
                 event.preventDefault();
 
                 target.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
+
             }
+
         });
+
     });
 
 });
