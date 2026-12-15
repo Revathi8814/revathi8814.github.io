@@ -174,7 +174,7 @@
         }
 
         /* =====================================
-           ISOMETRIC DATA ILLUSTRATION
+           3D DATA ANALYST WORKSPACE
         ===================================== */
 
         .business-world-wrap {
@@ -182,72 +182,74 @@
             min-width: 0;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
         .project-world {
             width: 100%;
-            max-width: 570px;
-            height: 455px;
+            max-width: 590px;
+            height: 465px;
             position: relative;
             isolation: isolate;
             overflow: hidden;
         }
 
-        .iso-glow {
+        .workspace-glow {
             position: absolute;
             width: 90%;
-            height: 75%;
+            height: 78%;
             left: 5%;
-            top: 10%;
+            top: 9%;
             background: radial-gradient(
                 ellipse,
-                rgba(216,201,169,.38),
-                rgba(247,244,235,.25) 52%,
+                rgba(219,207,181,.43),
+                rgba(247,244,235,.3) 52%,
                 transparent 75%
             );
-            filter: blur(18px);
+            filter: blur(20px);
             z-index: -2;
         }
 
-        .iso-orbit {
+        .workspace-orbit {
             position: absolute;
-            width: 88%;
-            height: 65%;
-            top: 43%;
-            left: 6%;
-            border: 1px solid rgba(182,164,123,.22);
+            width: 94%;
+            height: 67%;
+            top: 35%;
+            left: 3%;
+            border: 1px solid rgba(182,164,123,.23);
             border-radius: 50%;
-            transform: rotate(-17deg);
+            transform: rotate(-16deg);
         }
 
-        .iso-orbit.orbit-two {
-            width: 98%;
-            height: 74%;
-            top: 40%;
-            left: 1%;
+        .workspace-orbit.orbit-two {
+            width: 100%;
+            height: 75%;
+            top: 32%;
+            left: 0;
             transform: rotate(14deg);
             border-style: dashed;
-            opacity: .6;
+            opacity: .55;
         }
 
-        /* Main ground platform */
+        /* Desk platform */
 
-        .iso-platform {
+        .workspace-platform {
             position: absolute;
-            width: 84%;
-            height: 95px;
-            left: 8%;
-            bottom: 53px;
+            width: 88%;
+            height: 110px;
+            left: 6%;
+            bottom: 43px;
             transform: rotate(-17deg) skewX(17deg);
-            border-radius: 17px;
-            background: linear-gradient(145deg,#fffefa,#e8e0d1);
-            border: 1px solid #ded3c0;
+            border-radius: 18px;
+            background: linear-gradient(145deg,#fffefa,#e6dece);
+            border: 1px solid #d8cbb5;
             box-shadow:
-                0 28px 38px rgba(74,61,39,.13),
-                inset 0 2px 3px rgba(255,255,255,.95);
+                0 28px 40px rgba(74,61,39,.15),
+                inset 0 2px 4px rgba(255,255,255,.95);
+            z-index: 0;
         }
 
-        .iso-platform::before {
+        .workspace-platform::before {
             content: "";
             position: absolute;
             inset: 12px;
@@ -255,425 +257,690 @@
             border-radius: 12px;
         }
 
-        .iso-platform::after {
+        .workspace-platform::after {
             content: "";
             position: absolute;
-            left: 9%;
-            right: 9%;
-            bottom: -12px;
+            left: 8%;
+            right: 8%;
+            bottom: -13px;
             height: 18px;
-            background: #d8cbb5;
+            background: #d3c5ae;
             border-radius: 0 0 12px 12px;
             filter: blur(5px);
             z-index: -1;
         }
 
-        /* Spreadsheet stack */
+        /* Laptop */
 
-        .sheet-stack {
+        .workspace-laptop {
             position: absolute;
-            width: 310px;
-            height: 260px;
-            left: 21%;
-            top: 54px;
-            z-index: 4;
-            transform: rotate(-12deg) skewY(5deg);
-            animation: sheetHover 6s ease-in-out infinite;
+            width: 285px;
+            height: 220px;
+            left: 26%;
+            top: 95px;
+            z-index: 5;
+            transform: rotate(-9deg) skewY(3deg);
+            animation: laptopFloat 6s ease-in-out infinite;
         }
 
-        .sheet-shadow {
+        .laptop-screen-frame {
             position: absolute;
+            width: 260px;
+            height: 174px;
+            left: 12px;
+            top: 0;
+            padding: 9px;
+            background: linear-gradient(145deg,#3e443d,#20251f);
+            border: 2px solid #565b50;
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 17px 25px rgba(37,39,31,.2);
+        }
+
+        .laptop-camera {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            top: 3px;
+            left: 50%;
+            border-radius: 50%;
+            background: #8d9388;
+            z-index: 2;
+        }
+
+        .laptop-screen {
             width: 100%;
             height: 100%;
-            left: 14px;
-            top: 18px;
-            border-radius: 9px;
-            background: #b6aa94;
-            box-shadow: 0 20px 24px rgba(45,42,33,.16);
-            transform: translateZ(-1px);
-        }
-
-        .sheet-back {
-            position: absolute;
-            inset: 10px -9px -12px 10px;
-            border-radius: 8px;
-            background: #e6dfd1;
-            border: 1px solid #d4c8b4;
-        }
-
-        .spreadsheet {
-            position: absolute;
-            inset: 0;
-            padding: 13px;
-            border-radius: 8px;
-            background: #fff;
-            border: 1px solid #ddd9ce;
-            box-shadow: 0 15px 30px rgba(43,43,34,.14);
             overflow: hidden;
+            padding: 9px;
+            background: #f9faf7;
+            border-radius: 3px;
         }
 
-        .sheet-toolbar {
-            height: 26px;
+        .dashboard-topbar {
+            height: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e7e7df;
+            padding-bottom: 5px;
+        }
+
+        .dashboard-brand {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #343a32;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .dashboard-brand-mark {
+            width: 9px;
+            height: 9px;
+            border-radius: 3px;
+            background: #9a895f;
+        }
+
+        .dashboard-menu {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dashboard-menu span {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #a8aaa0;
+        }
+
+        .dashboard-title {
+            margin-top: 7px;
+            color: #30352e;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .dashboard-subtitle {
+            margin-top: 2px;
+            color: #999b91;
+            font-size: 5px;
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 5px;
+            margin-top: 7px;
+        }
+
+        .dashboard-metric {
+            padding: 5px;
+            background: #fff;
+            border: 1px solid #e9e9e1;
+            border-radius: 3px;
+        }
+
+        .dashboard-metric small {
+            display: block;
+            color: #96988e;
+            font-size: 5px;
+        }
+
+        .dashboard-metric strong {
+            display: block;
+            margin-top: 3px;
+            color: #363c33;
+            font-size: 9px;
+            font-family: 'Space Grotesk',sans-serif;
+        }
+
+        .dashboard-metric em {
+            display: block;
+            margin-top: 1px;
+            color: #579166;
+            font-size: 5px;
+            font-style: normal;
+        }
+
+        .dashboard-visuals {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 6px;
+            margin-top: 7px;
+        }
+
+        .dashboard-chart {
+            height: 66px;
+            padding: 6px;
+            background: #fff;
+            border: 1px solid #e9e9e1;
+            border-radius: 3px;
+        }
+
+        .dashboard-chart-label {
+            color: #64685e;
+            font-size: 5px;
+            font-weight: 700;
+        }
+
+        .dashboard-line-chart {
+            width: 100%;
+            height: 43px;
+            margin-top: 3px;
+        }
+
+        .dashboard-side-chart {
+            height: 66px;
+            padding: 6px;
+            background: #fff;
+            border: 1px solid #e9e9e1;
+            border-radius: 3px;
+        }
+
+        .dashboard-side-chart .dashboard-chart-label {
+            margin-bottom: 6px;
+        }
+
+        .dashboard-donut {
+            width: 35px;
+            height: 35px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: conic-gradient(
+                #8b9f7c 0 42%,
+                #c7b58e 42% 72%,
+                #e8e4d9 72% 100%
+            );
+            position: relative;
+        }
+
+        .dashboard-donut::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .laptop-base {
+            position: absolute;
+            width: 292px;
+            height: 22px;
+            left: -4px;
+            top: 170px;
+            transform: perspective(100px) rotateX(23deg);
+            background: linear-gradient(180deg,#e4e3dc,#b9b9ad);
+            border: 1px solid #a9aa9f;
+            border-radius: 3px 3px 12px 12px;
+            box-shadow: 0 13px 16px rgba(44,43,35,.17);
+        }
+
+        .laptop-base::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 4px;
+            left: 50%;
+            top: 3px;
+            transform: translateX(-50%);
+            border-radius: 0 0 5px 5px;
+            background: #a6a69b;
+        }
+
+        /* SQL editor card */
+
+        .sql-workspace {
+            position: absolute;
+            width: 125px;
+            height: 100px;
+            left: 1%;
+            top: 95px;
+            z-index: 7;
+            padding: 10px;
+            background: linear-gradient(145deg,#343b36,#202820);
+            border: 1px solid #687265;
+            border-radius: 8px;
+            box-shadow: 0 15px 24px rgba(32,39,32,.2);
+            transform: rotate(-9deg);
+            animation: cardFloat 5.5s ease-in-out infinite;
+        }
+
+        .code-window-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 4px 7px;
-            border-bottom: 1px solid #e9e8e1;
+            padding-bottom: 7px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
         }
 
-        .sheet-brand {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: #42483f;
-            font-size: 9px;
-            font-weight: 700;
-        }
-
-        .sheet-brand-icon {
-            width: 18px;
-            height: 18px;
-            display: grid;
-            place-items: center;
-            color: white;
-            background: #23834d;
-            border-radius: 3px;
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .sheet-toolbar-actions {
+        .code-window-dots {
             display: flex;
             gap: 4px;
         }
 
-        .sheet-toolbar-actions span {
+        .code-window-dots span {
             width: 5px;
             height: 5px;
-            background: #c8c8bd;
             border-radius: 50%;
+            background: #b9a77e;
         }
 
-        .sheet-formula {
-            height: 21px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            color: #74776d;
-            font-size: 6px;
-            border-bottom: 1px solid #e9e8e1;
-        }
-
-        .formula-box {
-            flex: 1;
-            padding: 3px 6px;
-            border: 1px solid #e5e5dc;
-            border-radius: 3px;
-            color: #697064;
-        }
-
-        .sheet-grid {
-            display: grid;
-            grid-template-columns: 22px repeat(5,1fr);
-            grid-template-rows: 17px repeat(6,22px);
-            border-left: 1px solid #e3e7e1;
-            border-top: 1px solid #e3e7e1;
-            margin-top: 8px;
-            overflow: hidden;
-        }
-
-        .sheet-cell {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 0;
-            padding: 2px;
-            border-right: 1px solid #e3e7e1;
-            border-bottom: 1px solid #e3e7e1;
-            color: #687064;
-            font-size: 6px;
-            background: #fff;
-        }
-
-        .sheet-cell.heading {
-            background: #eaf3ec;
-            color: #34734a;
-            font-weight: 700;
-        }
-
-        .sheet-cell.row-number {
-            background: #f3f4f0;
-            color: #9a9c92;
-        }
-
-        .sheet-cell.highlight {
-            background: #f0f7f0;
-            color: #2d7847;
-            font-weight: 700;
-        }
-
-        .sheet-bottom {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            height: 22px;
-            padding-left: 7px;
-            background: #f7f8f5;
-            color: #4b7855;
+        .code-window-title {
+            color: #d8ddcf;
             font-size: 7px;
             font-weight: 700;
+            letter-spacing: .8px;
         }
 
-        .sheet-bottom span:last-child {
-            color: #898b81;
-            font-weight: 500;
+        .sql-code {
+            margin-top: 9px;
+            color: #e2e6d9;
+            font-family: monospace;
+            font-size: 7px;
+            line-height: 1.8;
         }
 
-        /* Green database stack */
+        .sql-code .keyword {
+            color: #a7c58c;
+        }
 
-        .database-stack {
+        .sql-code .table-name {
+            color: #d9bc82;
+        }
+
+        .sql-code .comment {
+            color: #9aab9b;
+        }
+
+        /* Python coding panel */
+
+        .python-workspace {
             position: absolute;
-            width: 75px;
-            height: 100px;
-            left: 9%;
-            bottom: 103px;
-            z-index: 5;
-            transform: rotate(-16deg);
-            animation: databaseFloat 5.5s ease-in-out infinite;
-        }
-
-        .database-cylinder {
-            position: absolute;
-            width: 67px;
-            height: 27px;
-            left: 3px;
-            border-radius: 50%;
-            background: linear-gradient(90deg,#247847,#4d9b65);
-            border: 1px solid #226b40;
-            box-shadow: 0 5px 7px rgba(34,91,53,.13);
-        }
-
-        .database-cylinder::after {
-            content: "";
-            position: absolute;
-            left: 0;
+            width: 125px;
+            height: 105px;
             right: 0;
-            top: 8px;
-            height: 17px;
-            border-radius: 0 0 50% 50%;
-            background: linear-gradient(90deg,#2d8050,#65a875);
-            border-bottom: 1px solid #246b40;
-        }
-
-        .database-cylinder:nth-child(1) {top: 0;z-index: 3;}
-        .database-cylinder:nth-child(2) {top: 18px;z-index: 2;}
-        .database-cylinder:nth-child(3) {top: 36px;z-index: 1;}
-
-        .database-cylinder:nth-child(1)::before {
-            content: "";
-            position: absolute;
-            inset: 4px 10px 12px;
-            border-radius: 50%;
-            border: 1px solid rgba(255,255,255,.35);
-            z-index: 4;
-        }
-
-        .database-label {
-            position: absolute;
-            top: 72px;
-            left: 13px;
-            color: #39734a;
-            font-size: 7px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        /* Floating dark data panels */
-
-        .data-panel {
-            position: absolute;
+            top: 175px;
             z-index: 7;
-            padding: 11px 13px;
-            color: #f7f7f2;
-            background: linear-gradient(145deg,#373d37,#202720);
-            border: 1px solid rgba(255,255,255,.12);
+            padding: 10px;
+            background: #fffefa;
+            border: 1px solid #ded8ca;
             border-radius: 8px;
-            box-shadow: 0 13px 25px rgba(32,39,32,.2);
-            animation: panelFloat 5s ease-in-out infinite;
+            box-shadow: 0 14px 25px rgba(57,50,36,.13);
+            transform: rotate(8deg);
+            animation: cardFloat 6s ease-in-out infinite -2s;
         }
 
-        .data-panel small {
-            display: block;
-            margin-bottom: 6px;
-            color: #b7c2b5;
-            font-size: 7px;
-            letter-spacing: 1.1px;
-        }
-
-        .data-panel strong {
-            display: block;
-            font-family: 'Space Grotesk',sans-serif;
-            font-size: 15px;
-            letter-spacing: -.3px;
-        }
-
-        .data-panel em {
-            display: block;
-            margin-top: 4px;
-            color: #91c69a;
-            font-size: 7px;
-            font-style: normal;
-        }
-
-        .panel-xlsx {
-            right: 1%;
-            top: 70px;
-            transform: rotate(7deg);
-        }
-
-        .panel-json {
-            right: 0;
-            bottom: 118px;
-            min-width: 108px;
-            animation-delay: -2s;
-            transform: rotate(5deg);
-        }
-
-        .panel-import {
-            left: 1%;
-            top: 105px;
-            animation-delay: -1s;
-            transform: rotate(-7deg);
-        }
-
-        .panel-status {
+        .python-window-top {
             display: flex;
             align-items: center;
-            gap: 6px;
-            margin-top: 6px;
-            color: #b7c2b5;
-            font-size: 7px;
+            justify-content: space-between;
+            padding-bottom: 7px;
+            border-bottom: 1px solid #ece9e1;
         }
 
-        .panel-status::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #7fc38a;
-        }
-
-        /* Mini chart block */
-
-        .mini-chart-block {
-            position: absolute;
-            width: 93px;
-            height: 73px;
-            right: 12%;
-            bottom: 75px;
-            z-index: 5;
-            padding: 9px;
-            border: 1px solid #e4ddcf;
-            border-radius: 7px;
-            background: #fffefa;
-            box-shadow: 0 10px 20px rgba(57,50,36,.1);
-            transform: rotate(8deg);
-            animation: panelFloat 5.8s ease-in-out infinite;
-        }
-
-        .mini-chart-heading {
-            color: #74776c;
+        .python-brand {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #343a32;
             font-size: 7px;
             font-weight: 700;
         }
 
-        .mini-chart-bars {
-            height: 39px;
+        .python-logo {
+            width: 14px;
+            height: 14px;
+            display: grid;
+            place-items: center;
+            background: #e8eee7;
+            color: #4c7856;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .python-code {
+            margin-top: 9px;
+            color: #555b51;
+            font-family: monospace;
+            font-size: 6px;
+            line-height: 1.9;
+        }
+
+        .python-code .purple {
+            color: #9277a5;
+        }
+
+        .python-code .green {
+            color: #648b5d;
+        }
+
+        .python-code .gold {
+            color: #a58245;
+        }
+
+        /* File folders */
+
+        .folder-stack {
+            position: absolute;
+            width: 90px;
+            height: 80px;
+            right: 7%;
+            top: 43px;
+            z-index: 4;
+            transform: rotate(10deg);
+            animation: cardFloat 6s ease-in-out infinite -1s;
+        }
+
+        .folder {
+            position: absolute;
+            width: 77px;
+            height: 53px;
+            left: 7px;
+            bottom: 0;
+            border-radius: 5px;
+            border: 1px solid #cbbd9f;
+            background: linear-gradient(145deg,#e8dcc3,#cbb993);
+            box-shadow: 0 9px 14px rgba(71,61,41,.12);
+        }
+
+        .folder::before {
+            content: "";
+            position: absolute;
+            width: 31px;
+            height: 8px;
+            left: 5px;
+            top: -7px;
+            border-radius: 4px 4px 0 0;
+            background: #d8c9a9;
+            border: 1px solid #cbbd9f;
+            border-bottom: 0;
+        }
+
+        .folder:nth-child(2) {
+            bottom: 9px;
+            left: 0;
+            background: linear-gradient(145deg,#e4e8dd,#bdc9b2);
+            border-color: #b6c0aa;
+            transform: rotate(-8deg);
+        }
+
+        .folder:nth-child(2)::before {
+            background: #cbd5c1;
+            border-color: #b6c0aa;
+        }
+
+        .folder-label {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            color: #71674f;
+            font-size: 6px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            z-index: 2;
+        }
+
+        /* Printed report paper */
+
+        .report-paper {
+            position: absolute;
+            width: 100px;
+            height: 126px;
+            left: 5%;
+            bottom: 65px;
+            z-index: 6;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #e0ddd3;
+            box-shadow: 0 12px 19px rgba(51,47,36,.13);
+            transform: rotate(12deg) skewY(-3deg);
+            animation: paperFloat 6s ease-in-out infinite;
+        }
+
+        .paper-heading {
+            color: #41463d;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .paper-subheading {
+            margin-top: 3px;
+            color: #99998f;
+            font-size: 5px;
+        }
+
+        .paper-rule {
+            height: 1px;
+            margin: 6px 0;
+            background: #e9e7df;
+        }
+
+        .paper-chart {
+            height: 43px;
             display: flex;
             align-items: flex-end;
             gap: 5px;
-            margin-top: 5px;
-            border-bottom: 1px solid #e7e3d8;
+            padding: 4px 6px 0;
+            border-bottom: 1px solid #e7e4da;
         }
 
-        .mini-chart-bars span {
+        .paper-chart span {
             flex: 1;
             border-radius: 2px 2px 0 0;
-            background: linear-gradient(180deg,#7cb48a,#347c4d);
+            background: linear-gradient(180deg,#a6b99b,#66856b);
         }
 
-        .mini-chart-bars span:nth-child(1) {height: 35%;}
-        .mini-chart-bars span:nth-child(2) {height: 55%;}
-        .mini-chart-bars span:nth-child(3) {height: 43%;}
-        .mini-chart-bars span:nth-child(4) {height: 80%;}
-        .mini-chart-bars span:nth-child(5) {height: 100%;}
+        .paper-chart span:nth-child(1) {height: 35%;}
+        .paper-chart span:nth-child(2) {height: 60%;}
+        .paper-chart span:nth-child(3) {height: 45%;}
+        .paper-chart span:nth-child(4) {height: 85%;}
+        .paper-chart span:nth-child(5) {height: 100%;}
 
-        /* Floating cubes and details */
+        .paper-lines {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-        .iso-cube {
+        .paper-lines span {
+            height: 3px;
+            border-radius: 3px;
+            background: #e8e7df;
+        }
+
+        .paper-lines span:nth-child(2) {width: 80%;}
+        .paper-lines span:nth-child(3) {width: 65%;}
+
+        /* Loose data sheet */
+
+        .loose-paper {
             position: absolute;
-            width: 24px;
-            height: 24px;
+            width: 84px;
+            height: 108px;
+            right: 5%;
+            bottom: 55px;
+            z-index: 4;
+            padding: 9px;
+            background: #fffefa;
+            border: 1px solid #e1ddd2;
+            box-shadow: 0 10px 17px rgba(51,47,36,.1);
+            transform: rotate(-13deg);
+            animation: paperFloat 5.5s ease-in-out infinite -2s;
+        }
+
+        .loose-paper-title {
+            color: #555b50;
+            font-size: 6px;
+            font-weight: 700;
+        }
+
+        .loose-paper-table {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            margin-top: 8px;
+            border-top: 1px solid #e5e3db;
+            border-left: 1px solid #e5e3db;
+        }
+
+        .loose-paper-table span {
+            height: 12px;
+            border-right: 1px solid #e5e3db;
+            border-bottom: 1px solid #e5e3db;
+            background: #fff;
+        }
+
+        .loose-paper-table span:nth-child(-n+3) {
+            background: #e9eee5;
+        }
+
+        .loose-paper-note {
+            margin-top: 7px;
+            color: #8c8d83;
+            font-size: 5px;
+        }
+
+        /* Small file and document details */
+
+        .file-card {
+            position: absolute;
+            width: 67px;
+            height: 45px;
+            left: 27%;
+            top: 32px;
+            z-index: 4;
+            padding: 7px;
+            background: #fff;
+            border: 1px solid #e4dfd3;
+            border-radius: 5px;
+            box-shadow: 0 8px 15px rgba(50,45,34,.1);
+            transform: rotate(-9deg);
+        }
+
+        .file-icon {
+            width: 14px;
+            height: 17px;
+            display: grid;
+            place-items: center;
+            background: #e9eee5;
+            color: #628365;
+            border-radius: 2px;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .file-card small {
+            display: block;
+            margin-top: 4px;
+            color: #6c7065;
+            font-size: 5px;
+            font-weight: 700;
+        }
+
+        /* Small dashboard insight card */
+
+        .insight-card {
+            position: absolute;
+            width: 90px;
+            height: 65px;
+            right: 2%;
+            top: 70px;
+            z-index: 6;
+            padding: 8px;
+            background: #fffefa;
+            border: 1px solid #e1dacb;
+            border-radius: 6px;
+            box-shadow: 0 10px 18px rgba(57,50,36,.1);
+            transform: rotate(8deg);
+            animation: cardFloat 5.7s ease-in-out infinite -3s;
+        }
+
+        .insight-card small {
+            display: block;
+            color: #77796e;
+            font-size: 6px;
+            font-weight: 700;
+        }
+
+        .insight-value {
+            margin-top: 5px;
+            color: #374337;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .insight-change {
+            margin-top: 2px;
+            color: #6d9a70;
+            font-size: 6px;
+        }
+
+        /* Decorative details */
+
+        .workspace-cube {
+            position: absolute;
+            width: 17px;
+            height: 17px;
             z-index: 3;
             background: linear-gradient(135deg,#e4d7bd,#bca77e);
             transform: rotate(30deg) skew(-8deg,-8deg);
             box-shadow: 5px 7px 12px rgba(80,67,43,.13);
         }
 
-        .cube-one {
-            right: 16%;
-            top: 27px;
-            width: 18px;
-            height: 18px;
-            background: linear-gradient(135deg,#d7e7d8,#78a982);
+        .workspace-cube.cube-one {
+            left: 19%;
+            top: 53px;
+            width: 13px;
+            height: 13px;
+            background: linear-gradient(135deg,#dce8d8,#8baa8a);
         }
 
-        .cube-two {
-            left: 24%;
-            bottom: 66px;
-            width: 15px;
-            height: 15px;
+        .workspace-cube.cube-two {
+            right: 23%;
+            bottom: 45px;
         }
 
-        .iso-dot {
+        .workspace-dot {
             position: absolute;
-            width: 7px;
-            height: 7px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: #b6a47b;
             box-shadow: 0 0 0 5px rgba(182,164,123,.12);
         }
 
-        .dot-one {top: 48px;left: 34%;}
-        .dot-two {top: 230px;right: 5%;width: 5px;height: 5px;}
-        .dot-three {bottom: 45px;left: 43%;width: 5px;height: 5px;}
+        .workspace-dot.dot-one {top: 32px;left: 43%;}
+        .workspace-dot.dot-two {top: 240px;right: 3%;}
+        .workspace-dot.dot-three {bottom: 32px;left: 45%;}
 
-        .iso-caption {
+        .workspace-caption {
             position: absolute;
             left: 50%;
-            bottom: 15px;
+            bottom: 10px;
             transform: translateX(-50%);
             color: #8c826d;
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 2px;
             white-space: nowrap;
-            z-index: 8;
+            z-index: 10;
         }
 
-        @keyframes sheetHover {
-            0%,100% {transform: rotate(-12deg) skewY(5deg) translateY(0);}
-            50% {transform: rotate(-12deg) skewY(5deg) translateY(-7px);}
+        @keyframes laptopFloat {
+            0%,100% {transform: rotate(-9deg) skewY(3deg) translateY(0);}
+            50% {transform: rotate(-9deg) skewY(3deg) translateY(-7px);}
         }
 
-        @keyframes panelFloat {
+        @keyframes cardFloat {
             0%,100% {translate: 0 0;}
             50% {translate: 0 -7px;}
         }
 
-        @keyframes databaseFloat {
+        @keyframes paperFloat {
             0%,100% {translate: 0 0;}
-            50% {translate: 0 -6px;}
+            50% {translate: 0 -5px;}
         }
 
         /* =====================================
@@ -973,7 +1240,7 @@
             }
 
             .business-world-wrap {
-                max-width: 570px;
+                max-width: 590px;
                 margin: 0 auto;
             }
 
@@ -1032,45 +1299,47 @@
             }
 
             .project-world {
-                height: 420px;
+                height: 440px;
                 transform: scale(.88);
                 transform-origin: top center;
-                margin-bottom: -45px;
+                margin-bottom: -50px;
             }
         }
 
         @media (max-width: 480px) {
             .project-world {
-                width: 115%;
-                margin-left: -7.5%;
-                transform: scale(.79);
+                width: 125%;
+                margin-left: -12.5%;
+                transform: scale(.78);
                 transform-origin: top center;
-                margin-bottom: -85px;
+                margin-bottom: -90px;
             }
 
-            .sheet-stack {
-                left: 19%;
-                transform: scale(.88) rotate(-12deg) skewY(5deg);
-                transform-origin: center;
+            .workspace-laptop {
+                left: 24%;
             }
 
-            .panel-import {
+            .sql-workspace {
                 left: 0;
+                transform: scale(.88) rotate(-9deg);
+                transform-origin: left center;
             }
 
-            .panel-xlsx {
+            .python-workspace {
                 right: 0;
+                transform: scale(.88) rotate(8deg);
+                transform-origin: right center;
             }
 
-            .data-panel {
-                padding: 9px 10px;
+            .report-paper {
+                left: 3%;
             }
 
-            .data-panel strong {
-                font-size: 13px;
+            .loose-paper {
+                right: 2%;
             }
 
-            .iso-caption {
+            .workspace-caption {
                 letter-spacing: 1.2px;
             }
         }
@@ -1157,161 +1426,236 @@
 
             </div>
 
-            <!-- ISOMETRIC DATA WORKSPACE -->
+            <!-- COMPLETE DATA ANALYST WORKSPACE -->
             <div class="business-world-wrap">
 
                 <div class="project-world"
                      role="img"
-                     aria-label="Isometric three-dimensional data workspace featuring an Excel spreadsheet, database stack, data import panels, JSON and XLSX file cards, and an analytics chart.">
+                     aria-label="Three-dimensional data analyst workspace with a laptop displaying an analytics dashboard, SQL editor, Python coding window, folders, files, printed reports and data papers.">
 
-                    <div class="iso-glow"></div>
-                    <div class="iso-orbit"></div>
-                    <div class="iso-orbit orbit-two"></div>
+                    <div class="workspace-glow"></div>
+                    <div class="workspace-orbit"></div>
+                    <div class="workspace-orbit orbit-two"></div>
 
-                    <div class="iso-platform"></div>
+                    <div class="workspace-platform"></div>
 
-                    <!-- DATABASE STACK -->
-                    <div class="database-stack">
-                        <div class="database-cylinder"></div>
-                        <div class="database-cylinder"></div>
-                        <div class="database-cylinder"></div>
-                        <span class="database-label">DATABASE</span>
+                    <!-- FOLDERS -->
+                    <div class="folder-stack">
+                        <div class="folder"></div>
+                        <div class="folder"></div>
+                        <span class="folder-label">PROJECT FILES</span>
                     </div>
 
-                    <!-- MAIN SPREADSHEET -->
-                    <div class="sheet-stack">
+                    <!-- SMALL FILE CARD -->
+                    <div class="file-card">
+                        <div class="file-icon">CSV</div>
+                        <small>sales_data.csv</small>
+                    </div>
 
-                        <div class="sheet-shadow"></div>
-                        <div class="sheet-back"></div>
+                    <!-- CENTRAL LAPTOP -->
+                    <div class="workspace-laptop">
 
-                        <div class="spreadsheet">
+                        <div class="laptop-screen-frame">
+                            <span class="laptop-camera"></span>
 
-                            <div class="sheet-toolbar">
-                                <div class="sheet-brand">
-                                    <span class="sheet-brand-icon">X</span>
-                                    WORKBOOK · SALES DATA
+                            <div class="laptop-screen">
+
+                                <div class="dashboard-topbar">
+                                    <div class="dashboard-brand">
+                                        <span class="dashboard-brand-mark"></span>
+                                        BUSINESS INSIGHTS
+                                    </div>
+
+                                    <div class="dashboard-menu">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </div>
                                 </div>
 
-                                <div class="sheet-toolbar-actions">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
+                                <div class="dashboard-title">
+                                    Performance Overview
                                 </div>
+
+                                <div class="dashboard-subtitle">
+                                    Business analytics · Monthly report
+                                </div>
+
+                                <div class="dashboard-metrics">
+                                    <div class="dashboard-metric">
+                                        <small>Total Revenue</small>
+                                        <strong>₹8.4L</strong>
+                                        <em>↑ 12.8%</em>
+                                    </div>
+
+                                    <div class="dashboard-metric">
+                                        <small>Orders</small>
+                                        <strong>1,248</strong>
+                                        <em>↑ 8.2%</em>
+                                    </div>
+
+                                    <div class="dashboard-metric">
+                                        <small>Growth</small>
+                                        <strong>18.6%</strong>
+                                        <em>↑ 4.5%</em>
+                                    </div>
+                                </div>
+
+                                <div class="dashboard-visuals">
+
+                                    <div class="dashboard-chart">
+                                        <div class="dashboard-chart-label">
+                                            Revenue Trend
+                                        </div>
+
+                                        <svg class="dashboard-line-chart"
+                                             viewBox="0 0 160 55"
+                                             fill="none"
+                                             xmlns="http://www.w3.org/2000/svg">
+
+                                            <path d="M4 12H156M4 29H156M4 46H156"
+                                                  stroke="#e9e9e1"
+                                                  stroke-width="1"/>
+
+                                            <path d="M5 42L29 34L52 37L77 21L101 26L126 10L155 5"
+                                                  stroke="#789879"
+                                                  stroke-width="2.5"
+                                                  stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+
+                                            <path d="M5 42L29 34L52 37L77 21L101 26L126 10L155 5V50H5Z"
+                                                  fill="#789879"
+                                                  opacity=".10"/>
+
+                                            <circle cx="155" cy="5" r="3"
+                                                    fill="#789879"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="dashboard-side-chart">
+                                        <div class="dashboard-chart-label">
+                                            Sales Mix
+                                        </div>
+                                        <div class="dashboard-donut"></div>
+                                    </div>
+
+                                </div>
+
                             </div>
-
-                            <div class="sheet-formula">
-                                fx
-                                <span class="formula-box">=SUM(B2:B6)</span>
-                            </div>
-
-                            <div class="sheet-grid">
-                                <div class="sheet-cell heading"></div>
-                                <div class="sheet-cell heading">A</div>
-                                <div class="sheet-cell heading">B</div>
-                                <div class="sheet-cell heading">C</div>
-                                <div class="sheet-cell heading">D</div>
-                                <div class="sheet-cell heading">E</div>
-
-                                <div class="sheet-cell row-number">1</div>
-                                <div class="sheet-cell heading">Region</div>
-                                <div class="sheet-cell heading">Sales</div>
-                                <div class="sheet-cell heading">Units</div>
-                                <div class="sheet-cell heading">Growth</div>
-                                <div class="sheet-cell heading">Status</div>
-
-                                <div class="sheet-cell row-number">2</div>
-                                <div class="sheet-cell">South</div>
-                                <div class="sheet-cell highlight">84,500</div>
-                                <div class="sheet-cell">240</div>
-                                <div class="sheet-cell">12%</div>
-                                <div class="sheet-cell">High</div>
-
-                                <div class="sheet-cell row-number">3</div>
-                                <div class="sheet-cell">North</div>
-                                <div class="sheet-cell">62,300</div>
-                                <div class="sheet-cell">180</div>
-                                <div class="sheet-cell">8%</div>
-                                <div class="sheet-cell">Good</div>
-
-                                <div class="sheet-cell row-number">4</div>
-                                <div class="sheet-cell">West</div>
-                                <div class="sheet-cell">73,200</div>
-                                <div class="sheet-cell">205</div>
-                                <div class="sheet-cell">15%</div>
-                                <div class="sheet-cell">High</div>
-
-                                <div class="sheet-cell row-number">5</div>
-                                <div class="sheet-cell">East</div>
-                                <div class="sheet-cell">48,900</div>
-                                <div class="sheet-cell">140</div>
-                                <div class="sheet-cell">6%</div>
-                                <div class="sheet-cell">Good</div>
-
-                                <div class="sheet-cell row-number">6</div>
-                                <div class="sheet-cell">Central</div>
-                                <div class="sheet-cell">56,700</div>
-                                <div class="sheet-cell">165</div>
-                                <div class="sheet-cell">9%</div>
-                                <div class="sheet-cell">Good</div>
-                            </div>
-
-                            <div class="sheet-bottom">
-                                <span>Sales Data</span>
-                                <span>Summary</span>
-                                <span>Analysis</span>
-                            </div>
-
                         </div>
+
+                        <div class="laptop-base"></div>
                     </div>
 
-                    <!-- DATA IMPORT PANEL -->
-                    <div class="data-panel panel-import">
-                        <small>DATA PIPELINE</small>
-                        <strong>IMPORT</strong>
-                        <div class="panel-status">Connected</div>
+                    <!-- SQL EDITOR -->
+                    <div class="sql-workspace">
+
+                        <div class="code-window-top">
+                            <div class="code-window-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="code-window-title">SQL QUERY</span>
+                        </div>
+
+                        <div class="sql-code">
+                            <div><span class="keyword">SELECT</span> *</div>
+                            <div><span class="keyword">FROM</span></div>
+                            <div><span class="table-name">sales_data</span></div>
+                            <div><span class="keyword">WHERE</span></div>
+                            <div>revenue &gt; 5000;</div>
+                            <div class="comment">-- Query results</div>
+                        </div>
+
                     </div>
 
-                    <!-- XLSX PANEL -->
-                    <div class="data-panel panel-xlsx">
-                        <small>SPREADSHEET FILE</small>
-                        <strong>.XLSX</strong>
-                        <em>Workbook ready</em>
+                    <!-- PYTHON EDITOR -->
+                    <div class="python-workspace">
+
+                        <div class="python-window-top">
+                            <div class="python-brand">
+                                <span class="python-logo">Py</span>
+                                PYTHON
+                            </div>
+                            <span class="code-window-title">.PY</span>
+                        </div>
+
+                        <div class="python-code">
+                            <div><span class="purple">import</span> pandas <span class="purple">as</span> pd</div>
+                            <div></div>
+                            <div><span class="green">data</span> = pd.read_csv(</div>
+                            <div>&nbsp;&nbsp;<span class="gold">'sales.csv'</span>)</div>
+                            <div></div>
+                            <div>data.head()</div>
+                        </div>
+
                     </div>
 
-                    <!-- JSON PANEL -->
-                    <div class="data-panel panel-json">
-                        <small>DATA FORMAT</small>
-                        <strong>{ JSON }</strong>
-                        <em>Structured data</em>
-                    </div>
+                    <!-- PRINTED ANALYTICS REPORT -->
+                    <div class="report-paper">
 
-                    <!-- MINI ANALYTICS CHART -->
-                    <div class="mini-chart-block">
-                        <div class="mini-chart-heading">DATA INSIGHTS</div>
-                        <div class="mini-chart-bars">
+                        <div class="paper-heading">ANALYTICS REPORT</div>
+                        <div class="paper-subheading">Monthly performance</div>
+
+                        <div class="paper-rule"></div>
+
+                        <div class="paper-chart">
                             <span></span>
                             <span></span>
                             <span></span>
                             <span></span>
                             <span></span>
                         </div>
+
+                        <div class="paper-lines">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
                     </div>
 
-                    <!-- FLOATING 3D DETAILS -->
-                    <div class="iso-cube cube-one"></div>
-                    <div class="iso-cube cube-two"></div>
+                    <!-- LOOSE DATA PAPER -->
+                    <div class="loose-paper">
 
-                    <span class="iso-dot dot-one"></span>
-                    <span class="iso-dot dot-two"></span>
-                    <span class="iso-dot dot-three"></span>
+                        <div class="loose-paper-title">DATA SUMMARY</div>
 
-                    <div class="iso-caption">
-                        DATA · ANALYSIS · INSIGHTS
+                        <div class="loose-paper-table">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="loose-paper-note">
+                            Records · Metrics · Trends
+                        </div>
+
+                    </div>
+
+                    <!-- DASHBOARD INSIGHT CARD -->
+                    <div class="insight-card">
+                        <small>BUSINESS GROWTH</small>
+                        <div class="insight-value">+18.6%</div>
+                        <div class="insight-change">↑ Positive trend</div>
+                    </div>
+
+                    <!-- DECORATIVE DETAILS -->
+                    <div class="workspace-cube cube-one"></div>
+                    <div class="workspace-cube cube-two"></div>
+
+                    <span class="workspace-dot dot-one"></span>
+                    <span class="workspace-dot dot-two"></span>
+                    <span class="workspace-dot dot-three"></span>
+
+                    <div class="workspace-caption">
+                        DATA · CODE · ANALYSIS · INSIGHTS
                     </div>
 
                 </div>
             </div>
-            <!-- END ISOMETRIC DATA WORKSPACE -->
+            <!-- END DATA ANALYST WORKSPACE -->
 
         </div>
     </section>
