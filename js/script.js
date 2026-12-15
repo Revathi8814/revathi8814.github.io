@@ -24,15 +24,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navLinks.querySelectorAll("a").forEach(function (link) {
 
-            link.addEventListener("click", function () {
+         link.addEventListener("click", function () {
 
-                navLinks.classList.remove("active");
+        navLinks.classList.remove("active", "open", "show");
 
-                menuToggle.setAttribute("aria-expanded", "false");
+        const nav = navLinks.closest("nav");
 
-            });
+        if (nav) {
+            nav.classList.remove("active", "open");
+        }
 
-        });
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
 
         // Close menu when clicking outside
 
