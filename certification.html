@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* CERTIFICATIONS PAGE HEADER FIX */
+        /* CERTIFICATIONS PAGE HEADER */
         .site-header .nav-container {
             min-height: 82px;
             display: flex;
@@ -75,19 +75,106 @@
             transform: translateY(-2px);
         }
 
+        /* MOBILE NAVIGATION */
+        .site-header .menu-toggle {
+            display: none;
+        }
+
+        .site-header .menu-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: #20231f;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
         @media (max-width: 760px) {
             .site-header .nav-container {
                 min-height: 72px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: relative;
+            }
+
+            .site-header .menu-toggle {
+                display: flex !important;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                width: 42px;
+                height: 42px;
+                padding: 0;
+                margin-left: auto;
+                background: #ffffff;
+                border: 1px solid #dedbd3;
+                border-radius: 10px;
+                cursor: pointer;
+                position: relative;
+                z-index: 100001;
             }
 
             .site-header nav {
                 margin-left: 0;
             }
+
+            .site-header nav .nav-links {
+                display: none !important;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                width: 100%;
+                padding: 15px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: #ffffff;
+                border: 1px solid #eae8e1;
+                border-radius: 0 0 14px 14px;
+                box-shadow: 0 12px 25px rgba(32, 35, 31, 0.08);
+                z-index: 100000;
+            }
+
+            .site-header nav .nav-links.active,
+            .site-header nav .nav-links.open {
+                display: flex !important;
+            }
+
+            .site-header nav .nav-links li {
+                width: 100%;
+            }
+
+            .site-header nav .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 13px 12px;
+                white-space: normal;
+            }
+
+            .site-header nav .nav-links a.nav-contact {
+                margin-top: 8px;
+                text-align: center;
+            }
+
+            .site-header .menu-toggle.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .site-header .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .site-header .menu-toggle.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
         }
 
         /* CERTIFICATIONS PAGE */
         .cert-page {
-            padding: 65px 0 80px;
+            padding: 125px 0 80px;
             background: #fafaf8;
             min-height: 100vh;
         }
@@ -425,6 +512,20 @@
             }
         }
 
+        @media (max-width: 480px) {
+            .cert-card {
+                padding: 20px;
+            }
+
+            .cert-card-bottom {
+                flex-wrap: wrap;
+            }
+
+            .cert-hero h1 {
+                font-size: 34px;
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .cert-card,
             .cert-summary,
@@ -447,20 +548,23 @@
         <div class="container nav-container">
 
             <a href="index.html" class="logo">
-            <span class="logo-mark">R</span>
-            <span>revathi<span class="logo-dot">.</span></span>
+                <span class="logo-mark">R</span>
+                <span>revathi<span class="logo-dot">.</span></span>
             </a>
 
             <button class="menu-toggle"
+                    id="menuToggle"
                     aria-label="Toggle navigation"
-                    aria-expanded="false">
+                    aria-controls="navLinks"
+                    aria-expanded="false"
+                    type="button">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
 
             <nav>
-                <ul class="nav-links">
+                <ul class="nav-links" id="navLinks">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="skills.html">Skills</a></li>
