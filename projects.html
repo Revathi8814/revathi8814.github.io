@@ -15,7 +15,10 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* HEADER */
+        /* =====================================
+           HEADER
+        ===================================== */
+
         header.site-header {
             width: 100%;
             position: sticky;
@@ -98,7 +101,10 @@
             transform: translateY(-2px);
         }
 
-        /* PROJECTS PAGE */
+        /* =====================================
+           PROJECTS HERO
+        ===================================== */
+
         .projects-clean {
             background: white;
         }
@@ -168,10 +174,10 @@
         }
 
         /* =====================================
-           SOFT 3D CLAY WORKSPACE ILLUSTRATION
+           BUSINESS ANALYST WORKSPACE
         ===================================== */
 
-        .project-clay-scene {
+        .business-workspace-scene {
             position: relative;
             width: 100%;
             max-width: 570px;
@@ -180,554 +186,704 @@
             isolation: isolate;
         }
 
-        .clay-scene-glow {
+        .workspace-glow {
             position: absolute;
-            width: 340px;
-            height: 300px;
-            top: 55px;
+            width: 390px;
+            height: 330px;
             left: 50%;
+            top: 45px;
             transform: translateX(-50%);
             background: radial-gradient(
                 ellipse,
-                rgba(215,199,165,.32),
-                rgba(246,242,232,.16) 55%,
-                transparent 75%
+                rgba(213,197,160,.32),
+                rgba(245,241,231,.17) 58%,
+                transparent 76%
             );
-            filter: blur(8px);
+            filter: blur(12px);
             z-index: -2;
         }
 
-        .clay-platform {
+        .workspace-orbit {
             position: absolute;
+            border: 1px solid rgba(182,164,123,.23);
             border-radius: 50%;
-            background: linear-gradient(145deg,#fffefa,#e9e3d6);
-            box-shadow:
-                0 15px 25px rgba(74,62,42,.09),
-                inset 0 3px 5px rgba(255,255,255,.95),
-                inset 0 -5px 7px rgba(170,151,115,.12);
-        }
-
-        .platform-main {
-            width: 365px;
-            height: 95px;
             left: 50%;
-            bottom: 43px;
-            transform: translateX(-50%);
-            border-bottom: 10px solid #d9cfbb;
+            top: 48%;
+            transform: translate(-50%,-50%);
+            pointer-events: none;
         }
 
-        .platform-left {
-            width: 155px;
-            height: 45px;
-            left: 12px;
-            bottom: 45px;
-            border-bottom: 6px solid #d9cfbb;
+        .orbit-one {
+            width: 420px;
+            height: 290px;
+            transform: translate(-50%,-50%) rotate(-17deg);
         }
 
-        .platform-right {
-            width: 145px;
-            height: 42px;
-            right: 5px;
-            bottom: 48px;
-            border-bottom: 6px solid #d9cfbb;
+        .orbit-two {
+            width: 470px;
+            height: 330px;
+            transform: translate(-50%,-50%) rotate(18deg);
+            border-style: dashed;
+            opacity: .6;
         }
 
-        /* LAPTOP */
+        /* Floating application cards */
 
-        .clay-laptop {
+        .workspace-card {
             position: absolute;
-            width: 205px;
-            height: 135px;
-            left: 50%;
-            top: 120px;
-            transform: translateX(-50%);
-            z-index: 3;
-            animation: clayLaptopFloat 5s ease-in-out infinite;
-        }
-
-        .clay-laptop-screen {
-            position: absolute;
-            width: 176px;
-            height: 115px;
-            left: 14px;
-            top: 0;
-            padding: 8px;
-            background: #34362f;
-            border: 5px solid #55564e;
-            border-radius: 12px 12px 6px 6px;
-            box-shadow: 0 9px 15px rgba(40,35,25,.16);
-        }
-
-        .clay-screen-inner {
-            height: 100%;
-            padding: 8px;
-            border-radius: 4px;
-            background: #faf9f4;
-        }
-
-        .clay-screen-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .clay-screen-top span:first-child {
-            font-size: 7px;
-            font-weight: 700;
-            color: #555950;
-        }
-
-        .clay-screen-dots {
-            display: flex;
-            gap: 3px;
-        }
-
-        .clay-screen-dots i {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #c5b38b;
-        }
-
-        .clay-screen-chart {
-            display: flex;
-            align-items: end;
-            gap: 7px;
-            height: 54px;
-            padding: 5px 8px;
-            border-radius: 5px;
-            background: #f0eee7;
-        }
-
-        .clay-screen-chart span {
-            flex: 1;
-            border-radius: 3px 3px 0 0;
-            background: linear-gradient(#c5b38b,#a58d5c);
-            animation: clayBars 3s ease-in-out infinite alternate;
-        }
-
-        .clay-screen-chart span:nth-child(1) {height: 35%;}
-        .clay-screen-chart span:nth-child(2) {height: 60%; animation-delay:.3s;}
-        .clay-screen-chart span:nth-child(3) {height: 45%; animation-delay:.6s;}
-        .clay-screen-chart span:nth-child(4) {height: 82%; animation-delay:.9s;}
-        .clay-screen-chart span:nth-child(5) {height: 68%; animation-delay:1.2s;}
-
-        .clay-laptop-base {
-            position: absolute;
-            width: 205px;
-            height: 11px;
-            left: 0;
-            bottom: 8px;
-            border-radius: 3px 3px 12px 12px;
-            background: linear-gradient(#e5e1d7,#bcb6a9);
-            box-shadow: 0 5px 7px rgba(40,35,25,.12);
-        }
-
-        .clay-laptop-base::after {
-            content: "";
-            position: absolute;
-            width: 45px;
-            height: 3px;
-            top: 1px;
-            left: 80px;
-            background: #aaa394;
-            border-radius: 0 0 5px 5px;
-        }
-
-        /* TOOL ICON CARDS */
-
-        .clay-tool-card {
-            position: absolute;
+            z-index: 8;
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 11px 14px;
-            background: linear-gradient(145deg,#fff,#f6f2e9);
+            gap: 10px;
+            min-width: 135px;
+            padding: 10px 13px;
+            background: linear-gradient(145deg,#fff,#f7f4ed);
             border: 1px solid #eee7d9;
             border-radius: 13px;
-            box-shadow: 0 9px 22px rgba(70,58,39,.10);
-            z-index: 5;
+            box-shadow: 0 12px 26px rgba(68,57,38,.10);
+            animation: workspaceFloat 5s ease-in-out infinite;
         }
 
-        .clay-tool-icon {
-            width: 35px;
-            height: 35px;
+        .workspace-card-icon {
+            width: 36px;
+            height: 36px;
             display: grid;
             place-items: center;
-            border-radius: 9px;
+            border-radius: 10px;
             font-family: 'Space Grotesk',sans-serif;
             font-size: 13px;
             font-weight: 700;
         }
 
-        .clay-tool-card strong {
+        .workspace-card strong {
             display: block;
             color: #34362f;
             font-size: 11px;
         }
 
-        .clay-tool-card small {
+        .workspace-card small {
             display: block;
-            margin-top: 2px;
-            color: #8a887e;
+            margin-top: 3px;
+            color: #929084;
             font-size: 9px;
         }
 
-        .tool-excel {
-            top: 43px;
-            left: 20px;
-            animation: clayCardFloat 5s ease-in-out infinite;
+        .excel-card {
+            top: 40px;
+            left: 15px;
+            animation-delay: -.5s;
         }
 
-        .tool-excel .clay-tool-icon {
+        .excel-icon {
             color: #477c59;
             background: #e8f0e7;
         }
 
-        .tool-sql {
-            top: 48px;
-            right: 12px;
-            animation: clayCardFloat 5s ease-in-out infinite 1s;
+        .sql-card {
+            top: 27px;
+            right: 10px;
+            animation-delay: -1.5s;
         }
 
-        .tool-sql .clay-tool-icon {
-            color: #96713d;
-            background: #f3ead9;
+        .sql-icon {
+            color: #92703f;
+            background: #f2ead9;
+            font-size: 10px;
         }
 
-        .tool-powerbi {
+        .powerbi-card {
             right: 0;
-            bottom: 132px;
-            animation: clayCardFloat 5s ease-in-out infinite 1.7s;
+            bottom: 112px;
+            animation-delay: -2.5s;
         }
 
-        .tool-powerbi .clay-tool-icon {
+        .powerbi-icon {
             color: #9a783a;
             background: #f6efd9;
         }
 
-        /* MINIATURE CHARACTERS */
+        /* Database illustration */
 
-        .clay-person {
+        .workspace-database {
             position: absolute;
-            z-index: 6;
-        }
-
-        .person-sitting {
-            left: 17px;
-            bottom: 87px;
-            width: 112px;
-            height: 155px;
-            animation: clayPersonFloat 5s ease-in-out infinite;
-        }
-
-        .person-standing {
-            right: 21px;
-            bottom: 90px;
-            width: 100px;
-            height: 178px;
-            animation: clayPersonFloat 5s ease-in-out infinite 1.3s;
-        }
-
-        .clay-head {
-            position: absolute;
-            width: 36px;
-            height: 40px;
-            top: 0;
+            z-index: 5;
+            width: 58px;
+            height: 85px;
             left: 38px;
-            border-radius: 46% 46% 44% 44%;
-            background: #dba982;
-            box-shadow: inset -4px -3px 4px rgba(130,83,48,.12);
+            bottom: 100px;
+            animation: workspaceFloat 5s ease-in-out infinite -1s;
         }
 
-        .clay-hair {
+        .database-top {
             position: absolute;
-            width: 39px;
-            height: 24px;
-            top: -4px;
-            left: 36px;
-            border-radius: 50% 50% 30% 30%;
-            background: #4b3930;
-            z-index: 2;
-        }
-
-        .clay-hair::after {
-            content: "";
-            position: absolute;
-            width: 11px;
-            height: 24px;
-            right: -2px;
-            top: 12px;
-            border-radius: 0 0 9px 9px;
-            background: #4b3930;
-        }
-
-        .clay-face {
-            position: absolute;
-            top: 17px;
-            left: 47px;
-            width: 4px;
-            height: 4px;
+            top: 0;
+            left: 0;
+            width: 58px;
+            height: 21px;
             border-radius: 50%;
-            background: #49382f;
-            box-shadow: 13px 0 #49382f;
+            background: linear-gradient(145deg,#e7d9b9,#c7b48a);
+            border: 1px solid #c2ae82;
             z-index: 3;
         }
 
-        .clay-face::after {
+        .database-layer {
+            position: absolute;
+            left: 0;
+            width: 58px;
+            height: 23px;
+            border-radius: 50%;
+            background: linear-gradient(145deg,#d7c6a1,#b9a276);
+            border: 1px solid #b9a276;
+        }
+
+        .layer-one {top: 12px;}
+        .layer-two {top: 29px;}
+        .layer-three {top: 46px;}
+
+        .workspace-database span {
+            position: absolute;
+            z-index: 4;
+            left: 13px;
+            top: 34px;
+            color: #fffdf8;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Report card */
+
+        .workspace-report {
+            position: absolute;
+            width: 105px;
+            height: 92px;
+            left: 5px;
+            top: 155px;
+            padding: 11px;
+            background: #fffefa;
+            border: 1px solid #ece6d9;
+            border-radius: 10px;
+            box-shadow: 0 12px 25px rgba(65,55,39,.09);
+            transform: rotate(-8deg);
+            z-index: 4;
+            animation: reportFloat 6s ease-in-out infinite;
+        }
+
+        .report-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #77776e;
+            font-size: 6px;
+            font-weight: 700;
+            letter-spacing: .7px;
+        }
+
+        .report-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #b6a47b;
+        }
+
+        .report-chart {
+            display: flex;
+            align-items: end;
+            gap: 5px;
+            height: 42px;
+            padding: 5px 3px;
+            margin-top: 7px;
+            border-bottom: 1px solid #e8e4da;
+        }
+
+        .report-chart i {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(#d6c49e,#a58d5c);
+        }
+
+        .report-chart i:nth-child(1) {height: 30%;}
+        .report-chart i:nth-child(2) {height: 60%;}
+        .report-chart i:nth-child(3) {height: 43%;}
+        .report-chart i:nth-child(4) {height: 85%;}
+        .report-chart i:nth-child(5) {height: 68%;}
+        .report-chart i:nth-child(6) {height: 95%;}
+
+        .report-footer {
+            display: flex;
+            gap: 4px;
+            margin-top: 7px;
+        }
+
+        .report-footer span {
+            height: 3px;
+            flex: 1;
+            border-radius: 5px;
+            background: #e7e2d7;
+        }
+
+        /* Main laptop */
+
+        .workspace-laptop {
+            position: absolute;
+            width: 270px;
+            height: 200px;
+            left: 50%;
+            top: 105px;
+            transform: translateX(-50%);
+            z-index: 6;
+            animation: laptopFloat 6s ease-in-out infinite;
+        }
+
+        .workspace-laptop-screen {
+            position: absolute;
+            left: 18px;
+            top: 0;
+            width: 234px;
+            height: 169px;
+            padding: 8px;
+            background: linear-gradient(145deg,#51534c,#292b27);
+            border: 3px solid #66675f;
+            border-radius: 13px 13px 6px 6px;
+            box-shadow: 0 13px 22px rgba(42,39,31,.18);
+        }
+
+        .dashboard-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 20px;
+            padding: 0 5px;
+            background: #f7f5ef;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .dashboard-brand {
+            font-family: 'Space Grotesk',sans-serif;
+            color: #4c5047;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: .6px;
+        }
+
+        .dashboard-brand span {
+            color: #aa9060;
+        }
+
+        .dashboard-menu {
+            display: flex;
+            gap: 3px;
+        }
+
+        .dashboard-menu i {
+            width: 4px;
+            height: 4px;
+            background: #c8b994;
+            border-radius: 50%;
+        }
+
+        .dashboard-content {
+            display: flex;
+            height: 126px;
+            background: #faf9f5;
+            padding: 8px 6px;
+            gap: 7px;
+            border-radius: 0 0 3px 3px;
+        }
+
+        .dashboard-sidebar {
+            width: 22px;
+            padding: 5px 4px;
+            background: #eeece5;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dashboard-sidebar i {
+            height: 4px;
+            width: 13px;
+            border-radius: 4px;
+            background: #c5b38b;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dashboard-title {
+            color: #4d5148;
+            font-size: 8px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .dashboard-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+
+        .dashboard-metrics div {
+            padding: 5px;
+            background: white;
+            border: 1px solid #eeeae1;
+            border-radius: 4px;
+        }
+
+        .dashboard-metrics small {
+            display: block;
+            color: #929084;
+            font-size: 5px;
+        }
+
+        .dashboard-metrics strong {
+            display: block;
+            margin-top: 2px;
+            color: #686b5d;
+            font-size: 9px;
+        }
+
+        .dashboard-graph {
+            position: relative;
+            height: 42px;
+            margin-top: 6px;
+            padding: 3px;
+            background: #f0eee7;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .graph-grid {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 12px,
+                rgba(180,171,150,.2) 13px
+            );
+        }
+
+        .dashboard-graph svg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dashboard-bottom {
+            display: flex;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .dashboard-bottom i {
+            height: 4px;
+            flex: 1;
+            border-radius: 4px;
+            background: #e2ddcf;
+        }
+
+        .workspace-laptop-base {
+            position: absolute;
+            width: 270px;
+            height: 13px;
+            left: 0;
+            bottom: 19px;
+            background: linear-gradient(#e7e3d9,#bdb7aa);
+            border-radius: 2px 2px 14px 14px;
+            box-shadow: 0 7px 12px rgba(42,39,31,.13);
+        }
+
+        .workspace-laptop-base::after {
             content: "";
             position: absolute;
-            left: 5px;
-            top: 9px;
-            width: 8px;
+            width: 48px;
+            height: 3px;
+            top: 1px;
+            left: 111px;
+            background: #a9a394;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Platform */
+
+        .workspace-platform {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: linear-gradient(145deg,#fffefa,#e8e0d0);
+            box-shadow:
+                0 17px 26px rgba(71,59,38,.10),
+                inset 0 3px 5px rgba(255,255,255,.95);
+        }
+
+        .platform-back {
+            width: 365px;
+            height: 82px;
+            bottom: 43px;
+            border-bottom: 9px solid #d4c7ae;
+            z-index: 1;
+        }
+
+        .platform-front {
+            width: 420px;
+            height: 76px;
+            bottom: 25px;
+            border-bottom: 9px solid #d1c2a5;
+            z-index: 2;
+        }
+
+        /* Miniature analyst character */
+
+        .analyst-figure {
+            position: absolute;
+            width: 115px;
+            height: 190px;
+            left: 85px;
+            bottom: 80px;
+            z-index: 9;
+            animation: analystFloat 5s ease-in-out infinite;
+        }
+
+        .analyst-head {
+            position: absolute;
+            top: 5px;
+            left: 38px;
+            width: 43px;
+            height: 47px;
+            background: linear-gradient(145deg,#e9bb96,#c98f6b);
+            border-radius: 46% 46% 45% 45%;
+            box-shadow: inset -5px -3px 6px rgba(120,73,46,.12);
+            z-index: 3;
+        }
+
+        .analyst-hair {
+            position: absolute;
+            top: 0;
+            left: 35px;
+            width: 48px;
+            height: 29px;
+            background: #49372e;
+            border-radius: 55% 55% 28% 25%;
+            z-index: 4;
+        }
+
+        .analyst-hair::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 49px;
+            top: 14px;
+            right: -2px;
+            background: #49372e;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .analyst-eye {
+            position: absolute;
+            top: 21px;
+            width: 4px;
             height: 4px;
+            border-radius: 50%;
+            background: #49372e;
+        }
+
+        .eye-one {left: 11px;}
+        .eye-two {left: 27px;}
+
+        .analyst-smile {
+            position: absolute;
+            left: 17px;
+            top: 31px;
+            width: 9px;
+            height: 5px;
             border-bottom: 1.5px solid #9a604e;
             border-radius: 50%;
         }
 
-        .clay-body {
-            position: absolute;
-            width: 48px;
-            height: 57px;
-            top: 39px;
-            left: 32px;
-            border-radius: 17px 17px 12px 12px;
-            background: linear-gradient(135deg,#e9dfcb,#c9b998);
-            box-shadow: inset -5px -3px 5px rgba(105,87,58,.10);
-        }
-
-        .clay-arm {
-            position: absolute;
-            width: 13px;
-            height: 43px;
-            top: 47px;
-            border-radius: 10px;
-            background: #dba982;
-            transform-origin: top center;
-        }
-
-        .clay-arm.left {
-            left: 25px;
-            transform: rotate(32deg);
-        }
-
-        .clay-arm.right {
-            right: 23px;
-            transform: rotate(-35deg);
-        }
-
-        /* Sitting character legs */
-
-        .person-sitting .clay-leg {
-            position: absolute;
-            width: 18px;
-            height: 43px;
-            top: 86px;
-            left: 35px;
-            border-radius: 8px;
-            background: #77766d;
-        }
-
-        .person-sitting .clay-leg.second {
-            left: 56px;
-            transform: rotate(-48deg);
-            transform-origin: top center;
-        }
-
-        .person-sitting .clay-shoe {
-            position: absolute;
-            width: 28px;
-            height: 12px;
-            top: 119px;
-            left: 24px;
-            border-radius: 12px 12px 5px 5px;
-            background: #a58d5c;
-        }
-
-        .person-sitting .clay-shoe.second {
-            left: 75px;
-            top: 113px;
-            transform: rotate(-20deg);
-        }
-
-        /* Sitting desk */
-
-        .mini-desk {
-            position: absolute;
-            width: 76px;
-            height: 8px;
-            top: 76px;
-            left: 35px;
-            border-radius: 5px;
-            background: #b6a47b;
-            z-index: 8;
-        }
-
-        .mini-desk::before,
-        .mini-desk::after {
-            content: "";
-            position: absolute;
-            top: 6px;
-            width: 5px;
-            height: 42px;
-            background: #b5aa95;
-        }
-
-        .mini-desk::before {left: 8px;}
-        .mini-desk::after {right: 8px;}
-
-        .mini-desk-laptop {
-            position: absolute;
-            width: 35px;
-            height: 24px;
-            top: 48px;
-            left: 55px;
-            border: 4px solid #77766d;
-            border-radius: 4px;
-            background: #f8f6ef;
-            z-index: 9;
-        }
-
-        .mini-desk-laptop::after {
-            content: "";
-            position: absolute;
-            width: 43px;
-            height: 4px;
-            bottom: -8px;
-            left: -8px;
-            border-radius: 5px;
-            background: #77766d;
-        }
-
-        /* Standing character */
-
-        .person-standing .clay-body {
-            background: linear-gradient(135deg,#d7c5a4,#b9a27a);
-        }
-
-        .person-standing .clay-leg {
+        .analyst-neck {
             position: absolute;
             width: 15px;
-            height: 55px;
-            top: 91px;
-            left: 38px;
+            height: 13px;
+            left: 52px;
+            top: 45px;
+            background: #d49a76;
+            z-index: 2;
+        }
+
+        .analyst-body {
+            position: absolute;
+            width: 57px;
+            height: 68px;
+            left: 31px;
+            top: 54px;
+            background: linear-gradient(140deg,#eee5d3,#c9b995);
+            border-radius: 19px 19px 11px 11px;
+            box-shadow: inset -5px -4px 7px rgba(99,81,53,.12);
+            z-index: 3;
+        }
+
+        .analyst-shirt-detail {
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            top: 8px;
+            left: 28px;
+            background: rgba(153,132,95,.35);
+        }
+
+        .analyst-arm {
+            position: absolute;
+            width: 15px;
+            height: 54px;
+            top: 62px;
+            background: #dca986;
+            border-radius: 12px;
+            transform-origin: top center;
+            z-index: 2;
+        }
+
+        .arm-left {
+            left: 30px;
+            transform: rotate(42deg);
+        }
+
+        .arm-right {
+            left: 75px;
+            transform: rotate(-48deg);
+        }
+
+        .analyst-hand {
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            left: 86px;
+            top: 99px;
+            border-radius: 50%;
+            background: #e2ad88;
+            z-index: 5;
+        }
+
+        .analyst-leg {
+            position: absolute;
+            width: 19px;
+            height: 46px;
+            top: 115px;
+            background: #77786f;
             border-radius: 9px;
-            background: #77766d;
+            z-index: 2;
         }
 
-        .person-standing .clay-leg.second {
-            left: 59px;
+        .leg-left {
+            left: 38px;
+            transform: rotate(-8deg);
         }
 
-        .person-standing .clay-shoe {
+        .leg-right {
+            left: 60px;
+            transform: rotate(24deg);
+        }
+
+        .analyst-shoe {
             position: absolute;
-            width: 24px;
-            height: 11px;
-            top: 141px;
-            left: 29px;
+            width: 27px;
+            height: 12px;
+            top: 153px;
+            background: #9c8965;
             border-radius: 12px 12px 5px 5px;
-            background: #a58d5c;
+            z-index: 3;
         }
 
-        .person-standing .clay-shoe.second {
-            left: 56px;
-        }
+        .shoe-left {left: 29px;}
+        .shoe-right {left: 66px;}
 
-        .person-standing .clay-arm.right {
-            transform: rotate(-75deg);
-        }
+        /* Desk accessories */
 
-        /* Direction signboard */
-
-        .clay-signpost {
+        .workspace-plant {
             position: absolute;
-            right: 83px;
-            top: 139px;
-            width: 70px;
-            height: 105px;
+            width: 40px;
+            height: 58px;
+            right: 52px;
+            bottom: 84px;
+            z-index: 7;
+            animation: workspaceFloat 5s ease-in-out infinite -2s;
+        }
+
+        .workspace-plant span {
+            position: absolute;
+            bottom: 0;
+            left: 8px;
+            width: 27px;
+            height: 22px;
+            border-radius: 4px 4px 10px 10px;
+            background: linear-gradient(145deg,#d7c5a2,#ad9872);
+            box-shadow: inset 0 -3px 4px rgba(93,74,45,.12);
+        }
+
+        .workspace-plant i {
+            position: absolute;
+            bottom: 20px;
+            left: 17px;
+            width: 12px;
+            height: 28px;
+            background: linear-gradient(145deg,#91a184,#647d5e);
+            border-radius: 100% 0 100% 0;
+            transform: rotate(-28deg);
+            transform-origin: bottom;
+        }
+
+        .workspace-plant i:nth-child(2) {
+            left: 5px;
+            height: 23px;
+            transform: rotate(-55deg);
+        }
+
+        .workspace-plant i:nth-child(3) {
+            left: 25px;
+            height: 25px;
+            transform: rotate(35deg) scaleX(-1);
+        }
+
+        .workspace-books {
+            position: absolute;
+            width: 65px;
+            height: 35px;
+            right: 10px;
+            bottom: 65px;
             z-index: 4;
+            transform: rotate(-7deg);
         }
 
-        .signpost-pole {
+        .workspace-books span {
             position: absolute;
-            left: 33px;
-            top: 13px;
-            width: 6px;
-            height: 89px;
-            border-radius: 5px;
-            background: linear-gradient(90deg,#aa9366,#d1bd94);
+            width: 58px;
+            height: 9px;
+            border-radius: 3px;
+            background: #e6dfcf;
+            border-bottom: 2px solid #c8b995;
         }
 
-        .signpost-board {
+        .workspace-books span:nth-child(2) {
+            top: 10px;
+            left: 5px;
+            background: #bcb8a7;
+            border-bottom-color: #999583;
+        }
+
+        .workspace-books span:nth-child(3) {
+            top: 20px;
+            left: 1px;
+            background: #d7c7a8;
+            border-bottom-color: #b7a27b;
+        }
+
+        .workspace-caption {
             position: absolute;
-            width: 70px;
-            height: 24px;
-            left: 0;
-            border-radius: 5px;
-            background: linear-gradient(135deg,#c5b38b,#a58d5c);
-            box-shadow: 0 4px 7px rgba(65,52,30,.12);
-            color: white;
-            font-size: 8px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            letter-spacing: .4px;
-        }
-
-        .signpost-board::after {
-            content: "";
-            position: absolute;
-            right: -7px;
-            width: 0;
-            height: 0;
-            border-top: 12px solid transparent;
-            border-bottom: 12px solid transparent;
-            border-left: 8px solid #a58d5c;
-        }
-
-        .signpost-board.first {top: 0;}
-        .signpost-board.second {
-            top: 33px;
-            background: #77786c;
-            transform: scaleX(-1);
-        }
-
-        .signpost-board.second span {
-            transform: scaleX(-1);
-        }
-
-        .signpost-board.second::after {
-            border-left-color: #77786c;
-        }
-
-        .signpost-board.third {
-            top: 66px;
-            background: #d6c7a8;
-            color: #65583e;
-        }
-
-        .signpost-board.third::after {
-            border-left-color: #d6c7a8;
-        }
-
-        /* Decorative floating details */
-
-        .clay-sparkle {
-            position: absolute;
-            color: #b6a47b;
-            font-size: 22px;
-            animation: claySparkle 3s ease-in-out infinite;
-        }
-
-        .sparkle-one {top: 135px; left: 5px;}
-        .sparkle-two {top: 230px; right: 12px; animation-delay: 1s;}
-        .sparkle-three {top: 20px; left: 48%; animation-delay: 1.6s;}
-
-        .clay-caption {
-            position: absolute;
-            bottom: 12px;
+            bottom: 5px;
             left: 50%;
             transform: translateX(-50%);
             color: #8c826d;
@@ -737,34 +893,32 @@
             white-space: nowrap;
         }
 
-        /* ANIMATIONS */
+        /* Illustration animations */
 
-        @keyframes clayLaptopFloat {
-            0%,100% {transform: translate(-50%,0);}
-            50% {transform: translate(-50%,-7px);}
-        }
-
-        @keyframes clayCardFloat {
+        @keyframes workspaceFloat {
             0%,100% {transform: translateY(0);}
             50% {transform: translateY(-8px);}
         }
 
-        @keyframes clayPersonFloat {
+        @keyframes laptopFloat {
+            0%,100% {transform: translate(-50%,0);}
+            50% {transform: translate(-50%,-6px);}
+        }
+
+        @keyframes analystFloat {
             0%,100% {transform: translateY(0);}
             50% {transform: translateY(-4px);}
         }
 
-        @keyframes clayBars {
-            from {opacity:.65;}
-            to {opacity:1;}
+        @keyframes reportFloat {
+            0%,100% {transform: rotate(-8deg) translateY(0);}
+            50% {transform: rotate(-8deg) translateY(-7px);}
         }
 
-        @keyframes claySparkle {
-            0%,100% {opacity:.45; transform:scale(.85);}
-            50% {opacity:1; transform:scale(1.12);}
-        }
+        /* =====================================
+           PROJECT LIST
+        ===================================== */
 
-        /* PROJECT LIST */
         .projects-clean .projects-list-section {
             padding: 75px 0 85px;
         }
@@ -785,7 +939,8 @@
             font-size: 13px;
         }
 
-        /* PROJECT CARDS */
+        /* Project cards */
+
         .projects-clean .clean-project-card {
             background: white;
             border: 1px solid #e9e8e2;
@@ -869,7 +1024,8 @@
             line-height: 1.9;
         }
 
-        /* INFORMATION GRID */
+        /* Information grid */
+
         .projects-clean .project-information {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -909,7 +1065,8 @@
             font-weight: 700;
         }
 
-        /* TECHNOLOGIES */
+        /* Technologies */
+
         .projects-clean .technology-section {
             margin-top: 25px;
             padding-top: 22px;
@@ -953,7 +1110,10 @@
             color: #88754e;
         }
 
-        /* PROJECT APPROACH */
+        /* =====================================
+           PROJECT APPROACH
+        ===================================== */
+
         .projects-clean .approach-section {
             padding: 0 0 85px;
         }
@@ -1009,7 +1169,8 @@
             line-height: 1.7;
         }
 
-        /* CONTACT */
+        /* Contact */
+
         .projects-clean .projects-contact {
             text-align: center;
             padding: 0 0 85px;
@@ -1030,7 +1191,10 @@
             line-height: 1.8;
         }
 
-        /* RESPONSIVE */
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
         @media (max-width: 900px) {
             .projects-hero-grid {
                 grid-template-columns: 1fr;
@@ -1040,8 +1204,8 @@
                 text-align: left;
             }
 
-            .project-clay-scene {
-                margin-top: 15px;
+            .business-workspace-scene {
+                margin-top: 10px;
             }
         }
 
@@ -1094,7 +1258,7 @@
                 font-size: 25px;
             }
 
-            .project-clay-scene {
+            .business-workspace-scene {
                 transform: scale(.85);
                 transform-origin: top center;
                 width: 117%;
@@ -1104,7 +1268,7 @@
         }
 
         @media (max-width: 430px) {
-            .project-clay-scene {
+            .business-workspace-scene {
                 transform: scale(.72);
                 width: 139%;
                 margin-left: -19.5%;
@@ -1113,9 +1277,9 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .project-clay-scene *,
-            .project-clay-scene *::before,
-            .project-clay-scene *::after {
+            .business-workspace-scene *,
+            .business-workspace-scene *::before,
+            .business-workspace-scene *::after {
                 animation: none !important;
             }
         }
@@ -1193,117 +1357,176 @@
 
             </div>
 
-            <!-- GENERAL 3D CLAY WORKSPACE -->
-            <div class="project-clay-scene" role="img" aria-label="Soft 3D illustration of people working together in a creative technology workspace with Excel and SQL symbols and directional signboards.">
+            <!-- BUSINESS ANALYST WORKSPACE ILLUSTRATION -->
+            <div class="business-workspace-scene"
+                 role="img"
+                 aria-label="A miniature business analyst working at a laptop with an analytics dashboard, Excel, SQL, Power BI, database and reports.">
 
-                <div class="clay-scene-glow"></div>
+                <div class="workspace-glow"></div>
 
-                <!-- Platforms -->
-                <div class="clay-platform platform-main"></div>
-                <div class="clay-platform platform-left"></div>
-                <div class="clay-platform platform-right"></div>
+                <div class="workspace-orbit orbit-one"></div>
+                <div class="workspace-orbit orbit-two"></div>
 
-                <!-- Excel card -->
-                <div class="clay-tool-card tool-excel">
-                    <div class="clay-tool-icon">X</div>
+                <!-- Excel -->
+                <div class="workspace-card excel-card">
+                    <div class="workspace-card-icon excel-icon">X</div>
                     <div>
                         <strong>Excel</strong>
-                        <small>Spreadsheets</small>
+                        <small>Data analysis</small>
                     </div>
                 </div>
 
-                <!-- SQL card -->
-                <div class="clay-tool-card tool-sql">
-                    <div class="clay-tool-icon">SQL</div>
+                <!-- SQL -->
+                <div class="workspace-card sql-card">
+                    <div class="workspace-card-icon sql-icon">SQL</div>
                     <div>
                         <strong>SQL</strong>
-                        <small>Data queries</small>
+                        <small>Database queries</small>
                     </div>
                 </div>
 
-                <!-- Power BI card -->
-                <div class="clay-tool-card tool-powerbi">
-                    <div class="clay-tool-icon">BI</div>
+                <!-- Power BI -->
+                <div class="workspace-card powerbi-card">
+                    <div class="workspace-card-icon powerbi-icon">BI</div>
                     <div>
-                        <strong>Analytics</strong>
+                        <strong>Power BI</strong>
                         <small>Visual insights</small>
                     </div>
                 </div>
 
-                <!-- Central laptop -->
-                <div class="clay-laptop">
-                    <div class="clay-laptop-screen">
-                        <div class="clay-screen-inner">
-                            <div class="clay-screen-top">
-                                <span>WORKSPACE</span>
-                                <div class="clay-screen-dots">
-                                    <i></i><i></i><i></i>
-                                </div>
+                <!-- Database -->
+                <div class="workspace-database">
+                    <div class="database-top"></div>
+                    <div class="database-layer layer-one"></div>
+                    <div class="database-layer layer-two"></div>
+                    <div class="database-layer layer-three"></div>
+                    <span>DATA</span>
+                </div>
+
+                <!-- Report -->
+                <div class="workspace-report">
+                    <div class="report-heading">
+                        <span>PERFORMANCE</span>
+                        <span class="report-dot"></span>
+                    </div>
+                    <div class="report-chart">
+                        <i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                    <div class="report-footer">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Laptop -->
+                <div class="workspace-laptop">
+                    <div class="workspace-laptop-screen">
+
+                        <div class="dashboard-topbar">
+                            <span class="dashboard-brand">INSIGHT<span>.</span></span>
+                            <div class="dashboard-menu">
+                                <i></i><i></i><i></i>
                             </div>
-                            <div class="clay-screen-chart">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                                <span></span>
+                        </div>
+
+                        <div class="dashboard-content">
+
+                            <div class="dashboard-sidebar">
+                                <i></i><i></i><i></i><i></i>
+                            </div>
+
+                            <div class="dashboard-main">
+                                <div class="dashboard-title">Business Overview</div>
+
+                                <div class="dashboard-metrics">
+                                    <div>
+                                        <small>Revenue</small>
+                                        <strong>₹8.4L</strong>
+                                    </div>
+                                    <div>
+                                        <small>Growth</small>
+                                        <strong>+18%</strong>
+                                    </div>
+                                </div>
+
+                                <div class="dashboard-graph">
+                                    <div class="graph-grid"></div>
+                                    <svg viewBox="0 0 220 75"
+                                         preserveAspectRatio="none"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M4 60 C30 52 38 58 58 39 S92 48 112 30 S150 40 170 17 S198 24 216 5"
+                                              fill="none"
+                                              stroke="#a58d5c"
+                                              stroke-width="3"
+                                              stroke-linecap="round"/>
+                                        <path d="M4 60 C30 52 38 58 58 39 S92 48 112 30 S150 40 170 17 S198 24 216 5 L216 75 L4 75Z"
+                                              fill="#d9c9a6"
+                                              opacity=".22"/>
+                                    </svg>
+                                </div>
+
+                                <div class="dashboard-bottom">
+                                    <i></i><i></i><i></i><i></i>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="clay-laptop-base"></div>
+
+                    <div class="workspace-laptop-base"></div>
                 </div>
 
-                <!-- Sitting character -->
-                <div class="clay-person person-sitting">
-                    <div class="clay-hair"></div>
-                    <div class="clay-head"></div>
-                    <div class="clay-face"></div>
-                    <div class="clay-body"></div>
-                    <div class="clay-arm left"></div>
-                    <div class="clay-arm right"></div>
-                    <div class="clay-leg"></div>
-                    <div class="clay-leg second"></div>
-                    <div class="clay-shoe"></div>
-                    <div class="clay-shoe second"></div>
+                <!-- Miniature analyst -->
+                <div class="analyst-figure">
+                    <div class="analyst-hair"></div>
+
+                    <div class="analyst-head">
+                        <span class="analyst-eye eye-one"></span>
+                        <span class="analyst-eye eye-two"></span>
+                        <span class="analyst-smile"></span>
+                    </div>
+
+                    <div class="analyst-neck"></div>
+
+                    <div class="analyst-body">
+                        <div class="analyst-shirt-detail"></div>
+                    </div>
+
+                    <div class="analyst-arm arm-left"></div>
+                    <div class="analyst-arm arm-right"></div>
+                    <div class="analyst-hand"></div>
+
+                    <div class="analyst-leg leg-left"></div>
+                    <div class="analyst-leg leg-right"></div>
+
+                    <div class="analyst-shoe shoe-left"></div>
+                    <div class="analyst-shoe shoe-right"></div>
                 </div>
 
-                <!-- Mini desk and laptop -->
-                <div class="mini-desk"></div>
-                <div class="mini-desk-laptop"></div>
-
-                <!-- Standing character -->
-                <div class="clay-person person-standing">
-                    <div class="clay-hair"></div>
-                    <div class="clay-head"></div>
-                    <div class="clay-face"></div>
-                    <div class="clay-body"></div>
-                    <div class="clay-arm left"></div>
-                    <div class="clay-arm right"></div>
-                    <div class="clay-leg"></div>
-                    <div class="clay-leg second"></div>
-                    <div class="clay-shoe"></div>
-                    <div class="clay-shoe second"></div>
+                <!-- Plant -->
+                <div class="workspace-plant">
+                    <i></i><i></i><i></i>
+                    <span></span>
                 </div>
 
-                <!-- Direction signboard -->
-                <div class="clay-signpost">
-                    <div class="signpost-pole"></div>
-                    <div class="signpost-board first">PLAN</div>
-                    <div class="signpost-board second"><span>CREATE</span></div>
-                    <div class="signpost-board third">GROW</div>
+                <!-- Books -->
+                <div class="workspace-books">
+                    <span></span><span></span><span></span>
                 </div>
 
-                <!-- Small decorative details -->
-                <span class="clay-sparkle sparkle-one">✦</span>
-                <span class="clay-sparkle sparkle-two">✧</span>
-                <span class="clay-sparkle sparkle-three">✦</span>
+                <!-- Platforms -->
+                <div class="workspace-platform platform-back"></div>
+                <div class="workspace-platform platform-front"></div>
 
-                <div class="clay-caption">IDEAS • LEARNING • CREATION</div>
+                <div class="workspace-caption">
+                    DATA · ANALYSIS · DECISIONS
+                </div>
 
             </div>
+            <!-- END WORKSPACE ILLUSTRATION -->
 
         </div>
     </section>
 
+    <!-- PROJECT LIST -->
     <section class="projects-list-section">
         <div class="container">
 
@@ -1315,6 +1538,7 @@
 
             <!-- PROJECT 1 -->
             <article class="clean-project-card reveal">
+
                 <div class="project-topline">
                     <span class="project-category">01 / WEB DEVELOPMENT</span>
                     <span class="project-status status-completed">Developed</span>
@@ -1330,6 +1554,7 @@
                 </p>
 
                 <div class="project-information">
+
                     <div>
                         <h4 class="information-heading">Key Features</h4>
                         <ul class="feature-list">
@@ -1350,6 +1575,7 @@
                             <li>Connecting application features with backend logic.</li>
                         </ul>
                     </div>
+
                 </div>
 
                 <div class="technology-section">
@@ -1368,16 +1594,20 @@
                     <span>PRODUCTIVITY APPLICATION</span>
                     <span class="project-index">PROJECT 01</span>
                 </div>
+
             </article>
 
             <!-- PROJECT 2 -->
             <article class="clean-project-card reveal">
+
                 <div class="project-topline">
                     <span class="project-category">02 / BUSINESS & DATA ANALYTICS</span>
                     <span class="project-status status-progress">In Progress</span>
                 </div>
 
-                <h3 class="project-title">DECISION360 AI – Business Decision Intelligence System</h3>
+                <h3 class="project-title">
+                    DECISION360 AI – Business Decision Intelligence System
+                </h3>
 
                 <p class="project-description">
                     DECISION360 AI is a planned AI-powered Business
@@ -1388,6 +1618,7 @@
                 </p>
 
                 <div class="project-information">
+
                     <div>
                         <h4 class="information-heading">Planned Features</h4>
                         <ul class="feature-list">
@@ -1409,6 +1640,7 @@
                             <li>Combine analytics with technology.</li>
                         </ul>
                     </div>
+
                 </div>
 
                 <div class="technology-section">
@@ -1426,10 +1658,12 @@
                     <span>BUSINESS INTELLIGENCE</span>
                     <span class="project-index">PROJECT 02</span>
                 </div>
+
             </article>
 
             <!-- PROJECT 3 -->
             <article class="clean-project-card reveal">
+
                 <div class="project-topline">
                     <span class="project-category">03 / COMPUTER VISION</span>
                     <span class="project-status status-completed">Developed</span>
@@ -1446,6 +1680,7 @@
                 </p>
 
                 <div class="project-information">
+
                     <div>
                         <h4 class="information-heading">Project Highlights</h4>
                         <ul class="feature-list">
@@ -1465,6 +1700,7 @@
                             <li>Transforming visual data through image processing.</li>
                         </ul>
                     </div>
+
                 </div>
 
                 <div class="technology-section">
@@ -1481,13 +1717,16 @@
                     <span>COMPUTER VISION</span>
                     <span class="project-index">PROJECT 03</span>
                 </div>
+
             </article>
 
         </div>
     </section>
 
+    <!-- MY APPROACH -->
     <section class="approach-section">
         <div class="container">
+
             <div class="approach-panel reveal">
 
                 <p class="eyebrow">MY APPROACH</p>
@@ -1500,6 +1739,7 @@
                 </p>
 
                 <div class="approach-steps">
+
                     <div class="approach-step">
                         <span>01</span>
                         <h3>Understand</h3>
@@ -1517,14 +1757,18 @@
                         <h3>Improve</h3>
                         <p>Test, learn and refine the work through practice.</p>
                     </div>
+
                 </div>
 
             </div>
+
         </div>
     </section>
 
+    <!-- CONTACT -->
     <section class="projects-contact reveal">
         <div class="container">
+
             <p class="eyebrow">LET'S CONNECT</p>
             <h2>Let's create something meaningful.</h2>
 
@@ -1537,20 +1781,30 @@
             <a href="index.html#contact" class="btn btn-primary">
                 Get in Touch <span>↗</span>
             </a>
+
         </div>
     </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer class="site-footer">
     <div class="container footer-content">
+
         <p>© <span id="year"></span> Revathi. All rights reserved.</p>
 
         <div class="footer-links">
-            <a href="https://github.com/Revathi8814" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/Revathi8814"
+               target="_blank"
+               rel="noopener noreferrer">GitHub</a>
+
+            <a href="https://www.linkedin.com/in/revathi-nagaraj-059b6b239"
+               target="_blank"
+               rel="noopener noreferrer">LinkedIn</a>
+
             <a href="mailto:revathinagaraj8703@gmail.com">Email</a>
         </div>
+
     </div>
 </footer>
 
