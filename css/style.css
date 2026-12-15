@@ -2793,3 +2793,672 @@ body:has(.cert-page) .cert-page {
         font-size: 6px;
     }
 }
+
+/* =====================================================
+   SKILLS PAGE — 3D ANALYTICS TOOLKIT ILLUSTRATION
+   Excel | SQL | Power BI | Python
+===================================================== */
+
+/* HERO LAYOUT */
+
+body:has(.skills-hero) .skills-hero {
+    padding: 85px 0 75px !important;
+    overflow: hidden;
+}
+
+.skills-hero-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.skills-hero-grid .inner-hero-content {
+    width: 100%;
+    max-width: 580px;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.skills-hero-grid .inner-hero-content h1,
+.skills-hero-grid .inner-hero-content p {
+    text-align: left !important;
+}
+
+.skills-hero-grid .breadcrumb {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+/* ILLUSTRATION AREA */
+
+.skills-hero-art {
+    position: relative;
+    width: 100%;
+    max-width: 590px;
+    min-height: 465px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+
+.skills-art-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(196, 177, 138, 0.22),
+        rgba(196, 177, 138, 0.05) 55%,
+        transparent 75%
+    );
+    z-index: -2;
+}
+
+.skills-art-orbit {
+    position: absolute;
+    border: 1px solid rgba(182, 164, 123, 0.23);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.skills-orbit-one {
+    width: 410px;
+    height: 290px;
+    transform: rotate(-25deg);
+}
+
+.skills-orbit-two {
+    width: 490px;
+    height: 350px;
+    transform: rotate(28deg);
+}
+
+.skills-art-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b6a47b;
+    box-shadow: 0 0 15px rgba(182, 164, 123, 0.4);
+}
+
+.dot-one {
+    top: 55px;
+    left: 22%;
+}
+
+.dot-two {
+    top: 110px;
+    right: 8%;
+    width: 6px;
+    height: 6px;
+}
+
+.dot-three {
+    bottom: 80px;
+    left: 13%;
+    width: 6px;
+    height: 6px;
+}
+
+.dot-four {
+    bottom: 65px;
+    right: 17%;
+}
+
+/* CENTRAL DASHBOARD */
+
+.skills-main-dashboard {
+    position: relative;
+    z-index: 2;
+    width: 330px;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #f9f8f4);
+    border: 1px solid rgba(182, 164, 123, 0.25);
+    border-radius: 19px;
+    box-shadow:
+        0 25px 65px rgba(45, 43, 35, 0.13),
+        0 8px 20px rgba(45, 43, 35, 0.06),
+        inset 0 1px 0 #ffffff;
+    animation: skillsDashboardFloat 6s ease-in-out infinite;
+}
+
+.skills-dashboard-top {
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: #f3f1eb;
+    border-bottom: 1px solid #ebe8df;
+}
+
+.skills-window-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.skills-window-dots span {
+    width: 7px;
+    height: 7px;
+    display: block;
+    border-radius: 50%;
+    background: #c8c2b5;
+}
+
+.skills-window-dots span:first-child {
+    background: #b6a47b;
+}
+
+.skills-dashboard-label {
+    color: #888476;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.skills-dashboard-content {
+    padding: 20px 21px 18px;
+}
+
+.skills-dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 19px;
+}
+
+.skills-dashboard-small {
+    display: block;
+    color: #a49a83;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+}
+
+.skills-dashboard-heading h3 {
+    margin: 0;
+    color: #292b25;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.skills-dashboard-menu {
+    color: #a39b8a;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.skills-chart-container {
+    height: 145px;
+    display: flex;
+    gap: 9px;
+    padding: 7px 4px 0 0;
+}
+
+.skills-chart-y-labels {
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #aaa69b;
+    font-size: 8px;
+}
+
+.skills-chart-svg {
+    width: 100%;
+    height: 125px;
+    overflow: visible;
+}
+
+.skills-chart-grid-lines path {
+    fill: none;
+    stroke: #e9e6de;
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+}
+
+.skills-chart-area {
+    fill: rgba(182, 164, 123, 0.13);
+}
+
+.skills-chart-line {
+    fill: none;
+    stroke: #a48e62;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 450;
+    stroke-dashoffset: 450;
+    animation: skillsLineDraw 2.5s ease forwards 0.5s;
+}
+
+.skills-chart-points circle {
+    fill: #ffffff;
+    stroke: #a48e62;
+    stroke-width: 2;
+}
+
+.skills-dashboard-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.skills-metric {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 9px;
+    background: #f5f3ed;
+    border: 1px solid #eeeae0;
+    border-radius: 10px;
+}
+
+.skills-metric-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #88754e;
+    background: #eae4d6;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.skills-metric strong,
+.skills-metric span:last-child {
+    display: block;
+}
+
+.skills-metric strong {
+    color: #303129;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+}
+
+.skills-metric div span {
+    color: #918b7d;
+    font-size: 8px;
+}
+
+/* FLOATING TOOL CARDS */
+
+.skills-floating-tool {
+    position: absolute;
+    z-index: 4;
+    min-width: 175px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(182, 164, 123, 0.22);
+    border-radius: 13px;
+    box-shadow:
+        0 14px 32px rgba(43, 41, 34, 0.11),
+        0 4px 10px rgba(43, 41, 34, 0.04),
+        inset 0 1px 0 #ffffff;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.skills-tool-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.skills-tool-text strong {
+    color: #292b25;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.skills-tool-text span {
+    color: #918b7e;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+/* 3D ICON BASE */
+
+.skills-3d-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.07),
+        0 8px 13px rgba(0, 0, 0, 0.08);
+}
+
+.skills-3d-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: currentColor;
+}
+
+.skills-3d-icon > span {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* EXCEL */
+
+.excel-floating-card {
+    top: 48px;
+    left: 1%;
+    animation: skillsExcelFloat 5s ease-in-out infinite;
+}
+
+.excel-3d-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #42a66d, #176b42);
+    transform: rotate(-5deg);
+}
+
+.skills-mini-chart {
+    width: 42px;
+    height: 26px;
+    margin-left: auto;
+    overflow: visible;
+}
+
+.skills-mini-chart path {
+    fill: none;
+    stroke: #64a57a;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* SQL */
+
+.sql-floating-card {
+    top: 32px;
+    right: 0;
+    animation: skillsSQLFloat 5.5s ease-in-out infinite;
+}
+
+.sql-3d-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #5795b8, #276282);
+    transform: rotate(5deg);
+}
+
+/* POWER BI */
+
+.powerbi-floating-card {
+    bottom: 75px;
+    left: 0;
+    animation: skillsPowerFloat 5.2s ease-in-out infinite;
+}
+
+.powerbi-3d-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #e8b94c, #bd8623);
+    transform: rotate(-5deg);
+}
+
+/* PYTHON */
+
+.python-floating-card {
+    bottom: 53px;
+    right: 0;
+    animation: skillsPythonFloat 5.7s ease-in-out infinite;
+}
+
+.python-3d-icon {
+    color: #ffffff;
+    background: linear-gradient(145deg, #5689a8, #365e80);
+    transform: rotate(5deg);
+}
+
+.python-3d-icon svg {
+    fill: #ffffff;
+}
+
+.python-3d-icon .python-eye {
+    fill: #365e80;
+}
+
+/* BOTTOM CAPTION */
+
+.skills-art-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #928b7b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.skills-art-caption > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a48e62;
+    box-shadow: 0 0 0 4px rgba(164, 142, 98, 0.12);
+}
+
+/* ANIMATIONS */
+
+@keyframes skillsDashboardFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-3deg);
+    }
+    50% {
+        transform: translateY(-9px) rotateY(2deg);
+    }
+}
+
+@keyframes skillsExcelFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+@keyframes skillsSQLFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(11px) rotate(-2deg);
+    }
+}
+
+@keyframes skillsPowerFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(2deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-2deg);
+    }
+}
+
+@keyframes skillsPythonFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(10px) rotate(2deg);
+    }
+}
+
+@keyframes skillsLineDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .skills-hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .skills-hero-art {
+        transform: scale(0.88);
+        transform-origin: center;
+    }
+
+    .skills-floating-tool {
+        min-width: 155px;
+        padding: 10px;
+    }
+
+    .skills-main-dashboard {
+        width: 300px;
+    }
+
+    .skills-art-orbit {
+        max-width: 100%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+    body:has(.skills-hero) .skills-hero {
+        padding: 65px 0 45px !important;
+    }
+
+    .skills-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .skills-hero-grid .inner-hero-content {
+        max-width: 100%;
+        margin: 0 auto !important;
+        text-align: left !important;
+    }
+
+    .skills-hero-art {
+        width: 100%;
+        max-width: 480px;
+        min-height: 420px;
+        transform: scale(0.88);
+        transform-origin: top center;
+        margin: 0 auto -35px;
+    }
+
+    .skills-main-dashboard {
+        width: min(300px, 78%);
+    }
+
+    .skills-floating-tool {
+        min-width: 145px;
+        gap: 8px;
+        padding: 9px;
+    }
+
+    .skills-3d-icon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .skills-tool-text strong {
+        font-size: 11px;
+    }
+
+    .skills-tool-text span {
+        font-size: 8px;
+    }
+
+    .excel-floating-card {
+        left: 0;
+        top: 35px;
+    }
+
+    .sql-floating-card {
+        right: 0;
+        top: 30px;
+    }
+
+    .powerbi-floating-card {
+        left: 0;
+        bottom: 70px;
+    }
+
+    .python-floating-card {
+        right: 0;
+        bottom: 55px;
+    }
+
+    .skills-art-orbit {
+        width: 90%;
+        height: 290px;
+    }
+
+    .skills-art-caption {
+        bottom: 8px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+    .skills-hero-art {
+        min-height: 370px;
+        transform: scale(0.78);
+        transform-origin: top center;
+        margin-bottom: -75px;
+        width: 125%;
+        margin-left: -12.5%;
+    }
+
+    .skills-main-dashboard {
+        width: 290px;
+    }
+
+    .skills-floating-tool {
+        min-width: 135px;
+    }
+
+    .skills-mini-chart {
+        display: none;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-main-dashboard,
+    .skills-floating-tool {
+        animation: none !important;
+    }
+
+    .skills-chart-line {
+        animation: none !important;
+        stroke-dashoffset: 0;
+    }
+}
