@@ -4079,3 +4079,48 @@ body:has(.skills-hero) .skills-hero {
         animation: none !important;
     }
 }
+
+/* =========================================
+   MOBILE NAVIGATION — VISIBLE HAMBURGER ICON
+========================================= */
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #20231f;
+    border-radius: 3px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 760px) {
+    .site-header .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        margin-left: auto;
+        background: #ffffff;
+        border: 1px solid #dedbd3;
+        border-radius: 10px;
+        cursor: pointer;
+        position: relative;
+        z-index: 100001;
+    }
+}
