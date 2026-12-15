@@ -10,9 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (menuToggle && navLinks) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.addEventListener("click", function (event) {
 
-            const isOpen = navLinks.classList.toggle("show");
+            event.stopPropagation();
+
+            const isOpen = navLinks.classList.toggle("active");
 
             menuToggle.setAttribute("aria-expanded", isOpen);
 
@@ -24,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             link.addEventListener("click", function () {
 
-                navLinks.classList.remove("show");
+                navLinks.classList.remove("active");
 
                 menuToggle.setAttribute("aria-expanded", "false");
 
@@ -41,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 !navLinks.contains(event.target)
             ) {
 
-                navLinks.classList.remove("show");
+                navLinks.classList.remove("active");
 
                 menuToggle.setAttribute("aria-expanded", "false");
 
