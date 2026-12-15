@@ -23,7 +23,6 @@
             z-index: 1000;
             background: rgba(255,255,255,.97);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid #e9e8e2;
         }
 
@@ -45,7 +44,6 @@
             flex: 0 0 auto;
             color: #20231f;
             text-decoration: none;
-            text-transform: none;
             font-family: 'Space Grotesk', sans-serif;
             font-size: 23px;
             font-weight: 700;
@@ -62,14 +60,11 @@
             background: #20231f;
             color: white;
             border-radius: 11px;
-            font-family: 'Space Grotesk', sans-serif;
             font-size: 18px;
-            font-weight: 700;
         }
 
         header.site-header .logo > span:last-child {
             color: #20231f;
-            text-transform: none;
         }
 
         header.site-header .logo-dot {
@@ -94,7 +89,7 @@
             background: #20231f;
             color: white;
             border-radius: 9px;
-            transition: background .3s ease, transform .3s ease;
+            transition: .3s ease;
         }
 
         .site-header .nav-contact:hover {
@@ -109,9 +104,22 @@
         }
 
         .projects-clean .projects-hero {
-            padding: 85px 0 65px;
+            padding: 75px 0 65px;
             background: #fafaf8;
             border-bottom: 1px solid #e9e8e2;
+            overflow: hidden;
+        }
+
+        .projects-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .projects-hero-content {
+            position: relative;
+            z-index: 2;
         }
 
         .projects-clean .projects-hero h1 {
@@ -157,6 +165,603 @@
         .projects-clean .summary-item span {
             font-size: 11px;
             color: #777970;
+        }
+
+        /* =====================================
+           SOFT 3D CLAY WORKSPACE ILLUSTRATION
+        ===================================== */
+
+        .project-clay-scene {
+            position: relative;
+            width: 100%;
+            max-width: 570px;
+            height: 440px;
+            margin: 0 auto;
+            isolation: isolate;
+        }
+
+        .clay-scene-glow {
+            position: absolute;
+            width: 340px;
+            height: 300px;
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(
+                ellipse,
+                rgba(215,199,165,.32),
+                rgba(246,242,232,.16) 55%,
+                transparent 75%
+            );
+            filter: blur(8px);
+            z-index: -2;
+        }
+
+        .clay-platform {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(145deg,#fffefa,#e9e3d6);
+            box-shadow:
+                0 15px 25px rgba(74,62,42,.09),
+                inset 0 3px 5px rgba(255,255,255,.95),
+                inset 0 -5px 7px rgba(170,151,115,.12);
+        }
+
+        .platform-main {
+            width: 365px;
+            height: 95px;
+            left: 50%;
+            bottom: 43px;
+            transform: translateX(-50%);
+            border-bottom: 10px solid #d9cfbb;
+        }
+
+        .platform-left {
+            width: 155px;
+            height: 45px;
+            left: 12px;
+            bottom: 45px;
+            border-bottom: 6px solid #d9cfbb;
+        }
+
+        .platform-right {
+            width: 145px;
+            height: 42px;
+            right: 5px;
+            bottom: 48px;
+            border-bottom: 6px solid #d9cfbb;
+        }
+
+        /* LAPTOP */
+
+        .clay-laptop {
+            position: absolute;
+            width: 205px;
+            height: 135px;
+            left: 50%;
+            top: 120px;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: clayLaptopFloat 5s ease-in-out infinite;
+        }
+
+        .clay-laptop-screen {
+            position: absolute;
+            width: 176px;
+            height: 115px;
+            left: 14px;
+            top: 0;
+            padding: 8px;
+            background: #34362f;
+            border: 5px solid #55564e;
+            border-radius: 12px 12px 6px 6px;
+            box-shadow: 0 9px 15px rgba(40,35,25,.16);
+        }
+
+        .clay-screen-inner {
+            height: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            background: #faf9f4;
+        }
+
+        .clay-screen-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .clay-screen-top span:first-child {
+            font-size: 7px;
+            font-weight: 700;
+            color: #555950;
+        }
+
+        .clay-screen-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .clay-screen-dots i {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #c5b38b;
+        }
+
+        .clay-screen-chart {
+            display: flex;
+            align-items: end;
+            gap: 7px;
+            height: 54px;
+            padding: 5px 8px;
+            border-radius: 5px;
+            background: #f0eee7;
+        }
+
+        .clay-screen-chart span {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(#c5b38b,#a58d5c);
+            animation: clayBars 3s ease-in-out infinite alternate;
+        }
+
+        .clay-screen-chart span:nth-child(1) {height: 35%;}
+        .clay-screen-chart span:nth-child(2) {height: 60%; animation-delay:.3s;}
+        .clay-screen-chart span:nth-child(3) {height: 45%; animation-delay:.6s;}
+        .clay-screen-chart span:nth-child(4) {height: 82%; animation-delay:.9s;}
+        .clay-screen-chart span:nth-child(5) {height: 68%; animation-delay:1.2s;}
+
+        .clay-laptop-base {
+            position: absolute;
+            width: 205px;
+            height: 11px;
+            left: 0;
+            bottom: 8px;
+            border-radius: 3px 3px 12px 12px;
+            background: linear-gradient(#e5e1d7,#bcb6a9);
+            box-shadow: 0 5px 7px rgba(40,35,25,.12);
+        }
+
+        .clay-laptop-base::after {
+            content: "";
+            position: absolute;
+            width: 45px;
+            height: 3px;
+            top: 1px;
+            left: 80px;
+            background: #aaa394;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* TOOL ICON CARDS */
+
+        .clay-tool-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 14px;
+            background: linear-gradient(145deg,#fff,#f6f2e9);
+            border: 1px solid #eee7d9;
+            border-radius: 13px;
+            box-shadow: 0 9px 22px rgba(70,58,39,.10);
+            z-index: 5;
+        }
+
+        .clay-tool-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .clay-tool-card strong {
+            display: block;
+            color: #34362f;
+            font-size: 11px;
+        }
+
+        .clay-tool-card small {
+            display: block;
+            margin-top: 2px;
+            color: #8a887e;
+            font-size: 9px;
+        }
+
+        .tool-excel {
+            top: 43px;
+            left: 20px;
+            animation: clayCardFloat 5s ease-in-out infinite;
+        }
+
+        .tool-excel .clay-tool-icon {
+            color: #477c59;
+            background: #e8f0e7;
+        }
+
+        .tool-sql {
+            top: 48px;
+            right: 12px;
+            animation: clayCardFloat 5s ease-in-out infinite 1s;
+        }
+
+        .tool-sql .clay-tool-icon {
+            color: #96713d;
+            background: #f3ead9;
+        }
+
+        .tool-powerbi {
+            right: 0;
+            bottom: 132px;
+            animation: clayCardFloat 5s ease-in-out infinite 1.7s;
+        }
+
+        .tool-powerbi .clay-tool-icon {
+            color: #9a783a;
+            background: #f6efd9;
+        }
+
+        /* MINIATURE CHARACTERS */
+
+        .clay-person {
+            position: absolute;
+            z-index: 6;
+        }
+
+        .person-sitting {
+            left: 17px;
+            bottom: 87px;
+            width: 112px;
+            height: 155px;
+            animation: clayPersonFloat 5s ease-in-out infinite;
+        }
+
+        .person-standing {
+            right: 21px;
+            bottom: 90px;
+            width: 100px;
+            height: 178px;
+            animation: clayPersonFloat 5s ease-in-out infinite 1.3s;
+        }
+
+        .clay-head {
+            position: absolute;
+            width: 36px;
+            height: 40px;
+            top: 0;
+            left: 38px;
+            border-radius: 46% 46% 44% 44%;
+            background: #dba982;
+            box-shadow: inset -4px -3px 4px rgba(130,83,48,.12);
+        }
+
+        .clay-hair {
+            position: absolute;
+            width: 39px;
+            height: 24px;
+            top: -4px;
+            left: 36px;
+            border-radius: 50% 50% 30% 30%;
+            background: #4b3930;
+            z-index: 2;
+        }
+
+        .clay-hair::after {
+            content: "";
+            position: absolute;
+            width: 11px;
+            height: 24px;
+            right: -2px;
+            top: 12px;
+            border-radius: 0 0 9px 9px;
+            background: #4b3930;
+        }
+
+        .clay-face {
+            position: absolute;
+            top: 17px;
+            left: 47px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #49382f;
+            box-shadow: 13px 0 #49382f;
+            z-index: 3;
+        }
+
+        .clay-face::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 9px;
+            width: 8px;
+            height: 4px;
+            border-bottom: 1.5px solid #9a604e;
+            border-radius: 50%;
+        }
+
+        .clay-body {
+            position: absolute;
+            width: 48px;
+            height: 57px;
+            top: 39px;
+            left: 32px;
+            border-radius: 17px 17px 12px 12px;
+            background: linear-gradient(135deg,#e9dfcb,#c9b998);
+            box-shadow: inset -5px -3px 5px rgba(105,87,58,.10);
+        }
+
+        .clay-arm {
+            position: absolute;
+            width: 13px;
+            height: 43px;
+            top: 47px;
+            border-radius: 10px;
+            background: #dba982;
+            transform-origin: top center;
+        }
+
+        .clay-arm.left {
+            left: 25px;
+            transform: rotate(32deg);
+        }
+
+        .clay-arm.right {
+            right: 23px;
+            transform: rotate(-35deg);
+        }
+
+        /* Sitting character legs */
+
+        .person-sitting .clay-leg {
+            position: absolute;
+            width: 18px;
+            height: 43px;
+            top: 86px;
+            left: 35px;
+            border-radius: 8px;
+            background: #77766d;
+        }
+
+        .person-sitting .clay-leg.second {
+            left: 56px;
+            transform: rotate(-48deg);
+            transform-origin: top center;
+        }
+
+        .person-sitting .clay-shoe {
+            position: absolute;
+            width: 28px;
+            height: 12px;
+            top: 119px;
+            left: 24px;
+            border-radius: 12px 12px 5px 5px;
+            background: #a58d5c;
+        }
+
+        .person-sitting .clay-shoe.second {
+            left: 75px;
+            top: 113px;
+            transform: rotate(-20deg);
+        }
+
+        /* Sitting desk */
+
+        .mini-desk {
+            position: absolute;
+            width: 76px;
+            height: 8px;
+            top: 76px;
+            left: 35px;
+            border-radius: 5px;
+            background: #b6a47b;
+            z-index: 8;
+        }
+
+        .mini-desk::before,
+        .mini-desk::after {
+            content: "";
+            position: absolute;
+            top: 6px;
+            width: 5px;
+            height: 42px;
+            background: #b5aa95;
+        }
+
+        .mini-desk::before {left: 8px;}
+        .mini-desk::after {right: 8px;}
+
+        .mini-desk-laptop {
+            position: absolute;
+            width: 35px;
+            height: 24px;
+            top: 48px;
+            left: 55px;
+            border: 4px solid #77766d;
+            border-radius: 4px;
+            background: #f8f6ef;
+            z-index: 9;
+        }
+
+        .mini-desk-laptop::after {
+            content: "";
+            position: absolute;
+            width: 43px;
+            height: 4px;
+            bottom: -8px;
+            left: -8px;
+            border-radius: 5px;
+            background: #77766d;
+        }
+
+        /* Standing character */
+
+        .person-standing .clay-body {
+            background: linear-gradient(135deg,#d7c5a4,#b9a27a);
+        }
+
+        .person-standing .clay-leg {
+            position: absolute;
+            width: 15px;
+            height: 55px;
+            top: 91px;
+            left: 38px;
+            border-radius: 9px;
+            background: #77766d;
+        }
+
+        .person-standing .clay-leg.second {
+            left: 59px;
+        }
+
+        .person-standing .clay-shoe {
+            position: absolute;
+            width: 24px;
+            height: 11px;
+            top: 141px;
+            left: 29px;
+            border-radius: 12px 12px 5px 5px;
+            background: #a58d5c;
+        }
+
+        .person-standing .clay-shoe.second {
+            left: 56px;
+        }
+
+        .person-standing .clay-arm.right {
+            transform: rotate(-75deg);
+        }
+
+        /* Direction signboard */
+
+        .clay-signpost {
+            position: absolute;
+            right: 83px;
+            top: 139px;
+            width: 70px;
+            height: 105px;
+            z-index: 4;
+        }
+
+        .signpost-pole {
+            position: absolute;
+            left: 33px;
+            top: 13px;
+            width: 6px;
+            height: 89px;
+            border-radius: 5px;
+            background: linear-gradient(90deg,#aa9366,#d1bd94);
+        }
+
+        .signpost-board {
+            position: absolute;
+            width: 70px;
+            height: 24px;
+            left: 0;
+            border-radius: 5px;
+            background: linear-gradient(135deg,#c5b38b,#a58d5c);
+            box-shadow: 0 4px 7px rgba(65,52,30,.12);
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: .4px;
+        }
+
+        .signpost-board::after {
+            content: "";
+            position: absolute;
+            right: -7px;
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 8px solid #a58d5c;
+        }
+
+        .signpost-board.first {top: 0;}
+        .signpost-board.second {
+            top: 33px;
+            background: #77786c;
+            transform: scaleX(-1);
+        }
+
+        .signpost-board.second span {
+            transform: scaleX(-1);
+        }
+
+        .signpost-board.second::after {
+            border-left-color: #77786c;
+        }
+
+        .signpost-board.third {
+            top: 66px;
+            background: #d6c7a8;
+            color: #65583e;
+        }
+
+        .signpost-board.third::after {
+            border-left-color: #d6c7a8;
+        }
+
+        /* Decorative floating details */
+
+        .clay-sparkle {
+            position: absolute;
+            color: #b6a47b;
+            font-size: 22px;
+            animation: claySparkle 3s ease-in-out infinite;
+        }
+
+        .sparkle-one {top: 135px; left: 5px;}
+        .sparkle-two {top: 230px; right: 12px; animation-delay: 1s;}
+        .sparkle-three {top: 20px; left: 48%; animation-delay: 1.6s;}
+
+        .clay-caption {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #8c826d;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes clayLaptopFloat {
+            0%,100% {transform: translate(-50%,0);}
+            50% {transform: translate(-50%,-7px);}
+        }
+
+        @keyframes clayCardFloat {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-8px);}
+        }
+
+        @keyframes clayPersonFloat {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-4px);}
+        }
+
+        @keyframes clayBars {
+            from {opacity:.65;}
+            to {opacity:1;}
+        }
+
+        @keyframes claySparkle {
+            0%,100% {opacity:.45; transform:scale(.85);}
+            50% {opacity:1; transform:scale(1.12);}
         }
 
         /* PROJECT LIST */
@@ -426,7 +1031,21 @@
         }
 
         /* RESPONSIVE */
-        @media (max-width:760px) {
+        @media (max-width: 900px) {
+            .projects-hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-hero-content {
+                text-align: left;
+            }
+
+            .project-clay-scene {
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 760px) {
             header.site-header .container.nav-container {
                 min-height: 72px;
             }
@@ -436,9 +1055,9 @@
             }
         }
 
-        @media (max-width:700px) {
+        @media (max-width: 700px) {
             .projects-clean .projects-hero {
-                padding: 60px 0 45px;
+                padding: 55px 0 40px;
             }
 
             .projects-clean .projects-list-section {
@@ -473,6 +1092,31 @@
 
             .projects-clean .projects-contact h2 {
                 font-size: 25px;
+            }
+
+            .project-clay-scene {
+                transform: scale(.85);
+                transform-origin: top center;
+                width: 117%;
+                margin-left: -8.5%;
+                margin-bottom: -55px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .project-clay-scene {
+                transform: scale(.72);
+                width: 139%;
+                margin-left: -19.5%;
+                margin-bottom: -100px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-clay-scene *,
+            .project-clay-scene *::before,
+            .project-clay-scene *::after {
+                animation: none !important;
             }
         }
     </style>
@@ -514,7 +1158,6 @@
     <section class="projects-hero reveal">
         <div class="container projects-hero-grid">
 
-            <!-- LEFT: INTRODUCTION -->
             <div class="projects-hero-content">
 
                 <p class="eyebrow">MY WORK / PROJECT PORTFOLIO</p>
@@ -550,166 +1193,111 @@
 
             </div>
 
-            <!-- RIGHT: CUSTOM PROJECT ILLUSTRATION -->
-            <div class="projects-hero-art" aria-label="Illustration of three projects: DAYFLOW, DECISION360 AI and Video Cartoonification">
+            <!-- GENERAL 3D CLAY WORKSPACE -->
+            <div class="project-clay-scene" role="img" aria-label="Soft 3D illustration of people working together in a creative technology workspace with Excel and SQL symbols and directional signboards.">
 
-                <div class="projects-art-glow"></div>
-                <div class="projects-art-orbit orbit-one"></div>
-                <div class="projects-art-orbit orbit-two"></div>
+                <div class="clay-scene-glow"></div>
 
-                <!-- MAIN WORKSPACE -->
-                <div class="projects-workspace">
+                <!-- Platforms -->
+                <div class="clay-platform platform-main"></div>
+                <div class="clay-platform platform-left"></div>
+                <div class="clay-platform platform-right"></div>
 
-                    <div class="workspace-topbar">
-                        <div class="workspace-window-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <span>MY PROJECT SPACE</span>
-                        <div class="workspace-menu">•••</div>
-                    </div>
-
-                    <div class="workspace-content">
-
-                        <div class="workspace-heading">
-                            <div>
-                                <span class="workspace-overline">CREATIVE WORKSPACE</span>
-                                <h3>Building ideas.</h3>
-                            </div>
-                            <div class="workspace-heading-icon">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M4 17L9 12L13 15L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M15 7H20V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <div class="workspace-projects">
-
-                            <!-- DAYFLOW MINI CARD -->
-                            <div class="workspace-project-card dayflow-mini">
-                                <div class="mini-card-top">
-                                    <div class="mini-icon dayflow-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                            <rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-                                            <path d="M7.5 3.5V7M16.5 3.5V7M3.5 9.5H20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                                            <path d="M8 13H10M14 13H16M8 16.5H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                                        </svg>
-                                    </div>
-                                    <span class="mini-card-number">01</span>
-                                </div>
-                                <h4>DAYFLOW</h4>
-                                <p>Task management</p>
-                                <div class="mini-progress">
-                                    <span></span>
-                                </div>
-                                <div class="mini-card-footer">
-                                    <span>PRODUCTIVITY</span>
-                                    <span>Developed</span>
-                                </div>
-                            </div>
-
-                            <!-- DECISION360 MINI CARD -->
-                            <div class="workspace-project-card decision-mini">
-                                <div class="mini-card-top">
-                                    <div class="mini-icon decision-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                            <path d="M4 19V5M4 19H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                                            <rect x="7" y="12" width="3" height="7" rx="1" fill="currentColor" opacity=".65"/>
-                                            <rect x="12" y="8" width="3" height="11" rx="1" fill="currentColor" opacity=".8"/>
-                                            <rect x="17" y="4" width="3" height="15" rx="1" fill="currentColor"/>
-                                        </svg>
-                                    </div>
-                                    <span class="mini-card-number">02</span>
-                                </div>
-                                <h4>DECISION360 AI</h4>
-                                <p>Business intelligence</p>
-                                <div class="mini-chart">
-                                    <svg viewBox="0 0 150 35" fill="none" aria-hidden="true">
-                                        <path d="M2 29L27 23L49 25L73 12L98 17L124 5L148 8" stroke="#a58d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M2 29L27 23L49 25L73 12L98 17L124 5L148 8V35H2V29Z" fill="#c5b38b" opacity=".16"/>
-                                    </svg>
-                                </div>
-                                <div class="mini-card-footer">
-                                    <span>DATA ANALYTICS</span>
-                                    <span>In progress</span>
-                                </div>
-                            </div>
-
-                            <!-- VIDEO CARTOONIFICATION MINI CARD -->
-                            <div class="workspace-project-card video-mini">
-                                <div class="mini-card-top">
-                                    <div class="mini-icon video-icon">
-                                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
-                                            <path d="M10 9L15 12L10 15V9Z" fill="currentColor"/>
-                                            <path d="M7 3V5M17 3V5M7 19V21M17 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                        </svg>
-                                    </div>
-                                    <span class="mini-card-number">03</span>
-                                </div>
-                                <h4>VIDEO CARTOONIFICATION</h4>
-                                <p>Computer vision</p>
-                                <div class="video-frames">
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                    <span></span>
-                                </div>
-                                <div class="mini-card-footer">
-                                    <span>PYTHON / OPENCV</span>
-                                    <span>Developed</span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="workspace-bottom">
-                            <div class="workspace-bottom-mark">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                            </div>
-                            <p>Ideas transformed into practical solutions.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- FLOATING PROJECT BADGE -->
-                <div class="projects-floating-badge badge-top">
-                    <div class="floating-badge-icon">
-                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M5 18L10 13L13 16L20 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M15 8H20V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
+                <!-- Excel card -->
+                <div class="clay-tool-card tool-excel">
+                    <div class="clay-tool-icon">X</div>
                     <div>
-                        <strong>03 Projects</strong>
-                        <span>Learning by building</span>
+                        <strong>Excel</strong>
+                        <small>Spreadsheets</small>
                     </div>
                 </div>
 
-                <!-- FLOATING CODE BADGE -->
-                <div class="projects-floating-badge badge-bottom">
-                    <div class="floating-code-icon">&lt;/&gt;</div>
+                <!-- SQL card -->
+                <div class="clay-tool-card tool-sql">
+                    <div class="clay-tool-icon">SQL</div>
                     <div>
-                        <strong>Code. Create.</strong>
-                        <span>Improve. Repeat.</span>
+                        <strong>SQL</strong>
+                        <small>Data queries</small>
                     </div>
                 </div>
 
-                <span class="projects-art-dot dot-one"></span>
-                <span class="projects-art-dot dot-two"></span>
-                <span class="projects-art-dot dot-three"></span>
-
-                <div class="projects-art-caption">
-                    <span class="caption-line"></span>
-                    <span>FROM CONCEPT TO CREATION</span>
+                <!-- Power BI card -->
+                <div class="clay-tool-card tool-powerbi">
+                    <div class="clay-tool-icon">BI</div>
+                    <div>
+                        <strong>Analytics</strong>
+                        <small>Visual insights</small>
+                    </div>
                 </div>
+
+                <!-- Central laptop -->
+                <div class="clay-laptop">
+                    <div class="clay-laptop-screen">
+                        <div class="clay-screen-inner">
+                            <div class="clay-screen-top">
+                                <span>WORKSPACE</span>
+                                <div class="clay-screen-dots">
+                                    <i></i><i></i><i></i>
+                                </div>
+                            </div>
+                            <div class="clay-screen-chart">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clay-laptop-base"></div>
+                </div>
+
+                <!-- Sitting character -->
+                <div class="clay-person person-sitting">
+                    <div class="clay-hair"></div>
+                    <div class="clay-head"></div>
+                    <div class="clay-face"></div>
+                    <div class="clay-body"></div>
+                    <div class="clay-arm left"></div>
+                    <div class="clay-arm right"></div>
+                    <div class="clay-leg"></div>
+                    <div class="clay-leg second"></div>
+                    <div class="clay-shoe"></div>
+                    <div class="clay-shoe second"></div>
+                </div>
+
+                <!-- Mini desk and laptop -->
+                <div class="mini-desk"></div>
+                <div class="mini-desk-laptop"></div>
+
+                <!-- Standing character -->
+                <div class="clay-person person-standing">
+                    <div class="clay-hair"></div>
+                    <div class="clay-head"></div>
+                    <div class="clay-face"></div>
+                    <div class="clay-body"></div>
+                    <div class="clay-arm left"></div>
+                    <div class="clay-arm right"></div>
+                    <div class="clay-leg"></div>
+                    <div class="clay-leg second"></div>
+                    <div class="clay-shoe"></div>
+                    <div class="clay-shoe second"></div>
+                </div>
+
+                <!-- Direction signboard -->
+                <div class="clay-signpost">
+                    <div class="signpost-pole"></div>
+                    <div class="signpost-board first">PLAN</div>
+                    <div class="signpost-board second"><span>CREATE</span></div>
+                    <div class="signpost-board third">GROW</div>
+                </div>
+
+                <!-- Small decorative details -->
+                <span class="clay-sparkle sparkle-one">✦</span>
+                <span class="clay-sparkle sparkle-two">✧</span>
+                <span class="clay-sparkle sparkle-three">✦</span>
+
+                <div class="clay-caption">IDEAS • LEARNING • CREATION</div>
 
             </div>
 
