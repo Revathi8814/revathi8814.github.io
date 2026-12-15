@@ -120,7 +120,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: center;
-            gap: 30px;
+            gap: 35px;
         }
 
         .projects-hero-content {
@@ -174,8 +174,13 @@
         }
 
         /* =====================================
-           PROJECT MANAGEMENT WORLD
+           ANALYTICS WORKSPACE ILLUSTRATION
         ===================================== */
+
+        .business-world-wrap {
+            width: 100%;
+            min-width: 0;
+        }
 
         .project-world {
             position: relative;
@@ -188,81 +193,511 @@
 
         .world-glow {
             position: absolute;
-            width: 440px;
-            height: 350px;
+            width: 95%;
+            height: 85%;
             left: 50%;
-            top: 30px;
+            top: 5%;
             transform: translateX(-50%);
             background: radial-gradient(
                 ellipse,
-                rgba(218,204,173,.35),
-                rgba(246,242,232,.15) 60%,
+                rgba(218,204,173,.40),
+                rgba(246,242,232,.22) 55%,
                 transparent 78%
             );
-            filter: blur(12px);
+            filter: blur(15px);
             z-index: -2;
         }
 
         .world-orbit {
             position: absolute;
-            width: 450px;
-            height: 300px;
+            width: 86%;
+            height: 68%;
             left: 50%;
-            top: 48%;
+            top: 49%;
             transform: translate(-50%,-50%) rotate(-12deg);
-            border: 1px solid rgba(182,164,123,.23);
+            border: 1px solid rgba(182,164,123,.25);
             border-radius: 50%;
             pointer-events: none;
         }
 
         .world-orbit-two {
-            width: 490px;
-            height: 330px;
-            transform: translate(-50%,-50%) rotate(15deg);
+            width: 95%;
+            height: 76%;
+            transform: translate(-50%,-50%) rotate(13deg);
             border-style: dashed;
-            opacity: .6;
+            opacity: .55;
         }
 
-        .world-svg {
+        .workspace-platform {
             position: absolute;
-            inset: 0;
+            width: 91%;
+            height: 66px;
+            bottom: 30px;
+            left: 4.5%;
+            border-radius: 50%;
+            background: linear-gradient(180deg,#fffefa,#e8dfcf);
+            border: 1px solid #e1d6c2;
+            box-shadow: 0 17px 30px rgba(91,76,48,.10);
+            transform: perspective(500px) rotateX(48deg);
+        }
+
+        .workspace-platform::after {
+            content: "";
+            position: absolute;
+            inset: 12px 8%;
+            border: 1px solid rgba(182,164,123,.28);
+            border-radius: 50%;
+        }
+
+        .workspace-laptop {
+            position: absolute;
+            width: 69%;
+            height: 255px;
+            left: 15.5%;
+            top: 72px;
+            z-index: 3;
+            animation: workspaceFloat 6s ease-in-out infinite;
+        }
+
+        .laptop-screen-frame {
+            position: absolute;
+            width: 100%;
+            height: 225px;
+            top: 0;
+            padding: 9px;
+            border-radius: 15px 15px 8px 8px;
+            background: linear-gradient(135deg,#777970,#343831);
+            box-shadow: 0 18px 35px rgba(49,47,39,.18);
+        }
+
+        .laptop-screen {
             width: 100%;
             height: 100%;
-            overflow: visible;
-            z-index: 2;
+            overflow: hidden;
+            border-radius: 7px;
+            background: #fbfaf6;
+            padding: 12px;
         }
 
-        .world-board {
-            transform-origin: center;
-            animation: boardFloat 6s ease-in-out infinite;
+        .dashboard-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #ebe8df;
         }
 
-        .world-left-person {
-            transform-origin: center bottom;
-            animation: personFloat 5s ease-in-out infinite;
+        .dashboard-brand {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #34372f;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 9px;
+            font-weight: 700;
         }
 
-        .world-right-person {
-            transform-origin: center bottom;
-            animation: personFloat 5.5s ease-in-out infinite -1s;
+        .dashboard-brand-mark {
+            width: 15px;
+            height: 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 4px;
+            background: #b6a47b;
+            color: white;
+            font-size: 9px;
         }
 
-        .world-task-card {
-            animation: taskFloat 5s ease-in-out infinite;
+        .dashboard-period {
+            padding: 4px 7px;
+            border-radius: 5px;
+            background: #f0ede5;
+            color: #88754e;
+            font-size: 6px;
+            font-weight: 700;
         }
 
-        .world-task-card:nth-of-type(2) {
-            animation-delay: -.8s;
+        .dashboard-title {
+            margin: 11px 0 8px;
+            color: #33362f;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 11px;
+            font-weight: 700;
         }
 
-        .world-task-card:nth-of-type(3) {
+        .dashboard-kpis {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 7px;
+        }
+
+        .dashboard-kpi {
+            padding: 8px 7px;
+            border: 1px solid #ebe8df;
+            border-radius: 6px;
+            background: white;
+        }
+
+        .dashboard-kpi span {
+            display: block;
+            color: #929187;
+            font-size: 6px;
+            margin-bottom: 5px;
+        }
+
+        .dashboard-kpi strong {
+            display: block;
+            color: #3c4037;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 12px;
+        }
+
+        .dashboard-kpi small {
+            color: #78906f;
+            font-size: 6px;
+        }
+
+        .dashboard-charts {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 8px;
+            margin-top: 9px;
+        }
+
+        .dashboard-chart {
+            height: 94px;
+            padding: 8px;
+            background: white;
+            border: 1px solid #ebe8df;
+            border-radius: 6px;
+        }
+
+        .chart-heading {
+            color: #686a61;
+            font-size: 7px;
+            font-weight: 700;
+        }
+
+        .bar-chart {
+            height: 57px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 5px;
+            padding: 6px 5px 0;
+            border-bottom: 1px solid #e9e5db;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 18px,
+                #f0eee8 19px
+            );
+        }
+
+        .bar-chart span {
+            width: 13%;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(180deg,#cdbb94,#a58d5c);
+            animation: barGrow 1.2s ease both;
+            transform-origin: bottom;
+        }
+
+        .bar-chart span:nth-child(1) {height: 38%;}
+        .bar-chart span:nth-child(2) {height: 60%;}
+        .bar-chart span:nth-child(3) {height: 47%;}
+        .bar-chart span:nth-child(4) {height: 82%;}
+        .bar-chart span:nth-child(5) {height: 67%;}
+        .bar-chart span:nth-child(6) {height: 100%;}
+
+        .pie-area {
+            height: 65px;
+            display: grid;
+            place-items: center;
+        }
+
+        .pie-chart {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #aa966c 0 42%,
+                #d8c9a9 42% 72%,
+                #eae5d9 72% 100%
+            );
+            position: relative;
+        }
+
+        .pie-chart::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 14px;
+            left: 14px;
+        }
+
+        .laptop-base {
+            position: absolute;
+            bottom: 17px;
+            left: -5%;
+            width: 110%;
+            height: 13px;
+            border-radius: 2px 2px 10px 10px;
+            background: linear-gradient(180deg,#d8d5cc,#aaa99f);
+            box-shadow: 0 7px 12px rgba(40,39,33,.13);
+        }
+
+        .laptop-base::after {
+            content: "";
+            position: absolute;
+            width: 22%;
+            height: 3px;
+            left: 39%;
+            top: 1px;
+            background: #929187;
+            border-radius: 0 0 5px 5px;
+        }
+
+        /* Floating KPI cards */
+
+        .floating-kpi {
+            position: absolute;
+            z-index: 5;
+            min-width: 112px;
+            padding: 12px 13px;
+            border: 1px solid #e9e1d1;
+            border-radius: 11px;
+            background: rgba(255,255,255,.96);
+            box-shadow: 0 12px 28px rgba(57,50,36,.10);
+            animation: cardFloat 5s ease-in-out infinite;
+        }
+
+        .floating-kpi small {
+            display: block;
+            color: #929187;
+            font-size: 8px;
+            margin-bottom: 5px;
+        }
+
+        .floating-kpi strong {
+            display: block;
+            color: #35382f;
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: 17px;
+        }
+
+        .floating-kpi em {
+            display: block;
+            margin-top: 3px;
+            color: #78906f;
+            font-size: 8px;
+            font-style: normal;
+        }
+
+        .kpi-revenue {
+            top: 45px;
+            right: 0;
+        }
+
+        .kpi-growth {
+            top: 200px;
+            left: -3px;
             animation-delay: -1.5s;
+        }
+
+        .kpi-revenue::before,
+        .kpi-growth::before {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #b6a47b;
+            top: 12px;
+            right: 12px;
+        }
+
+        /* Tablet */
+
+        .workspace-tablet {
+            position: absolute;
+            width: 110px;
+            height: 145px;
+            bottom: 57px;
+            right: 3%;
+            z-index: 4;
+            padding: 7px;
+            border: 3px solid #8d8d83;
+            border-radius: 11px;
+            background: #55574f;
+            box-shadow: 0 12px 22px rgba(46,43,34,.16);
+            transform: rotate(8deg);
+            animation: tabletFloat 6s ease-in-out infinite;
+        }
+
+        .tablet-screen {
+            height: 100%;
+            padding: 8px 6px;
+            border-radius: 5px;
+            background: #faf9f5;
+        }
+
+        .tablet-title {
+            color: #4b4d44;
+            font-size: 7px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tablet-line {
+            height: 5px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            background: #e9e5da;
+        }
+
+        .tablet-line.short {
+            width: 60%;
+        }
+
+        .tablet-mini-chart {
+            height: 47px;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 5px;
+            margin-top: 9px;
+            border-radius: 5px;
+            background: #f1eee6;
+        }
+
+        .tablet-mini-chart span {
+            flex: 1;
+            border-radius: 2px 2px 0 0;
+            background: #b6a47b;
+        }
+
+        .tablet-mini-chart span:nth-child(1) {height: 35%;}
+        .tablet-mini-chart span:nth-child(2) {height: 65%;}
+        .tablet-mini-chart span:nth-child(3) {height: 48%;}
+        .tablet-mini-chart span:nth-child(4) {height: 90%;}
+
+        /* Documents and folder */
+
+        .workspace-documents {
+            position: absolute;
+            width: 110px;
+            height: 105px;
+            bottom: 55px;
+            left: 2%;
+            z-index: 4;
+            transform: rotate(-8deg);
+        }
+
+        .document-sheet {
+            position: absolute;
+            width: 70px;
+            height: 88px;
+            padding: 12px 9px;
+            border: 1px solid #e5dece;
+            border-radius: 5px;
+            background: #fffefa;
+            box-shadow: 0 8px 15px rgba(52,47,35,.09);
+        }
+
+        .document-sheet.back {
+            left: 17px;
+            top: 0;
+            transform: rotate(10deg);
+            background: #f3efe5;
+        }
+
+        .document-sheet.front {
+            left: 0;
+            top: 10px;
+        }
+
+        .document-heading {
+            width: 35px;
+            height: 5px;
+            margin-bottom: 9px;
+            border-radius: 3px;
+            background: #b6a47b;
+        }
+
+        .document-line {
+            height: 3px;
+            width: 100%;
+            margin-bottom: 6px;
+            border-radius: 3px;
+            background: #e5e1d7;
+        }
+
+        .document-line.short {
+            width: 65%;
+        }
+
+        .folder {
+            position: absolute;
+            right: -9px;
+            bottom: 0;
+            width: 40px;
+            height: 29px;
+            border-radius: 4px;
+            background: linear-gradient(135deg,#d8c7a5,#b8a27a);
+            box-shadow: 0 5px 10px rgba(52,47,35,.12);
+        }
+
+        .folder::before {
+            content: "";
+            position: absolute;
+            width: 19px;
+            height: 6px;
+            top: -5px;
+            left: 3px;
+            border-radius: 4px 4px 0 0;
+            background: #cbb78f;
+        }
+
+        /* Decorative details */
+
+        .workspace-plant {
+            position: absolute;
+            right: 4%;
+            bottom: 48px;
+            z-index: 3;
+            width: 35px;
+            height: 75px;
+        }
+
+        .plant-leaf {
+            position: absolute;
+            width: 16px;
+            height: 30px;
+            border-radius: 100% 0 100% 0;
+            background: #87977b;
+            transform-origin: bottom;
+        }
+
+        .plant-leaf.one {left: 2px;top: 4px;transform: rotate(-32deg);}
+        .plant-leaf.two {left: 17px;top: 0;transform: rotate(30deg);}
+        .plant-leaf.three {left: 10px;top: 17px;transform: rotate(5deg);}
+
+        .plant-pot {
+            position: absolute;
+            left: 6px;
+            bottom: 0;
+            width: 25px;
+            height: 23px;
+            border-radius: 3px 3px 8px 8px;
+            background: #cbb995;
         }
 
         .world-caption {
             position: absolute;
-            z-index: 5;
-            bottom: 5px;
+            bottom: 4px;
             left: 50%;
             transform: translateX(-50%);
             color: #8c826d;
@@ -270,21 +705,27 @@
             font-weight: 700;
             letter-spacing: 2px;
             white-space: nowrap;
+            z-index: 6;
         }
 
-        @keyframes boardFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
+        @keyframes workspaceFloat {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-6px);}
         }
 
-        @keyframes personFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
+        @keyframes cardFloat {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-8px);}
         }
 
-        @keyframes taskFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
+        @keyframes tabletFloat {
+            0%,100% {transform: rotate(8deg) translateY(0);}
+            50% {transform: rotate(8deg) translateY(-6px);}
+        }
+
+        @keyframes barGrow {
+            from {transform: scaleY(.2);opacity:.4;}
+            to {transform: scaleY(1);opacity:1;}
         }
 
         /* =====================================
@@ -563,15 +1004,38 @@
            RESPONSIVE
         ===================================== */
 
-        @media (max-width: 900px) {
+        @media (max-width: 1000px) {
+            .projects-hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+            }
+
+            .project-world {
+                transform: scale(.92);
+                transform-origin: center;
+            }
+
+            .floating-kpi {
+                min-width: 100px;
+            }
+        }
+
+        @media (max-width: 850px) {
             .projects-hero-grid {
                 grid-template-columns: 1fr;
             }
 
+            .projects-hero-content {
+                max-width: 700px;
+            }
+
             .business-world-wrap {
-                width: 100%;
                 max-width: 570px;
-                margin: 15px auto 0;
+                margin: 0 auto;
+            }
+
+            .project-world {
+                transform: none;
             }
         }
 
@@ -625,24 +1089,49 @@
             }
 
             .project-world {
-                height: auto;
-                aspect-ratio: 570 / 440;
+                height: 390px;
+                transform: scale(.88);
+                transform-origin: top center;
+                margin-bottom: -45px;
             }
 
             .world-caption {
-                bottom: 0;
+                bottom: 4px;
                 font-size: 8px;
             }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
             .project-world {
-                width: 112%;
-                margin-left: -6%;
+                width: 115%;
+                margin-left: -7.5%;
+                transform: scale(.82);
+                transform-origin: top center;
+                margin-bottom: -70px;
+            }
+
+            .workspace-laptop {
+                width: 72%;
+                left: 14%;
+            }
+
+            .floating-kpi {
+                min-width: 88px;
+                padding: 9px;
+            }
+
+            .floating-kpi strong {
+                font-size: 14px;
+            }
+
+            .workspace-tablet {
+                width: 90px;
+                height: 125px;
+                right: 1%;
             }
 
             .world-caption {
-                letter-spacing: 1.3px;
+                letter-spacing: 1.2px;
             }
         }
 
@@ -651,6 +1140,7 @@
             .project-world *::before,
             .project-world *::after {
                 animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -710,12 +1200,12 @@
 
                 <div class="projects-summary reveal">
                     <div class="summary-item">
-                        <strong>03</strong>
+                        <strong>04</strong>
                         <span>Featured Projects</span>
                     </div>
 
                     <div class="summary-item">
-                        <strong>02</strong>
+                        <strong>03</strong>
                         <span>Developed Projects</span>
                     </div>
 
@@ -727,534 +1217,161 @@
 
             </div>
 
-            <!-- PROJECT MANAGEMENT WORLD ILLUSTRATION -->
+            <!-- FLOATING ANALYTICS WORKSPACE -->
             <div class="business-world-wrap">
 
                 <div class="project-world"
                      role="img"
-                     aria-label="A miniature project management workspace with a workflow board, a team member presenting tasks and another working at a separate desk.">
+                     aria-label="A modern analytics workspace with a laptop dashboard, floating business metrics, charts, tablet and documents.">
 
                     <div class="world-glow"></div>
                     <div class="world-orbit"></div>
                     <div class="world-orbit world-orbit-two"></div>
 
-                    <svg class="world-svg"
-                         viewBox="0 0 570 440"
-                         xmlns="http://www.w3.org/2000/svg"
-                         aria-hidden="true">
-
-                        <defs>
-                            <linearGradient id="boardFrame" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#fffefa"/>
-                                <stop offset="1" stop-color="#e8dfcf"/>
-                            </linearGradient>
-
-                            <linearGradient id="boardSurface" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stop-color="#fff"/>
-                                <stop offset="1" stop-color="#f7f5ef"/>
-                            </linearGradient>
-
-                            <linearGradient id="platformFill" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stop-color="#fffefa"/>
-                                <stop offset="1" stop-color="#e5dbc7"/>
-                            </linearGradient>
-
-                            <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#dfd0ad"/>
-                                <stop offset="1" stop-color="#b59d6c"/>
-                            </linearGradient>
-
-                            <linearGradient id="shirtFill" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#f0e8d8"/>
-                                <stop offset="1" stop-color="#c9b995"/>
-                            </linearGradient>
-
-                            <linearGradient id="skinFill" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0" stop-color="#f0c8a7"/>
-                                <stop offset="1" stop-color="#c98e6d"/>
-                            </linearGradient>
-
-                            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
-                                <feDropShadow dx="0" dy="8" stdDeviation="7"
-                                              flood-color="#75664a" flood-opacity=".13"/>
-                            </filter>
-                        </defs>
-
-                        <!-- FLOOR SHADOW -->
-                        <ellipse cx="285" cy="374" rx="218" ry="28"
-                                 fill="#b8aa8c" opacity=".13"/>
-
-                        <!-- MAIN PLATFORM -->
-                        <g>
-                            <ellipse cx="286" cy="354" rx="211" ry="47"
-                                     fill="url(#platformFill)"
-                                     stroke="#e4dac7" stroke-width="1.5"/>
-                            <path d="M75 354 C88 383 158 402 286 402
-                                     C414 402 484 383 497 354"
-                                  fill="none" stroke="#cbbb9d" stroke-width="7"
-                                  stroke-linecap="round"/>
-                            <ellipse cx="286" cy="350" rx="184" ry="31"
-                                     fill="#fff" opacity=".38"/>
-                        </g>
-
-                        <!-- WORKFLOW BOARD -->
-                        <g class="world-board" filter="url(#softShadow)">
-
-                            <!-- board stand -->
-                            <path d="M205 257 L205 294 M365 257 L365 294"
-                                  stroke="#c2b18d" stroke-width="10"
-                                  stroke-linecap="round"/>
-                            <path d="M180 295 H390"
-                                  stroke="#c2b18d" stroke-width="9"
-                                  stroke-linecap="round"/>
-
-                            <!-- outer frame -->
-                            <rect x="105" y="38" width="360" height="226"
-                                  rx="17" fill="url(#boardFrame)"
-                                  stroke="#d9ceb8" stroke-width="2"/>
-
-                            <!-- board screen -->
-                            <rect x="115" y="48" width="340" height="206"
-                                  rx="11" fill="url(#boardSurface)"/>
-
-                            <!-- top bar -->
-                            <rect x="115" y="48" width="340" height="34"
-                                  rx="10" fill="#f0ede5"/>
-                            <path d="M115 72 H455" stroke="#e7e1d4"/>
-
-                            <circle cx="131" cy="65" r="4" fill="#c3ad7e"/>
-                            <circle cx="144" cy="65" r="4" fill="#d8cdb7"/>
-                            <circle cx="157" cy="65" r="4" fill="#d8cdb7"/>
-
-                            <text x="174" y="69"
-                                  font-size="10"
-                                  font-family="Arial,sans-serif"
-                                  font-weight="700"
-                                  fill="#57584f">PROJECT WORKSPACE</text>
-
-                            <rect x="385" y="58" width="54" height="14"
-                                  rx="7" fill="#e7dfce"/>
-                            <text x="412" y="68"
-                                  text-anchor="middle"
-                                  font-size="6.5"
-                                  font-family="Arial,sans-serif"
-                                  font-weight="700"
-                                  fill="#88754e">TEAM VIEW</text>
-
-                            <!-- board columns -->
-                            <rect x="128" y="94" width="96" height="145"
-                                  rx="7" fill="#f1f0eb"/>
-                            <rect x="236" y="94" width="96" height="145"
-                                  rx="7" fill="#f3eee2"/>
-                            <rect x="344" y="94" width="96" height="145"
-                                  rx="7" fill="#edf1e9"/>
-
-                            <!-- column headings -->
-                            <circle cx="141" cy="108" r="3" fill="#b6a47b"/>
-                            <text x="150" y="111"
-                                  font-size="8"
-                                  font-family="Arial,sans-serif"
-                                  font-weight="700"
-                                  fill="#62645c">TO DO</text>
-
-                            <circle cx="249" cy="108" r="3" fill="#c9a76a"/>
-                            <text x="258" y="111"
-                                  font-size="8"
-                                  font-family="Arial,sans-serif"
-                                  font-weight="700"
-                                  fill="#62645c">IN PROGRESS</text>
-
-                            <circle cx="357" cy="108" r="3" fill="#8fa184"/>
-                            <text x="366" y="111"
-                                  font-size="8"
-                                  font-family="Arial,sans-serif"
-                                  font-weight="700"
-                                  fill="#62645c">COMPLETED</text>
-
-                            <!-- TO DO task cards -->
-                            <g class="world-task-card">
-                                <rect x="135" y="122" width="82" height="43"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="143" y="130" width="35" height="4"
-                                      rx="2" fill="#c9b58b"/>
-                                <rect x="143" y="139" width="61" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="143" y="147" width="45" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <circle cx="204" cy="155" r="4" fill="#e6d8bd"/>
-                            </g>
-
-                            <g class="world-task-card">
-                                <rect x="135" y="174" width="82" height="48"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="143" y="182" width="42" height="4"
-                                      rx="2" fill="#c9b58b"/>
-                                <rect x="143" y="192" width="60" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="143" y="200" width="51" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="143" y="209" width="24" height="5"
-                                      rx="2.5" fill="#f1eadb"/>
-                            </g>
-
-                            <!-- IN PROGRESS task cards -->
-                            <g class="world-task-card">
-                                <rect x="243" y="122" width="82" height="43"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="251" y="130" width="38" height="4"
-                                      rx="2" fill="#c4a46b"/>
-                                <rect x="251" y="139" width="61" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="251" y="147" width="45" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <circle cx="313" cy="155" r="4" fill="#dfc99e"/>
-                            </g>
-
-                            <g class="world-task-card">
-                                <rect x="243" y="174" width="82" height="48"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="251" y="182" width="44" height="4"
-                                      rx="2" fill="#c4a46b"/>
-                                <rect x="251" y="192" width="60" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="251" y="200" width="51" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="251" y="209" width="29" height="5"
-                                      rx="2.5" fill="#f3ead8"/>
-                            </g>
-
-                            <!-- COMPLETED task cards -->
-                            <g class="world-task-card">
-                                <rect x="351" y="122" width="82" height="43"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="359" y="130" width="38" height="4"
-                                      rx="2" fill="#9aaa8c"/>
-                                <rect x="359" y="139" width="61" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="359" y="147" width="45" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <circle cx="421" cy="155" r="5" fill="#dfe9da"/>
-                                <path d="M418 155 L420 157 L424 152"
-                                      fill="none" stroke="#6f8c69"
-                                      stroke-width="1.5" stroke-linecap="round"/>
-                            </g>
-
-                            <g class="world-task-card">
-                                <rect x="351" y="174" width="82" height="48"
-                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
-                                <rect x="359" y="182" width="43" height="4"
-                                      rx="2" fill="#9aaa8c"/>
-                                <rect x="359" y="192" width="60" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <rect x="359" y="200" width="51" height="3"
-                                      rx="1.5" fill="#e3dfd5"/>
-                                <circle cx="421" cy="212" r="5" fill="#dfe9da"/>
-                                <path d="M418 212 L420 214 L424 209"
-                                      fill="none" stroke="#6f8c69"
-                                      stroke-width="1.5" stroke-linecap="round"/>
-                            </g>
-
-                        </g>
-                        <!-- END WORKFLOW BOARD -->
-
-
-                        <!-- LEFT CHARACTER: PRESENTING THE BOARD -->
-                        <g class="world-left-person">
-
-                            <!-- shadow -->
-                            <ellipse cx="65" cy="349" rx="35" ry="8"
-                                     fill="#a99b7d" opacity=".18"/>
-
-                            <!-- hair behind head -->
-                            <path d="M42 177
-                                     C39 157 50 143 68 143
-                                     C87 143 96 158 91 180
-                                     L88 208 L44 208 Z"
-                                  fill="#49372e"/>
-
-                            <!-- head -->
-                            <ellipse cx="67" cy="175" rx="23" ry="27"
-                                     fill="url(#skinFill)"/>
-
-                            <!-- hair cap -->
-                            <path d="M44 170
-                                     C42 150 55 141 70 143
-                                     C88 144 94 158 89 174
-                                     C81 163 68 159 54 165
-                                     C51 168 48 171 44 177 Z"
-                                  fill="#49372e"/>
-
-                            <!-- face -->
-                            <circle cx="59" cy="176" r="2" fill="#49372e"/>
-                            <circle cx="75" cy="176" r="2" fill="#49372e"/>
-                            <path d="M62 188 Q67 192 73 188"
-                                  fill="none" stroke="#995f4d"
-                                  stroke-width="1.5" stroke-linecap="round"/>
-
-                            <!-- neck -->
-                            <rect x="60" y="197" width="14" height="16"
-                                  rx="5" fill="#d39a77"/>
-
-                            <!-- body -->
-                            <path d="M43 214
-                                     Q67 202 90 214
-                                     L99 278
-                                     Q67 291 35 278 Z"
-                                  fill="url(#shirtFill)"
-                                  stroke="#c8b895" stroke-width="1"/>
-
-                            <!-- collar -->
-                            <path d="M57 211 L67 224 L77 211"
-                                  fill="none" stroke="#b9a77f"
-                                  stroke-width="2"/>
-
-                            <!-- left arm -->
-                            <path d="M43 221
-                                     Q28 232 25 250
-                                     L17 267"
-                                  fill="none" stroke="#d9a27e"
-                                  stroke-width="11" stroke-linecap="round"/>
-
-                            <!-- pointing arm -->
-                            <path d="M89 221
-                                     Q104 215 111 198
-                                     L119 183"
-                                  fill="none" stroke="#d9a27e"
-                                  stroke-width="11" stroke-linecap="round"/>
-
-                            <!-- pointing hand -->
-                            <path d="M115 184 L122 174"
-                                  stroke="#d9a27e" stroke-width="8"
-                                  stroke-linecap="round"/>
-
-                            <!-- trousers -->
-                            <path d="M43 277 L43 327"
-                                  stroke="#77796f" stroke-width="15"
-                                  stroke-linecap="round"/>
-                            <path d="M82 277 L84 327"
-                                  stroke="#77796f" stroke-width="15"
-                                  stroke-linecap="round"/>
-
-                            <!-- shoes -->
-                            <path d="M34 332 Q42 328 53 335 L55 342 L30 342 Z"
-                                  fill="#9b8968"/>
-                            <path d="M76 332 Q87 328 96 335 L99 342 L74 342 Z"
-                                  fill="#9b8968"/>
-
-                        </g>
-                        <!-- END LEFT CHARACTER -->
-
-
-                        <!-- RIGHT DESK: SEPARATE WORK AREA -->
-                        <g filter="url(#softShadow)">
-
-                            <!-- desk legs -->
-                            <path d="M394 318 L394 357 M525 318 L525 357"
-                                  stroke="#b9a77f" stroke-width="8"
-                                  stroke-linecap="round"/>
-
-                            <!-- desk top -->
-                            <path d="M376 302
-                                     Q376 294 385 294
-                                     H536 Q545 294 545 302
-                                     V316 H376 Z"
-                                  fill="url(#goldFill)"
-                                  stroke="#b9a77f" stroke-width="1.5"/>
-
-                            <path d="M382 302 H539"
-                                  stroke="#f5ead2" stroke-width="2"
-                                  stroke-linecap="round"/>
-
-                        </g>
-
-                        <!-- LAPTOP ON DESK -->
-                        <g filter="url(#softShadow)">
-
-                            <!-- screen back -->
-                            <rect x="393" y="224" width="91" height="72"
-                                  rx="7" fill="#77776f"
-                                  stroke="#5f6058" stroke-width="2"/>
-
-                            <!-- screen -->
-                            <rect x="399" y="230" width="79" height="58"
-                                  rx="3" fill="#f8f7f2"/>
-
-                            <!-- screen header -->
-                            <rect x="399" y="230" width="79" height="10"
-                                  rx="3" fill="#e9e5db"/>
-
-                            <circle cx="405" cy="235" r="1.5" fill="#c3ad7e"/>
-                            <circle cx="411" cy="235" r="1.5" fill="#d5c9b1"/>
-
-                            <!-- dashboard mini cards -->
-                            <rect x="405" y="246" width="30" height="15"
-                                  rx="2" fill="#eee9dd"/>
-                            <rect x="439" y="246" width="32" height="15"
-                                  rx="2" fill="#eee9dd"/>
-
-                            <rect x="409" y="250" width="14" height="2"
-                                  rx="1" fill="#b6a47b"/>
-                            <rect x="443" y="250" width="16" height="2"
-                                  rx="1" fill="#b6a47b"/>
-
-                            <!-- chart -->
-                            <path d="M406 279 L416 270 L427 275 L438 263 L450 268 L468 253"
-                                  fill="none" stroke="#a58d5c"
-                                  stroke-width="2" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-
-                            <!-- laptop base -->
-                            <path d="M385 296 H492 L500 302 H378 Z"
-                                  fill="#c5c0b4"
-                                  stroke="#a8a293" stroke-width="1"/>
-
-                        </g>
-
-                        <!-- RIGHT CHARACTER: SITTING AT THE DESK -->
-                        <g class="world-right-person">
-
-                            <!-- chair -->
-                            <path d="M497 234
-                                     Q500 213 519 213
-                                     Q540 213 541 234
-                                     L541 291"
-                                  fill="none" stroke="#c4b18b"
-                                  stroke-width="10" stroke-linecap="round"/>
-
-                            <!-- hair -->
-                            <path d="M484 178
-                                     C481 157 495 145 513 145
-                                     C533 145 543 159 538 181
-                                     L533 207 L487 207 Z"
-                                  fill="#49372e"/>
-
-                            <!-- head -->
-                            <ellipse cx="510" cy="177" rx="22" ry="26"
-                                     fill="url(#skinFill)"/>
-
-                            <!-- hair cap -->
-                            <path d="M488 172
-                                     C487 151 500 142 515 144
-                                     C532 145 539 157 534 175
-                                     C526 165 511 161 499 166
-                                     C495 168 491 172 488 179 Z"
-                                  fill="#49372e"/>
-
-                            <!-- face -->
-                            <circle cx="503" cy="178" r="2" fill="#49372e"/>
-                            <circle cx="518" cy="178" r="2" fill="#49372e"/>
-                            <path d="M505 189 Q511 193 517 189"
-                                  fill="none" stroke="#995f4d"
-                                  stroke-width="1.5" stroke-linecap="round"/>
-
-                            <!-- neck -->
-                            <rect x="503" y="198" width="14" height="14"
-                                  rx="5" fill="#d39a77"/>
-
-                            <!-- body seated -->
-                            <path d="M485 213
-                                     Q510 202 534 214
-                                     L540 263
-                                     Q516 276 485 263 Z"
-                                  fill="url(#shirtFill)"
-                                  stroke="#c8b895" stroke-width="1"/>
-
-                            <!-- arm reaching toward laptop -->
-                            <path d="M489 223
-                                     Q475 239 465 255
-                                     L453 274"
-                                  fill="none" stroke="#d9a27e"
-                                  stroke-width="10" stroke-linecap="round"/>
-
-                            <!-- other arm -->
-                            <path d="M530 224
-                                     Q542 239 534 255
-                                     L522 271"
-                                  fill="none" stroke="#d9a27e"
-                                  stroke-width="10" stroke-linecap="round"/>
-
-                            <!-- hand -->
-                            <circle cx="453" cy="275" r="6" fill="#d9a27e"/>
-
-                            <!-- seated legs -->
-                            <path d="M492 262
-                                     Q483 279 467 290
-                                     L452 292"
-                                  fill="none" stroke="#77796f"
-                                  stroke-width="14" stroke-linecap="round"/>
-
-                            <path d="M527 263
-                                     Q534 281 523 291
-                                     L509 292"
-                                  fill="none" stroke="#77796f"
-                                  stroke-width="14" stroke-linecap="round"/>
-
-                            <!-- shoes -->
-                            <path d="M444 288 Q455 282 466 289 L468 297 L443 297 Z"
-                                  fill="#9b8968"/>
-                            <path d="M501 288 Q514 282 525 289 L527 297 L501 297 Z"
-                                  fill="#9b8968"/>
-
-                        </g>
-                        <!-- END RIGHT CHARACTER -->
-
-
-                        <!-- SMALL WORKSPACE DETAILS -->
-
-                        <!-- plant -->
-                        <g transform="translate(350 282)">
-                            <path d="M13 32 Q5 13 0 12 Q1 29 13 32"
-                                  fill="#819477"/>
-                            <path d="M15 32 Q16 7 28 2 Q30 22 15 32"
-                                  fill="#91a184"/>
-                            <path d="M13 32 Q26 16 33 18 Q30 31 13 32"
-                                  fill="#71876b"/>
-                            <path d="M6 30 H27 L24 49 H9 Z"
-                                  fill="#cbb995"/>
-                            <path d="M8 34 H25"
-                                  stroke="#e7dcc5" stroke-width="2"/>
-                        </g>
-
-                        <!-- floating task check -->
-                        <g transform="translate(465 104)">
-                            <circle cx="18" cy="18" r="18"
-                                    fill="#fff" stroke="#e8dfcf"/>
-                            <circle cx="18" cy="18" r="12"
-                                    fill="#e9efe5"/>
-                            <path d="M12 18 L16 22 L24 13"
-                                  fill="none" stroke="#7d9674"
-                                  stroke-width="2.5" stroke-linecap="round"
-                                  stroke-linejoin="round"/>
-                        </g>
-
-                        <!-- floating document -->
-                        <g transform="translate(48 92)" filter="url(#softShadow)">
-                            <rect x="0" y="0" width="39" height="49"
-                                  rx="5" fill="#fffefa"
-                                  stroke="#e6ddcc"/>
-                            <path d="M9 13 H29 M9 20 H29 M9 27 H24"
-                                  stroke="#c9b995" stroke-width="2"
-                                  stroke-linecap="round"/>
-                            <path d="M9 36 H19"
-                                  stroke="#e1d9ca" stroke-width="2"
-                                  stroke-linecap="round"/>
-                        </g>
-
-                        <!-- small decorative dots -->
-                        <circle cx="88" cy="63" r="4" fill="#d3c19a"/>
-                        <circle cx="478" cy="186" r="3" fill="#c5b28a"/>
-                        <circle cx="324" cy="37" r="3" fill="#d3c19a"/>
-                        <circle cx="105" cy="306" r="3" fill="#d3c19a"/>
-
-                    </svg>
+                    <div class="workspace-platform"></div>
+
+                    <!-- DOCUMENT STACK -->
+                    <div class="workspace-documents">
+                        <div class="document-sheet back">
+                            <div class="document-heading"></div>
+                            <div class="document-line"></div>
+                            <div class="document-line"></div>
+                            <div class="document-line short"></div>
+                        </div>
+
+                        <div class="document-sheet front">
+                            <div class="document-heading"></div>
+                            <div class="document-line"></div>
+                            <div class="document-line"></div>
+                            <div class="document-line short"></div>
+                            <div class="document-line"></div>
+                        </div>
+
+                        <div class="folder"></div>
+                    </div>
+
+                    <!-- CENTRAL LAPTOP -->
+                    <div class="workspace-laptop">
+
+                        <div class="laptop-screen-frame">
+                            <div class="laptop-screen">
+
+                                <div class="dashboard-topbar">
+                                    <div class="dashboard-brand">
+                                        <span class="dashboard-brand-mark">R</span>
+                                        ANALYTICS OVERVIEW
+                                    </div>
+                                    <span class="dashboard-period">THIS MONTH</span>
+                                </div>
+
+                                <div class="dashboard-title">
+                                    Business Performance
+                                </div>
+
+                                <div class="dashboard-kpis">
+                                    <div class="dashboard-kpi">
+                                        <span>Total Revenue</span>
+                                        <strong>₹8.4L</strong>
+                                        <small>↗ 12.8%</small>
+                                    </div>
+
+                                    <div class="dashboard-kpi">
+                                        <span>Customers</span>
+                                        <strong>2,480</strong>
+                                        <small>↗ 8.2%</small>
+                                    </div>
+
+                                    <div class="dashboard-kpi">
+                                        <span>Growth</span>
+                                        <strong>18.6%</strong>
+                                        <small>↗ 4.5%</small>
+                                    </div>
+                                </div>
+
+                                <div class="dashboard-charts">
+
+                                    <div class="dashboard-chart">
+                                        <div class="chart-heading">
+                                            Revenue Trend
+                                        </div>
+
+                                        <div class="bar-chart">
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                            <span></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="dashboard-chart">
+                                        <div class="chart-heading">
+                                            Sales Mix
+                                        </div>
+
+                                        <div class="pie-area">
+                                            <div class="pie-chart"></div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="laptop-base"></div>
+
+                    </div>
+
+                    <!-- FLOATING KPI CARDS -->
+                    <div class="floating-kpi kpi-revenue">
+                        <small>Monthly Revenue</small>
+                        <strong>₹8.4 L</strong>
+                        <em>↗ Performance improving</em>
+                    </div>
+
+                    <div class="floating-kpi kpi-growth">
+                        <small>Business Growth</small>
+                        <strong>+18.6%</strong>
+                        <em>Positive trend</em>
+                    </div>
+
+                    <!-- TABLET -->
+                    <div class="workspace-tablet">
+                        <div class="tablet-screen">
+                            <div class="tablet-title">Sales Report</div>
+                            <div class="tablet-line"></div>
+                            <div class="tablet-line short"></div>
+                            <div class="tablet-line"></div>
+
+                            <div class="tablet-mini-chart">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="tablet-line" style="margin-top:9px;"></div>
+                            <div class="tablet-line short"></div>
+                        </div>
+                    </div>
+
+                    <!-- PLANT -->
+                    <div class="workspace-plant">
+                        <span class="plant-leaf one"></span>
+                        <span class="plant-leaf two"></span>
+                        <span class="plant-leaf three"></span>
+                        <span class="plant-pot"></span>
+                    </div>
 
                     <div class="world-caption">
-                        PLAN · COLLABORATE · DELIVER
+                        ANALYSE · VISUALISE · DECIDE
                     </div>
 
                 </div>
             </div>
-            <!-- END PROJECT MANAGEMENT WORLD -->
+            <!-- END ANALYTICS WORKSPACE -->
 
         </div>
     </section>
@@ -1452,6 +1569,66 @@
                 <div class="project-bottomline">
                     <span>COMPUTER VISION</span>
                     <span class="project-index">PROJECT 03</span>
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 4 -->
+            <article class="clean-project-card reveal">
+
+                <div class="project-topline">
+                    <span class="project-category">04 / COMPUTER VISION</span>
+                    <span class="project-status status-completed">Developed</span>
+                </div>
+
+                <h3 class="project-title">Object Detection</h3>
+
+                <p class="project-description">
+                    A Python-based computer vision project developed
+                    to identify and locate objects in visual data.
+                    The project applies object detection techniques
+                    to analyse images or video frames and highlight
+                    recognised objects.
+                </p>
+
+                <div class="project-information">
+
+                    <div>
+                        <h4 class="information-heading">Project Highlights</h4>
+                        <ul class="feature-list">
+                            <li>Object identification in visual data.</li>
+                            <li>Detection and localisation of objects.</li>
+                            <li>Image and video frame analysis.</li>
+                            <li>Visual highlighting of detected objects.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="information-heading">What It Demonstrates</h4>
+                        <ul class="feature-list">
+                            <li>Using Python for computer vision applications.</li>
+                            <li>Applying object detection techniques.</li>
+                            <li>Working with image processing libraries.</li>
+                            <li>Analysing visual information programmatically.</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <div class="technology-section">
+                    <h4 class="information-heading">Technologies Used</h4>
+                    <div class="technology-tags">
+                        <span>Python</span>
+                        <span>OpenCV</span>
+                        <span>Computer Vision</span>
+                        <span>Image Processing</span>
+                    </div>
+                </div>
+
+                <div class="project-bottomline">
+                    <span>OBJECT RECOGNITION</span>
+                    <span class="project-index">PROJECT 04</span>
                 </div>
 
             </article>
