@@ -30,7 +30,7 @@
         }
 
         header.site-header .container.nav-container {
-            width: min(1170px, 90%);
+            width: min(1170px,90%);
             min-height: 82px;
             margin: 0 auto;
             display: flex;
@@ -47,7 +47,7 @@
             flex: 0 0 auto;
             color: #20231f;
             text-decoration: none;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 23px;
             font-weight: 700;
             letter-spacing: -1px;
@@ -129,8 +129,8 @@
         }
 
         .projects-clean .projects-hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(36px, 5vw, 54px);
+            font-family: 'Space Grotesk',sans-serif;
+            font-size: clamp(36px,5vw,54px);
             line-height: 1.2;
             letter-spacing: -1.8px;
             color: #20231f;
@@ -163,7 +163,7 @@
         }
 
         .projects-clean .summary-item strong {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 23px;
             color: #20231f;
         }
@@ -174,10 +174,10 @@
         }
 
         /* =====================================
-           BUSINESS ANALYST WORKSPACE
+           PROJECT MANAGEMENT WORLD
         ===================================== */
 
-        .business-workspace-scene {
+        .project-world {
             position: relative;
             width: 100%;
             max-width: 570px;
@@ -186,703 +186,82 @@
             isolation: isolate;
         }
 
-        .workspace-glow {
+        .world-glow {
             position: absolute;
-            width: 390px;
-            height: 330px;
+            width: 440px;
+            height: 350px;
             left: 50%;
-            top: 45px;
+            top: 30px;
             transform: translateX(-50%);
             background: radial-gradient(
                 ellipse,
-                rgba(213,197,160,.32),
-                rgba(245,241,231,.17) 58%,
-                transparent 76%
+                rgba(218,204,173,.35),
+                rgba(246,242,232,.15) 60%,
+                transparent 78%
             );
             filter: blur(12px);
             z-index: -2;
         }
 
-        .workspace-orbit {
+        .world-orbit {
             position: absolute;
-            border: 1px solid rgba(182,164,123,.23);
-            border-radius: 50%;
+            width: 450px;
+            height: 300px;
             left: 50%;
             top: 48%;
-            transform: translate(-50%,-50%);
+            transform: translate(-50%,-50%) rotate(-12deg);
+            border: 1px solid rgba(182,164,123,.23);
+            border-radius: 50%;
             pointer-events: none;
         }
 
-        .orbit-one {
-            width: 420px;
-            height: 290px;
-            transform: translate(-50%,-50%) rotate(-17deg);
-        }
-
-        .orbit-two {
-            width: 470px;
+        .world-orbit-two {
+            width: 490px;
             height: 330px;
-            transform: translate(-50%,-50%) rotate(18deg);
+            transform: translate(-50%,-50%) rotate(15deg);
             border-style: dashed;
             opacity: .6;
         }
 
-        /* Floating application cards */
-
-        .workspace-card {
+        .world-svg {
             position: absolute;
-            z-index: 8;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 135px;
-            padding: 10px 13px;
-            background: linear-gradient(145deg,#fff,#f7f4ed);
-            border: 1px solid #eee7d9;
-            border-radius: 13px;
-            box-shadow: 0 12px 26px rgba(68,57,38,.10);
-            animation: workspaceFloat 5s ease-in-out infinite;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            z-index: 2;
         }
 
-        .workspace-card-icon {
-            width: 36px;
-            height: 36px;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            font-family: 'Space Grotesk',sans-serif;
-            font-size: 13px;
-            font-weight: 700;
+        .world-board {
+            transform-origin: center;
+            animation: boardFloat 6s ease-in-out infinite;
         }
 
-        .workspace-card strong {
-            display: block;
-            color: #34362f;
-            font-size: 11px;
+        .world-left-person {
+            transform-origin: center bottom;
+            animation: personFloat 5s ease-in-out infinite;
         }
 
-        .workspace-card small {
-            display: block;
-            margin-top: 3px;
-            color: #929084;
-            font-size: 9px;
+        .world-right-person {
+            transform-origin: center bottom;
+            animation: personFloat 5.5s ease-in-out infinite -1s;
         }
 
-        .excel-card {
-            top: 40px;
-            left: 15px;
-            animation-delay: -.5s;
+        .world-task-card {
+            animation: taskFloat 5s ease-in-out infinite;
         }
 
-        .excel-icon {
-            color: #477c59;
-            background: #e8f0e7;
+        .world-task-card:nth-of-type(2) {
+            animation-delay: -.8s;
         }
 
-        .sql-card {
-            top: 27px;
-            right: 10px;
+        .world-task-card:nth-of-type(3) {
             animation-delay: -1.5s;
         }
 
-        .sql-icon {
-            color: #92703f;
-            background: #f2ead9;
-            font-size: 10px;
-        }
-
-        .powerbi-card {
-            right: 0;
-            bottom: 112px;
-            animation-delay: -2.5s;
-        }
-
-        .powerbi-icon {
-            color: #9a783a;
-            background: #f6efd9;
-        }
-
-        /* Database illustration */
-
-        .workspace-database {
+        .world-caption {
             position: absolute;
             z-index: 5;
-            width: 58px;
-            height: 85px;
-            left: 38px;
-            bottom: 100px;
-            animation: workspaceFloat 5s ease-in-out infinite -1s;
-        }
-
-        .database-top {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 58px;
-            height: 21px;
-            border-radius: 50%;
-            background: linear-gradient(145deg,#e7d9b9,#c7b48a);
-            border: 1px solid #c2ae82;
-            z-index: 3;
-        }
-
-        .database-layer {
-            position: absolute;
-            left: 0;
-            width: 58px;
-            height: 23px;
-            border-radius: 50%;
-            background: linear-gradient(145deg,#d7c6a1,#b9a276);
-            border: 1px solid #b9a276;
-        }
-
-        .layer-one {top: 12px;}
-        .layer-two {top: 29px;}
-        .layer-three {top: 46px;}
-
-        .workspace-database span {
-            position: absolute;
-            z-index: 4;
-            left: 13px;
-            top: 34px;
-            color: #fffdf8;
-            font-size: 8px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        /* Report card */
-
-        .workspace-report {
-            position: absolute;
-            width: 105px;
-            height: 92px;
-            left: 5px;
-            top: 155px;
-            padding: 11px;
-            background: #fffefa;
-            border: 1px solid #ece6d9;
-            border-radius: 10px;
-            box-shadow: 0 12px 25px rgba(65,55,39,.09);
-            transform: rotate(-8deg);
-            z-index: 4;
-            animation: reportFloat 6s ease-in-out infinite;
-        }
-
-        .report-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #77776e;
-            font-size: 6px;
-            font-weight: 700;
-            letter-spacing: .7px;
-        }
-
-        .report-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: #b6a47b;
-        }
-
-        .report-chart {
-            display: flex;
-            align-items: end;
-            gap: 5px;
-            height: 42px;
-            padding: 5px 3px;
-            margin-top: 7px;
-            border-bottom: 1px solid #e8e4da;
-        }
-
-        .report-chart i {
-            flex: 1;
-            border-radius: 3px 3px 0 0;
-            background: linear-gradient(#d6c49e,#a58d5c);
-        }
-
-        .report-chart i:nth-child(1) {height: 30%;}
-        .report-chart i:nth-child(2) {height: 60%;}
-        .report-chart i:nth-child(3) {height: 43%;}
-        .report-chart i:nth-child(4) {height: 85%;}
-        .report-chart i:nth-child(5) {height: 68%;}
-        .report-chart i:nth-child(6) {height: 95%;}
-
-        .report-footer {
-            display: flex;
-            gap: 4px;
-            margin-top: 7px;
-        }
-
-        .report-footer span {
-            height: 3px;
-            flex: 1;
-            border-radius: 5px;
-            background: #e7e2d7;
-        }
-
-        /* Main laptop */
-
-        .workspace-laptop {
-            position: absolute;
-            width: 270px;
-            height: 200px;
-            left: 50%;
-            top: 105px;
-            transform: translateX(-50%);
-            z-index: 6;
-            animation: laptopFloat 6s ease-in-out infinite;
-        }
-
-        .workspace-laptop-screen {
-            position: absolute;
-            left: 18px;
-            top: 0;
-            width: 234px;
-            height: 169px;
-            padding: 8px;
-            background: linear-gradient(145deg,#51534c,#292b27);
-            border: 3px solid #66675f;
-            border-radius: 13px 13px 6px 6px;
-            box-shadow: 0 13px 22px rgba(42,39,31,.18);
-        }
-
-        .dashboard-topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 20px;
-            padding: 0 5px;
-            background: #f7f5ef;
-            border-radius: 4px 4px 0 0;
-        }
-
-        .dashboard-brand {
-            font-family: 'Space Grotesk',sans-serif;
-            color: #4c5047;
-            font-size: 8px;
-            font-weight: 700;
-            letter-spacing: .6px;
-        }
-
-        .dashboard-brand span {
-            color: #aa9060;
-        }
-
-        .dashboard-menu {
-            display: flex;
-            gap: 3px;
-        }
-
-        .dashboard-menu i {
-            width: 4px;
-            height: 4px;
-            background: #c8b994;
-            border-radius: 50%;
-        }
-
-        .dashboard-content {
-            display: flex;
-            height: 126px;
-            background: #faf9f5;
-            padding: 8px 6px;
-            gap: 7px;
-            border-radius: 0 0 3px 3px;
-        }
-
-        .dashboard-sidebar {
-            width: 22px;
-            padding: 5px 4px;
-            background: #eeece5;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .dashboard-sidebar i {
-            height: 4px;
-            width: 13px;
-            border-radius: 4px;
-            background: #c5b38b;
-        }
-
-        .dashboard-main {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .dashboard-title {
-            color: #4d5148;
-            font-size: 8px;
-            font-weight: 700;
-            margin-bottom: 7px;
-        }
-
-        .dashboard-metrics {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-        }
-
-        .dashboard-metrics div {
-            padding: 5px;
-            background: white;
-            border: 1px solid #eeeae1;
-            border-radius: 4px;
-        }
-
-        .dashboard-metrics small {
-            display: block;
-            color: #929084;
-            font-size: 5px;
-        }
-
-        .dashboard-metrics strong {
-            display: block;
-            margin-top: 2px;
-            color: #686b5d;
-            font-size: 9px;
-        }
-
-        .dashboard-graph {
-            position: relative;
-            height: 42px;
-            margin-top: 6px;
-            padding: 3px;
-            background: #f0eee7;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .graph-grid {
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(
-                to bottom,
-                transparent 0,
-                transparent 12px,
-                rgba(180,171,150,.2) 13px
-            );
-        }
-
-        .dashboard-graph svg {
-            position: relative;
-            width: 100%;
-            height: 100%;
-        }
-
-        .dashboard-bottom {
-            display: flex;
-            gap: 5px;
-            margin-top: 6px;
-        }
-
-        .dashboard-bottom i {
-            height: 4px;
-            flex: 1;
-            border-radius: 4px;
-            background: #e2ddcf;
-        }
-
-        .workspace-laptop-base {
-            position: absolute;
-            width: 270px;
-            height: 13px;
-            left: 0;
-            bottom: 19px;
-            background: linear-gradient(#e7e3d9,#bdb7aa);
-            border-radius: 2px 2px 14px 14px;
-            box-shadow: 0 7px 12px rgba(42,39,31,.13);
-        }
-
-        .workspace-laptop-base::after {
-            content: "";
-            position: absolute;
-            width: 48px;
-            height: 3px;
-            top: 1px;
-            left: 111px;
-            background: #a9a394;
-            border-radius: 0 0 5px 5px;
-        }
-
-        /* Platform */
-
-        .workspace-platform {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 50%;
-            background: linear-gradient(145deg,#fffefa,#e8e0d0);
-            box-shadow:
-                0 17px 26px rgba(71,59,38,.10),
-                inset 0 3px 5px rgba(255,255,255,.95);
-        }
-
-        .platform-back {
-            width: 365px;
-            height: 82px;
-            bottom: 43px;
-            border-bottom: 9px solid #d4c7ae;
-            z-index: 1;
-        }
-
-        .platform-front {
-            width: 420px;
-            height: 76px;
-            bottom: 25px;
-            border-bottom: 9px solid #d1c2a5;
-            z-index: 2;
-        }
-
-        /* Miniature analyst character */
-
-        .analyst-figure {
-            position: absolute;
-            width: 115px;
-            height: 190px;
-            left: 85px;
-            bottom: 80px;
-            z-index: 9;
-            animation: analystFloat 5s ease-in-out infinite;
-        }
-
-        .analyst-head {
-            position: absolute;
-            top: 5px;
-            left: 38px;
-            width: 43px;
-            height: 47px;
-            background: linear-gradient(145deg,#e9bb96,#c98f6b);
-            border-radius: 46% 46% 45% 45%;
-            box-shadow: inset -5px -3px 6px rgba(120,73,46,.12);
-            z-index: 3;
-        }
-
-        .analyst-hair {
-            position: absolute;
-            top: 0;
-            left: 35px;
-            width: 48px;
-            height: 29px;
-            background: #49372e;
-            border-radius: 55% 55% 28% 25%;
-            z-index: 4;
-        }
-
-        .analyst-hair::after {
-            content: "";
-            position: absolute;
-            width: 13px;
-            height: 49px;
-            top: 14px;
-            right: -2px;
-            background: #49372e;
-            border-radius: 0 0 10px 10px;
-        }
-
-        .analyst-eye {
-            position: absolute;
-            top: 21px;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #49372e;
-        }
-
-        .eye-one {left: 11px;}
-        .eye-two {left: 27px;}
-
-        .analyst-smile {
-            position: absolute;
-            left: 17px;
-            top: 31px;
-            width: 9px;
-            height: 5px;
-            border-bottom: 1.5px solid #9a604e;
-            border-radius: 50%;
-        }
-
-        .analyst-neck {
-            position: absolute;
-            width: 15px;
-            height: 13px;
-            left: 52px;
-            top: 45px;
-            background: #d49a76;
-            z-index: 2;
-        }
-
-        .analyst-body {
-            position: absolute;
-            width: 57px;
-            height: 68px;
-            left: 31px;
-            top: 54px;
-            background: linear-gradient(140deg,#eee5d3,#c9b995);
-            border-radius: 19px 19px 11px 11px;
-            box-shadow: inset -5px -4px 7px rgba(99,81,53,.12);
-            z-index: 3;
-        }
-
-        .analyst-shirt-detail {
-            position: absolute;
-            width: 2px;
-            height: 40px;
-            top: 8px;
-            left: 28px;
-            background: rgba(153,132,95,.35);
-        }
-
-        .analyst-arm {
-            position: absolute;
-            width: 15px;
-            height: 54px;
-            top: 62px;
-            background: #dca986;
-            border-radius: 12px;
-            transform-origin: top center;
-            z-index: 2;
-        }
-
-        .arm-left {
-            left: 30px;
-            transform: rotate(42deg);
-        }
-
-        .arm-right {
-            left: 75px;
-            transform: rotate(-48deg);
-        }
-
-        .analyst-hand {
-            position: absolute;
-            width: 13px;
-            height: 13px;
-            left: 86px;
-            top: 99px;
-            border-radius: 50%;
-            background: #e2ad88;
-            z-index: 5;
-        }
-
-        .analyst-leg {
-            position: absolute;
-            width: 19px;
-            height: 46px;
-            top: 115px;
-            background: #77786f;
-            border-radius: 9px;
-            z-index: 2;
-        }
-
-        .leg-left {
-            left: 38px;
-            transform: rotate(-8deg);
-        }
-
-        .leg-right {
-            left: 60px;
-            transform: rotate(24deg);
-        }
-
-        .analyst-shoe {
-            position: absolute;
-            width: 27px;
-            height: 12px;
-            top: 153px;
-            background: #9c8965;
-            border-radius: 12px 12px 5px 5px;
-            z-index: 3;
-        }
-
-        .shoe-left {left: 29px;}
-        .shoe-right {left: 66px;}
-
-        /* Desk accessories */
-
-        .workspace-plant {
-            position: absolute;
-            width: 40px;
-            height: 58px;
-            right: 52px;
-            bottom: 84px;
-            z-index: 7;
-            animation: workspaceFloat 5s ease-in-out infinite -2s;
-        }
-
-        .workspace-plant span {
-            position: absolute;
-            bottom: 0;
-            left: 8px;
-            width: 27px;
-            height: 22px;
-            border-radius: 4px 4px 10px 10px;
-            background: linear-gradient(145deg,#d7c5a2,#ad9872);
-            box-shadow: inset 0 -3px 4px rgba(93,74,45,.12);
-        }
-
-        .workspace-plant i {
-            position: absolute;
-            bottom: 20px;
-            left: 17px;
-            width: 12px;
-            height: 28px;
-            background: linear-gradient(145deg,#91a184,#647d5e);
-            border-radius: 100% 0 100% 0;
-            transform: rotate(-28deg);
-            transform-origin: bottom;
-        }
-
-        .workspace-plant i:nth-child(2) {
-            left: 5px;
-            height: 23px;
-            transform: rotate(-55deg);
-        }
-
-        .workspace-plant i:nth-child(3) {
-            left: 25px;
-            height: 25px;
-            transform: rotate(35deg) scaleX(-1);
-        }
-
-        .workspace-books {
-            position: absolute;
-            width: 65px;
-            height: 35px;
-            right: 10px;
-            bottom: 65px;
-            z-index: 4;
-            transform: rotate(-7deg);
-        }
-
-        .workspace-books span {
-            position: absolute;
-            width: 58px;
-            height: 9px;
-            border-radius: 3px;
-            background: #e6dfcf;
-            border-bottom: 2px solid #c8b995;
-        }
-
-        .workspace-books span:nth-child(2) {
-            top: 10px;
-            left: 5px;
-            background: #bcb8a7;
-            border-bottom-color: #999583;
-        }
-
-        .workspace-books span:nth-child(3) {
-            top: 20px;
-            left: 1px;
-            background: #d7c7a8;
-            border-bottom-color: #b7a27b;
-        }
-
-        .workspace-caption {
-            position: absolute;
             bottom: 5px;
             left: 50%;
             transform: translateX(-50%);
@@ -893,26 +272,19 @@
             white-space: nowrap;
         }
 
-        /* Illustration animations */
-
-        @keyframes workspaceFloat {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(-8px);}
+        @keyframes boardFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
-        @keyframes laptopFloat {
-            0%,100% {transform: translate(-50%,0);}
-            50% {transform: translate(-50%,-6px);}
+        @keyframes personFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
         }
 
-        @keyframes analystFloat {
-            0%,100% {transform: translateY(0);}
-            50% {transform: translateY(-4px);}
-        }
-
-        @keyframes reportFloat {
-            0%,100% {transform: rotate(-8deg) translateY(0);}
-            50% {transform: rotate(-8deg) translateY(-7px);}
+        @keyframes taskFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
         }
 
         /* =====================================
@@ -928,7 +300,7 @@
         }
 
         .projects-clean .projects-section-heading h2 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 30px;
             color: #20231f;
         }
@@ -938,8 +310,6 @@
             color: #70736a;
             font-size: 13px;
         }
-
-        /* Project cards */
 
         .projects-clean .clean-project-card {
             background: white;
@@ -1010,7 +380,7 @@
         }
 
         .projects-clean .project-title {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 24px;
             line-height: 1.35;
             color: #20231f;
@@ -1023,8 +393,6 @@
             font-size: 13px;
             line-height: 1.9;
         }
-
-        /* Information grid */
 
         .projects-clean .project-information {
             display: grid;
@@ -1064,8 +432,6 @@
             color: #88754e;
             font-weight: 700;
         }
-
-        /* Technologies */
 
         .projects-clean .technology-section {
             margin-top: 25px;
@@ -1126,7 +492,7 @@
         }
 
         .projects-clean .approach-panel h2 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 26px;
             color: #20231f;
             margin-bottom: 10px;
@@ -1169,7 +535,9 @@
             line-height: 1.7;
         }
 
-        /* Contact */
+        /* =====================================
+           CONTACT
+        ===================================== */
 
         .projects-clean .projects-contact {
             text-align: center;
@@ -1177,7 +545,7 @@
         }
 
         .projects-clean .projects-contact h2 {
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: 'Space Grotesk',sans-serif;
             font-size: 30px;
             color: #20231f;
             margin-bottom: 12px;
@@ -1200,12 +568,10 @@
                 grid-template-columns: 1fr;
             }
 
-            .projects-hero-content {
-                text-align: left;
-            }
-
-            .business-workspace-scene {
-                margin-top: 10px;
+            .business-world-wrap {
+                width: 100%;
+                max-width: 570px;
+                margin: 15px auto 0;
             }
         }
 
@@ -1258,28 +624,32 @@
                 font-size: 25px;
             }
 
-            .business-workspace-scene {
-                transform: scale(.85);
-                transform-origin: top center;
-                width: 117%;
-                margin-left: -8.5%;
-                margin-bottom: -55px;
+            .project-world {
+                height: auto;
+                aspect-ratio: 570 / 440;
+            }
+
+            .world-caption {
+                bottom: 0;
+                font-size: 8px;
             }
         }
 
-        @media (max-width: 430px) {
-            .business-workspace-scene {
-                transform: scale(.72);
-                width: 139%;
-                margin-left: -19.5%;
-                margin-bottom: -100px;
+        @media (max-width: 420px) {
+            .project-world {
+                width: 112%;
+                margin-left: -6%;
+            }
+
+            .world-caption {
+                letter-spacing: 1.3px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .business-workspace-scene *,
-            .business-workspace-scene *::before,
-            .business-workspace-scene *::after {
+            .project-world *,
+            .project-world *::before,
+            .project-world *::after {
                 animation: none !important;
             }
         }
@@ -1357,174 +727,538 @@
 
             </div>
 
-            <!-- BUSINESS ANALYST WORKSPACE ILLUSTRATION -->
-            <div class="business-workspace-scene"
-                 role="img"
-                 aria-label="A miniature business analyst working at a laptop with an analytics dashboard, Excel, SQL, Power BI, database and reports.">
+            <!-- PROJECT MANAGEMENT WORLD ILLUSTRATION -->
+            <div class="business-world-wrap">
 
-                <div class="workspace-glow"></div>
+                <div class="project-world"
+                     role="img"
+                     aria-label="A miniature project management workspace with a workflow board, a team member presenting tasks and another working at a separate desk.">
 
-                <div class="workspace-orbit orbit-one"></div>
-                <div class="workspace-orbit orbit-two"></div>
+                    <div class="world-glow"></div>
+                    <div class="world-orbit"></div>
+                    <div class="world-orbit world-orbit-two"></div>
 
-                <!-- Excel -->
-                <div class="workspace-card excel-card">
-                    <div class="workspace-card-icon excel-icon">X</div>
-                    <div>
-                        <strong>Excel</strong>
-                        <small>Data analysis</small>
+                    <svg class="world-svg"
+                         viewBox="0 0 570 440"
+                         xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true">
+
+                        <defs>
+                            <linearGradient id="boardFrame" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#fffefa"/>
+                                <stop offset="1" stop-color="#e8dfcf"/>
+                            </linearGradient>
+
+                            <linearGradient id="boardSurface" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#fff"/>
+                                <stop offset="1" stop-color="#f7f5ef"/>
+                            </linearGradient>
+
+                            <linearGradient id="platformFill" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#fffefa"/>
+                                <stop offset="1" stop-color="#e5dbc7"/>
+                            </linearGradient>
+
+                            <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#dfd0ad"/>
+                                <stop offset="1" stop-color="#b59d6c"/>
+                            </linearGradient>
+
+                            <linearGradient id="shirtFill" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#f0e8d8"/>
+                                <stop offset="1" stop-color="#c9b995"/>
+                            </linearGradient>
+
+                            <linearGradient id="skinFill" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#f0c8a7"/>
+                                <stop offset="1" stop-color="#c98e6d"/>
+                            </linearGradient>
+
+                            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+                                <feDropShadow dx="0" dy="8" stdDeviation="7"
+                                              flood-color="#75664a" flood-opacity=".13"/>
+                            </filter>
+                        </defs>
+
+                        <!-- FLOOR SHADOW -->
+                        <ellipse cx="285" cy="374" rx="218" ry="28"
+                                 fill="#b8aa8c" opacity=".13"/>
+
+                        <!-- MAIN PLATFORM -->
+                        <g>
+                            <ellipse cx="286" cy="354" rx="211" ry="47"
+                                     fill="url(#platformFill)"
+                                     stroke="#e4dac7" stroke-width="1.5"/>
+                            <path d="M75 354 C88 383 158 402 286 402
+                                     C414 402 484 383 497 354"
+                                  fill="none" stroke="#cbbb9d" stroke-width="7"
+                                  stroke-linecap="round"/>
+                            <ellipse cx="286" cy="350" rx="184" ry="31"
+                                     fill="#fff" opacity=".38"/>
+                        </g>
+
+                        <!-- WORKFLOW BOARD -->
+                        <g class="world-board" filter="url(#softShadow)">
+
+                            <!-- board stand -->
+                            <path d="M205 257 L205 294 M365 257 L365 294"
+                                  stroke="#c2b18d" stroke-width="10"
+                                  stroke-linecap="round"/>
+                            <path d="M180 295 H390"
+                                  stroke="#c2b18d" stroke-width="9"
+                                  stroke-linecap="round"/>
+
+                            <!-- outer frame -->
+                            <rect x="105" y="38" width="360" height="226"
+                                  rx="17" fill="url(#boardFrame)"
+                                  stroke="#d9ceb8" stroke-width="2"/>
+
+                            <!-- board screen -->
+                            <rect x="115" y="48" width="340" height="206"
+                                  rx="11" fill="url(#boardSurface)"/>
+
+                            <!-- top bar -->
+                            <rect x="115" y="48" width="340" height="34"
+                                  rx="10" fill="#f0ede5"/>
+                            <path d="M115 72 H455" stroke="#e7e1d4"/>
+
+                            <circle cx="131" cy="65" r="4" fill="#c3ad7e"/>
+                            <circle cx="144" cy="65" r="4" fill="#d8cdb7"/>
+                            <circle cx="157" cy="65" r="4" fill="#d8cdb7"/>
+
+                            <text x="174" y="69"
+                                  font-size="10"
+                                  font-family="Arial,sans-serif"
+                                  font-weight="700"
+                                  fill="#57584f">PROJECT WORKSPACE</text>
+
+                            <rect x="385" y="58" width="54" height="14"
+                                  rx="7" fill="#e7dfce"/>
+                            <text x="412" y="68"
+                                  text-anchor="middle"
+                                  font-size="6.5"
+                                  font-family="Arial,sans-serif"
+                                  font-weight="700"
+                                  fill="#88754e">TEAM VIEW</text>
+
+                            <!-- board columns -->
+                            <rect x="128" y="94" width="96" height="145"
+                                  rx="7" fill="#f1f0eb"/>
+                            <rect x="236" y="94" width="96" height="145"
+                                  rx="7" fill="#f3eee2"/>
+                            <rect x="344" y="94" width="96" height="145"
+                                  rx="7" fill="#edf1e9"/>
+
+                            <!-- column headings -->
+                            <circle cx="141" cy="108" r="3" fill="#b6a47b"/>
+                            <text x="150" y="111"
+                                  font-size="8"
+                                  font-family="Arial,sans-serif"
+                                  font-weight="700"
+                                  fill="#62645c">TO DO</text>
+
+                            <circle cx="249" cy="108" r="3" fill="#c9a76a"/>
+                            <text x="258" y="111"
+                                  font-size="8"
+                                  font-family="Arial,sans-serif"
+                                  font-weight="700"
+                                  fill="#62645c">IN PROGRESS</text>
+
+                            <circle cx="357" cy="108" r="3" fill="#8fa184"/>
+                            <text x="366" y="111"
+                                  font-size="8"
+                                  font-family="Arial,sans-serif"
+                                  font-weight="700"
+                                  fill="#62645c">COMPLETED</text>
+
+                            <!-- TO DO task cards -->
+                            <g class="world-task-card">
+                                <rect x="135" y="122" width="82" height="43"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="143" y="130" width="35" height="4"
+                                      rx="2" fill="#c9b58b"/>
+                                <rect x="143" y="139" width="61" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="143" y="147" width="45" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <circle cx="204" cy="155" r="4" fill="#e6d8bd"/>
+                            </g>
+
+                            <g class="world-task-card">
+                                <rect x="135" y="174" width="82" height="48"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="143" y="182" width="42" height="4"
+                                      rx="2" fill="#c9b58b"/>
+                                <rect x="143" y="192" width="60" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="143" y="200" width="51" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="143" y="209" width="24" height="5"
+                                      rx="2.5" fill="#f1eadb"/>
+                            </g>
+
+                            <!-- IN PROGRESS task cards -->
+                            <g class="world-task-card">
+                                <rect x="243" y="122" width="82" height="43"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="251" y="130" width="38" height="4"
+                                      rx="2" fill="#c4a46b"/>
+                                <rect x="251" y="139" width="61" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="251" y="147" width="45" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <circle cx="313" cy="155" r="4" fill="#dfc99e"/>
+                            </g>
+
+                            <g class="world-task-card">
+                                <rect x="243" y="174" width="82" height="48"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="251" y="182" width="44" height="4"
+                                      rx="2" fill="#c4a46b"/>
+                                <rect x="251" y="192" width="60" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="251" y="200" width="51" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="251" y="209" width="29" height="5"
+                                      rx="2.5" fill="#f3ead8"/>
+                            </g>
+
+                            <!-- COMPLETED task cards -->
+                            <g class="world-task-card">
+                                <rect x="351" y="122" width="82" height="43"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="359" y="130" width="38" height="4"
+                                      rx="2" fill="#9aaa8c"/>
+                                <rect x="359" y="139" width="61" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="359" y="147" width="45" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <circle cx="421" cy="155" r="5" fill="#dfe9da"/>
+                                <path d="M418 155 L420 157 L424 152"
+                                      fill="none" stroke="#6f8c69"
+                                      stroke-width="1.5" stroke-linecap="round"/>
+                            </g>
+
+                            <g class="world-task-card">
+                                <rect x="351" y="174" width="82" height="48"
+                                      rx="5" fill="#fff" stroke="#e6e1d6"/>
+                                <rect x="359" y="182" width="43" height="4"
+                                      rx="2" fill="#9aaa8c"/>
+                                <rect x="359" y="192" width="60" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <rect x="359" y="200" width="51" height="3"
+                                      rx="1.5" fill="#e3dfd5"/>
+                                <circle cx="421" cy="212" r="5" fill="#dfe9da"/>
+                                <path d="M418 212 L420 214 L424 209"
+                                      fill="none" stroke="#6f8c69"
+                                      stroke-width="1.5" stroke-linecap="round"/>
+                            </g>
+
+                        </g>
+                        <!-- END WORKFLOW BOARD -->
+
+
+                        <!-- LEFT CHARACTER: PRESENTING THE BOARD -->
+                        <g class="world-left-person">
+
+                            <!-- shadow -->
+                            <ellipse cx="65" cy="349" rx="35" ry="8"
+                                     fill="#a99b7d" opacity=".18"/>
+
+                            <!-- hair behind head -->
+                            <path d="M42 177
+                                     C39 157 50 143 68 143
+                                     C87 143 96 158 91 180
+                                     L88 208 L44 208 Z"
+                                  fill="#49372e"/>
+
+                            <!-- head -->
+                            <ellipse cx="67" cy="175" rx="23" ry="27"
+                                     fill="url(#skinFill)"/>
+
+                            <!-- hair cap -->
+                            <path d="M44 170
+                                     C42 150 55 141 70 143
+                                     C88 144 94 158 89 174
+                                     C81 163 68 159 54 165
+                                     C51 168 48 171 44 177 Z"
+                                  fill="#49372e"/>
+
+                            <!-- face -->
+                            <circle cx="59" cy="176" r="2" fill="#49372e"/>
+                            <circle cx="75" cy="176" r="2" fill="#49372e"/>
+                            <path d="M62 188 Q67 192 73 188"
+                                  fill="none" stroke="#995f4d"
+                                  stroke-width="1.5" stroke-linecap="round"/>
+
+                            <!-- neck -->
+                            <rect x="60" y="197" width="14" height="16"
+                                  rx="5" fill="#d39a77"/>
+
+                            <!-- body -->
+                            <path d="M43 214
+                                     Q67 202 90 214
+                                     L99 278
+                                     Q67 291 35 278 Z"
+                                  fill="url(#shirtFill)"
+                                  stroke="#c8b895" stroke-width="1"/>
+
+                            <!-- collar -->
+                            <path d="M57 211 L67 224 L77 211"
+                                  fill="none" stroke="#b9a77f"
+                                  stroke-width="2"/>
+
+                            <!-- left arm -->
+                            <path d="M43 221
+                                     Q28 232 25 250
+                                     L17 267"
+                                  fill="none" stroke="#d9a27e"
+                                  stroke-width="11" stroke-linecap="round"/>
+
+                            <!-- pointing arm -->
+                            <path d="M89 221
+                                     Q104 215 111 198
+                                     L119 183"
+                                  fill="none" stroke="#d9a27e"
+                                  stroke-width="11" stroke-linecap="round"/>
+
+                            <!-- pointing hand -->
+                            <path d="M115 184 L122 174"
+                                  stroke="#d9a27e" stroke-width="8"
+                                  stroke-linecap="round"/>
+
+                            <!-- trousers -->
+                            <path d="M43 277 L43 327"
+                                  stroke="#77796f" stroke-width="15"
+                                  stroke-linecap="round"/>
+                            <path d="M82 277 L84 327"
+                                  stroke="#77796f" stroke-width="15"
+                                  stroke-linecap="round"/>
+
+                            <!-- shoes -->
+                            <path d="M34 332 Q42 328 53 335 L55 342 L30 342 Z"
+                                  fill="#9b8968"/>
+                            <path d="M76 332 Q87 328 96 335 L99 342 L74 342 Z"
+                                  fill="#9b8968"/>
+
+                        </g>
+                        <!-- END LEFT CHARACTER -->
+
+
+                        <!-- RIGHT DESK: SEPARATE WORK AREA -->
+                        <g filter="url(#softShadow)">
+
+                            <!-- desk legs -->
+                            <path d="M394 318 L394 357 M525 318 L525 357"
+                                  stroke="#b9a77f" stroke-width="8"
+                                  stroke-linecap="round"/>
+
+                            <!-- desk top -->
+                            <path d="M376 302
+                                     Q376 294 385 294
+                                     H536 Q545 294 545 302
+                                     V316 H376 Z"
+                                  fill="url(#goldFill)"
+                                  stroke="#b9a77f" stroke-width="1.5"/>
+
+                            <path d="M382 302 H539"
+                                  stroke="#f5ead2" stroke-width="2"
+                                  stroke-linecap="round"/>
+
+                        </g>
+
+                        <!-- LAPTOP ON DESK -->
+                        <g filter="url(#softShadow)">
+
+                            <!-- screen back -->
+                            <rect x="393" y="224" width="91" height="72"
+                                  rx="7" fill="#77776f"
+                                  stroke="#5f6058" stroke-width="2"/>
+
+                            <!-- screen -->
+                            <rect x="399" y="230" width="79" height="58"
+                                  rx="3" fill="#f8f7f2"/>
+
+                            <!-- screen header -->
+                            <rect x="399" y="230" width="79" height="10"
+                                  rx="3" fill="#e9e5db"/>
+
+                            <circle cx="405" cy="235" r="1.5" fill="#c3ad7e"/>
+                            <circle cx="411" cy="235" r="1.5" fill="#d5c9b1"/>
+
+                            <!-- dashboard mini cards -->
+                            <rect x="405" y="246" width="30" height="15"
+                                  rx="2" fill="#eee9dd"/>
+                            <rect x="439" y="246" width="32" height="15"
+                                  rx="2" fill="#eee9dd"/>
+
+                            <rect x="409" y="250" width="14" height="2"
+                                  rx="1" fill="#b6a47b"/>
+                            <rect x="443" y="250" width="16" height="2"
+                                  rx="1" fill="#b6a47b"/>
+
+                            <!-- chart -->
+                            <path d="M406 279 L416 270 L427 275 L438 263 L450 268 L468 253"
+                                  fill="none" stroke="#a58d5c"
+                                  stroke-width="2" stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                            <!-- laptop base -->
+                            <path d="M385 296 H492 L500 302 H378 Z"
+                                  fill="#c5c0b4"
+                                  stroke="#a8a293" stroke-width="1"/>
+
+                        </g>
+
+                        <!-- RIGHT CHARACTER: SITTING AT THE DESK -->
+                        <g class="world-right-person">
+
+                            <!-- chair -->
+                            <path d="M497 234
+                                     Q500 213 519 213
+                                     Q540 213 541 234
+                                     L541 291"
+                                  fill="none" stroke="#c4b18b"
+                                  stroke-width="10" stroke-linecap="round"/>
+
+                            <!-- hair -->
+                            <path d="M484 178
+                                     C481 157 495 145 513 145
+                                     C533 145 543 159 538 181
+                                     L533 207 L487 207 Z"
+                                  fill="#49372e"/>
+
+                            <!-- head -->
+                            <ellipse cx="510" cy="177" rx="22" ry="26"
+                                     fill="url(#skinFill)"/>
+
+                            <!-- hair cap -->
+                            <path d="M488 172
+                                     C487 151 500 142 515 144
+                                     C532 145 539 157 534 175
+                                     C526 165 511 161 499 166
+                                     C495 168 491 172 488 179 Z"
+                                  fill="#49372e"/>
+
+                            <!-- face -->
+                            <circle cx="503" cy="178" r="2" fill="#49372e"/>
+                            <circle cx="518" cy="178" r="2" fill="#49372e"/>
+                            <path d="M505 189 Q511 193 517 189"
+                                  fill="none" stroke="#995f4d"
+                                  stroke-width="1.5" stroke-linecap="round"/>
+
+                            <!-- neck -->
+                            <rect x="503" y="198" width="14" height="14"
+                                  rx="5" fill="#d39a77"/>
+
+                            <!-- body seated -->
+                            <path d="M485 213
+                                     Q510 202 534 214
+                                     L540 263
+                                     Q516 276 485 263 Z"
+                                  fill="url(#shirtFill)"
+                                  stroke="#c8b895" stroke-width="1"/>
+
+                            <!-- arm reaching toward laptop -->
+                            <path d="M489 223
+                                     Q475 239 465 255
+                                     L453 274"
+                                  fill="none" stroke="#d9a27e"
+                                  stroke-width="10" stroke-linecap="round"/>
+
+                            <!-- other arm -->
+                            <path d="M530 224
+                                     Q542 239 534 255
+                                     L522 271"
+                                  fill="none" stroke="#d9a27e"
+                                  stroke-width="10" stroke-linecap="round"/>
+
+                            <!-- hand -->
+                            <circle cx="453" cy="275" r="6" fill="#d9a27e"/>
+
+                            <!-- seated legs -->
+                            <path d="M492 262
+                                     Q483 279 467 290
+                                     L452 292"
+                                  fill="none" stroke="#77796f"
+                                  stroke-width="14" stroke-linecap="round"/>
+
+                            <path d="M527 263
+                                     Q534 281 523 291
+                                     L509 292"
+                                  fill="none" stroke="#77796f"
+                                  stroke-width="14" stroke-linecap="round"/>
+
+                            <!-- shoes -->
+                            <path d="M444 288 Q455 282 466 289 L468 297 L443 297 Z"
+                                  fill="#9b8968"/>
+                            <path d="M501 288 Q514 282 525 289 L527 297 L501 297 Z"
+                                  fill="#9b8968"/>
+
+                        </g>
+                        <!-- END RIGHT CHARACTER -->
+
+
+                        <!-- SMALL WORKSPACE DETAILS -->
+
+                        <!-- plant -->
+                        <g transform="translate(350 282)">
+                            <path d="M13 32 Q5 13 0 12 Q1 29 13 32"
+                                  fill="#819477"/>
+                            <path d="M15 32 Q16 7 28 2 Q30 22 15 32"
+                                  fill="#91a184"/>
+                            <path d="M13 32 Q26 16 33 18 Q30 31 13 32"
+                                  fill="#71876b"/>
+                            <path d="M6 30 H27 L24 49 H9 Z"
+                                  fill="#cbb995"/>
+                            <path d="M8 34 H25"
+                                  stroke="#e7dcc5" stroke-width="2"/>
+                        </g>
+
+                        <!-- floating task check -->
+                        <g transform="translate(465 104)">
+                            <circle cx="18" cy="18" r="18"
+                                    fill="#fff" stroke="#e8dfcf"/>
+                            <circle cx="18" cy="18" r="12"
+                                    fill="#e9efe5"/>
+                            <path d="M12 18 L16 22 L24 13"
+                                  fill="none" stroke="#7d9674"
+                                  stroke-width="2.5" stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                        </g>
+
+                        <!-- floating document -->
+                        <g transform="translate(48 92)" filter="url(#softShadow)">
+                            <rect x="0" y="0" width="39" height="49"
+                                  rx="5" fill="#fffefa"
+                                  stroke="#e6ddcc"/>
+                            <path d="M9 13 H29 M9 20 H29 M9 27 H24"
+                                  stroke="#c9b995" stroke-width="2"
+                                  stroke-linecap="round"/>
+                            <path d="M9 36 H19"
+                                  stroke="#e1d9ca" stroke-width="2"
+                                  stroke-linecap="round"/>
+                        </g>
+
+                        <!-- small decorative dots -->
+                        <circle cx="88" cy="63" r="4" fill="#d3c19a"/>
+                        <circle cx="478" cy="186" r="3" fill="#c5b28a"/>
+                        <circle cx="324" cy="37" r="3" fill="#d3c19a"/>
+                        <circle cx="105" cy="306" r="3" fill="#d3c19a"/>
+
+                    </svg>
+
+                    <div class="world-caption">
+                        PLAN · COLLABORATE · DELIVER
                     </div>
+
                 </div>
-
-                <!-- SQL -->
-                <div class="workspace-card sql-card">
-                    <div class="workspace-card-icon sql-icon">SQL</div>
-                    <div>
-                        <strong>SQL</strong>
-                        <small>Database queries</small>
-                    </div>
-                </div>
-
-                <!-- Power BI -->
-                <div class="workspace-card powerbi-card">
-                    <div class="workspace-card-icon powerbi-icon">BI</div>
-                    <div>
-                        <strong>Power BI</strong>
-                        <small>Visual insights</small>
-                    </div>
-                </div>
-
-                <!-- Database -->
-                <div class="workspace-database">
-                    <div class="database-top"></div>
-                    <div class="database-layer layer-one"></div>
-                    <div class="database-layer layer-two"></div>
-                    <div class="database-layer layer-three"></div>
-                    <span>DATA</span>
-                </div>
-
-                <!-- Report -->
-                <div class="workspace-report">
-                    <div class="report-heading">
-                        <span>PERFORMANCE</span>
-                        <span class="report-dot"></span>
-                    </div>
-                    <div class="report-chart">
-                        <i></i><i></i><i></i><i></i><i></i><i></i>
-                    </div>
-                    <div class="report-footer">
-                        <span></span><span></span><span></span>
-                    </div>
-                </div>
-
-                <!-- Laptop -->
-                <div class="workspace-laptop">
-                    <div class="workspace-laptop-screen">
-
-                        <div class="dashboard-topbar">
-                            <span class="dashboard-brand">INSIGHT<span>.</span></span>
-                            <div class="dashboard-menu">
-                                <i></i><i></i><i></i>
-                            </div>
-                        </div>
-
-                        <div class="dashboard-content">
-
-                            <div class="dashboard-sidebar">
-                                <i></i><i></i><i></i><i></i>
-                            </div>
-
-                            <div class="dashboard-main">
-                                <div class="dashboard-title">Business Overview</div>
-
-                                <div class="dashboard-metrics">
-                                    <div>
-                                        <small>Revenue</small>
-                                        <strong>₹8.4L</strong>
-                                    </div>
-                                    <div>
-                                        <small>Growth</small>
-                                        <strong>+18%</strong>
-                                    </div>
-                                </div>
-
-                                <div class="dashboard-graph">
-                                    <div class="graph-grid"></div>
-                                    <svg viewBox="0 0 220 75"
-                                         preserveAspectRatio="none"
-                                         xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M4 60 C30 52 38 58 58 39 S92 48 112 30 S150 40 170 17 S198 24 216 5"
-                                              fill="none"
-                                              stroke="#a58d5c"
-                                              stroke-width="3"
-                                              stroke-linecap="round"/>
-                                        <path d="M4 60 C30 52 38 58 58 39 S92 48 112 30 S150 40 170 17 S198 24 216 5 L216 75 L4 75Z"
-                                              fill="#d9c9a6"
-                                              opacity=".22"/>
-                                    </svg>
-                                </div>
-
-                                <div class="dashboard-bottom">
-                                    <i></i><i></i><i></i><i></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="workspace-laptop-base"></div>
-                </div>
-
-                <!-- Miniature analyst -->
-                <div class="analyst-figure">
-                    <div class="analyst-hair"></div>
-
-                    <div class="analyst-head">
-                        <span class="analyst-eye eye-one"></span>
-                        <span class="analyst-eye eye-two"></span>
-                        <span class="analyst-smile"></span>
-                    </div>
-
-                    <div class="analyst-neck"></div>
-
-                    <div class="analyst-body">
-                        <div class="analyst-shirt-detail"></div>
-                    </div>
-
-                    <div class="analyst-arm arm-left"></div>
-                    <div class="analyst-arm arm-right"></div>
-                    <div class="analyst-hand"></div>
-
-                    <div class="analyst-leg leg-left"></div>
-                    <div class="analyst-leg leg-right"></div>
-
-                    <div class="analyst-shoe shoe-left"></div>
-                    <div class="analyst-shoe shoe-right"></div>
-                </div>
-
-                <!-- Plant -->
-                <div class="workspace-plant">
-                    <i></i><i></i><i></i>
-                    <span></span>
-                </div>
-
-                <!-- Books -->
-                <div class="workspace-books">
-                    <span></span><span></span><span></span>
-                </div>
-
-                <!-- Platforms -->
-                <div class="workspace-platform platform-back"></div>
-                <div class="workspace-platform platform-front"></div>
-
-                <div class="workspace-caption">
-                    DATA · ANALYSIS · DECISIONS
-                </div>
-
             </div>
-            <!-- END WORKSPACE ILLUSTRATION -->
+            <!-- END PROJECT MANAGEMENT WORLD -->
 
         </div>
     </section>
+
 
     <!-- PROJECT LIST -->
     <section class="projects-list-section">
@@ -1597,6 +1331,7 @@
 
             </article>
 
+
             <!-- PROJECT 2 -->
             <article class="clean-project-card reveal">
 
@@ -1661,6 +1396,7 @@
 
             </article>
 
+
             <!-- PROJECT 3 -->
             <article class="clean-project-card reveal">
 
@@ -1723,6 +1459,7 @@
         </div>
     </section>
 
+
     <!-- MY APPROACH -->
     <section class="approach-section">
         <div class="container">
@@ -1765,6 +1502,7 @@
         </div>
     </section>
 
+
     <!-- CONTACT -->
     <section class="projects-contact reveal">
         <div class="container">
@@ -1786,6 +1524,7 @@
     </section>
 
 </main>
+
 
 <!-- FOOTER -->
 <footer class="site-footer">
