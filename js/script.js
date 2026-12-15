@@ -5,23 +5,31 @@ document.addEventListener("DOMContentLoaded", function () {
     // 1. MOBILE NAVIGATION — ALL PAGES
     // =========================================
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    const header = document.querySelector(".site-header");
+
+    const menuToggle =
+        document.getElementById("menuToggle") ||
+        header?.querySelector(".menu-toggle");
+
+    const navLinks =
+        document.getElementById("navLinks") ||
+        header?.querySelector(".nav-links");
 
     if (menuToggle && navLinks) {
 
         function openMenu() {
-            navLinks.classList.add("active");
-            navLinks.classList.add("open");
+            navLinks.classList.add("active", "open");
+            menuToggle.classList.add("active");
             menuToggle.setAttribute("aria-expanded", "true");
         }
 
         function closeMenu() {
             navLinks.classList.remove("active", "open", "show");
+            menuToggle.classList.remove("active");
             menuToggle.setAttribute("aria-expanded", "false");
         }
 
-        function toggleMenu(event) {
+        menuToggle.addEventListener("click", function (event) {
             event.preventDefault();
             event.stopPropagation();
 
@@ -34,18 +42,14 @@ document.addEventListener("DOMContentLoaded", function () {
             } else {
                 openMenu();
             }
-        }
+        });
 
-        menuToggle.addEventListener("click", toggleMenu);
-
-        // Close after selecting a navigation link
         navLinks.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
                 closeMenu();
             });
         });
 
-        // Close when clicking outside the menu
         document.addEventListener("click", function (event) {
             if (
                 !menuToggle.contains(event.target) &&
@@ -55,14 +59,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Close when switching back to desktop view
         window.addEventListener("resize", function () {
             if (window.innerWidth > 760) {
                 closeMenu();
             }
         });
 
-        // Start with the menu closed
         closeMenu();
     }
 
@@ -127,14 +129,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const linkPage = link.getAttribute("href");
 
-        if (linkPage === currentPage) {
-            link.classList.add("active");
-        } else if (
-            linkPage &&
-            !linkPage.startsWith("#") &&
-            linkPage !== "index.html"
-        ) {
-            link.classList.remove("active");
+        if (linkPage) {
+            const normalizedPage = linkPage.split("#")[0];
+
+            if (normalizedPage === currentPage) {
+                link.classList.add("active");
+            } else if (normalizedPage !== "index.html") {
+                link.classList.remove("active");
+            }
         }
 
     });
@@ -143,8 +145,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // =========================================
     // 5. NAVBAR SCROLL EFFECT
     // =========================================
-
-    const header = document.querySelector(".site-header");
 
     if (header) {
 
@@ -176,14 +176,12 @@ document.addEventListener("DOMContentLoaded", function () {
             const target = document.querySelector(targetId);
 
             if (target) {
-
                 event.preventDefault();
 
                 target.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
-
             }
 
         });
